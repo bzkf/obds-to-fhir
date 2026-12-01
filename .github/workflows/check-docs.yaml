@@ -18,7 +18,7 @@ jobs:
   check-docs:
     name: Check if auto-generated docs are up-to-date
     runs-on: ubuntu-26.04
-    container: ghcr.io/chgl/kube-powertools:v2.7.1@sha256:5f51fd770eb92c70b8cf48c3dbb57634a1256bea2fce50984124055ffa93214c
+    container: ghcr.io/chgl/kube-powertools:v2.7.2@sha256:316230172a1ef02a94c29c711d928a3a03fa58e1c97670bfa51c48fef756f29a
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4

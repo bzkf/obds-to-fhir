@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   build:
-    uses: miracum/.github/.github/workflows/standard-build.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-build.yaml@b1cdbae2ba7b6c3603b4f4f700a31053a84fb058 # v1.33.0
     permissions:
       contents: write
       id-token: write
@@ -353,7 +353,7 @@ jobs:
             kind-cluster-dump.txt
 
   lint:
-    uses: miracum/.github/.github/workflows/standard-lint.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-lint.yaml@b1cdbae2ba7b6c3603b4f4f700a31053a84fb058 # v1.33.0
     permissions:
       contents: read
       pull-requests: write
@@ -366,7 +366,7 @@ jobs:
       java-version: "21"
 
   release:
-    uses: miracum/.github/.github/workflows/standard-release.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-release.yaml@b1cdbae2ba7b6c3603b4f4f700a31053a84fb058 # v1.33.0
     needs:
       - lint
       - build
