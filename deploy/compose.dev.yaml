@@ -43,7 +43,7 @@ services:
       - 127.0.0.1:9094:9094
 
   kafka-connect:
-    image: ghcr.io/miracum/util-images/cricketeerone-kafka-connect:v1.7.9@sha256:e9e4c7314608c1ff0f853841737f03124bb71cfb1c9da020ab52c82ca1faff2f
+    image: ghcr.io/miracum/util-images/cricketeerone-kafka-connect:v1.7.10@sha256:941110cf38339f0f5ecb78740566b42bc8ce6b29ba3c9e173e2b12f98695c7a1
     restart: unless-stopped
     cap_drop:
       - ALL
@@ -70,7 +70,7 @@ services:
       - kafka
 
   akhq:
-    image: docker.io/tchiotludo/akhq:0.28.0@sha256:c2824dc2ae442b7ec215581f7e60a9f4106ea9004057fa3a1f88a29464cd4e63
+    image: docker.io/tchiotludo/akhq:0.29.0@sha256:eaf5dda69e731dfda4690ccc2e601f62b68fd71d77284793bef54d8e6dc85f78
     restart: unless-stopped
     cap_drop:
       - ALL
