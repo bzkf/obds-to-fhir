@@ -1,4 +1,4 @@
-from datetime import datetime, time, timedelta
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -41,6 +41,6 @@ config = ts.load(Config, appname="obds-to-fhir-dq-checks", env_prefix="")
 # plausible range for any clinical date, as midnight in the Spark session time
 # zone: naive datetimes would be converted using the time zone of the Python
 # process instead, which differs e.g. in a container running in UTC.
-_tz = ZoneInfo(config.spark_session_timezone)
-MIN_DATE = datetime(1900, 1, 1, tzinfo=_tz)
-MAX_DATE = datetime.combine(datetime.now(_tz).date() + timedelta(days=1), time(), _tz)
+# bounds of the dates, which are DATE columns (see tables.view)
+MIN_DATE = date(1900, 1, 1)
+MAX_DATE = datetime.now(ZoneInfo(config.spark_session_timezone)).date()

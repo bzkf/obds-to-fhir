@@ -200,7 +200,10 @@ REFERENCES: dict[str, dict[str, str]] = {
     },
 }
 
-# FHIR date/dateTime strings (incl. partial dates like "2020-05") to timestamps
+# FHIR date/dateTime strings to dates: partial dates like "2020-05" become the
+# first day, dateTimes keep the date as written, regardless of time zones.
+# Not timestamps: pointblank collects failing rows via toPandas(), whose
+# nanosecond timestamps end in 2262, so a date like 2999-12-31 crashed the run.
 DATE_COLUMNS = {
     "birth_date",
     "deceased_date_time",
@@ -230,7 +233,7 @@ def view(data: DataSource, resource: str) -> DataFrame:
         # e.g. a Delta Lake warehouse without Medication resources
         df = _empty(data, VIEWS[resource])
     for name in DATE_COLUMNS & set(df.columns):
-        df = df.withColumn(name, F.col(name).try_cast("timestamp"))
+        df = df.withColumn(name, F.col(name).try_cast("date"))
     for name, type_ in NUMBER_COLUMNS.items():
         if name in df.columns:
             df = df.withColumn(name, F.col(name).try_cast(type_))
