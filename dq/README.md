@@ -3,10 +3,13 @@
 Validates the FHIR resources created by obds-to-fhir with
 [pointblank](https://github.com/posit-dev/pointblank).
 
-- [tables.py](tables.py) flattens the resources into one table per resource type
-  using [Pathling](https://pathling.csiro.au/)'s SQL on FHIR views, plus a patient
-  summary and a Condition-Procedure join.
-- [validations.py](validations.py) defines one validation per table.
+- [tables.py](tables.py) flattens the resources into tables using
+  [Pathling](https://pathling.csiro.au/)'s SQL on FHIR views: one per resource type,
+  plus a patient summary, the measurements of a tumor per date side by side
+  (`findings`), Condition-Procedure and Condition-MedicationStatement joins, and all
+  references with whether their target exists.
+- [validations.py](validations.py) defines one validation per table. Steps created
+  with `thresholds=WARN_ONLY` only warn and don't fail the run.
 - [check_dq.py](check_dq.py) runs them, logs the results including the keys of
   the first failing rows, and writes an HTML report to `reports/index.html`. The
   report contains all failing rows (up to 500 per step) as CSV downloads.

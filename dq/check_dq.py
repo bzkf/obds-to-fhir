@@ -12,19 +12,29 @@ from validations import VALIDATIONS
 LOGGED_KEYS = 5
 
 
+def is_error(step) -> bool:
+    """Whether the step failed, other than steps only meant to warn."""
+    return bool(step.eval_error or step.error)
+
+
 def log_result(name: str, validation: pb.Validate):
     for step in validation.validation_info:
-        status = "PASSED" if step.all_passed else "FAILED"
         if step.eval_error:
-            status = "ERROR "
+            status, level = "ERROR ", "ERROR"
+        elif step.all_passed:
+            status, level = "PASSED", "INFO"
+        elif step.error:
+            status, level = "FAILED", "ERROR"
+        else:
+            status, level = "WARN  ", "WARNING"
         logger.log(
-            "INFO" if step.all_passed else "ERROR",
+            level,
             f"{status} [{name}] {step.brief} (failed: {step.n_failed} of {step.n})",
         )
         if step.n_failed:
             extract = validation.get_data_extracts(i=step.i, frame=True)
             keys = extract[KEY_COLUMNS[name]].drop_duplicates().head(LOGGED_KEYS)
-            logger.error(f"  first failing rows: {keys.to_dict(orient='records')}")
+            logger.log(level, f"  first failing rows: {keys.to_dict(orient='records')}")
 
 
 def write_report(reports: dict[str, str]):
@@ -63,7 +73,7 @@ def main() -> int:
         ).interrogate()
         log_result(name, validation)
         reports[name] = validation.get_tabular_report().as_raw_html()
-        success &= validation.all_passed()
+        success &= not any(is_error(step) for step in validation.validation_info)
 
     write_report(reports)
     if not success:
