@@ -33,7 +33,11 @@ def log_result(name: str, validation: pb.Validate):
         )
         if step.n_failed:
             extract = validation.get_data_extracts(i=step.i, frame=True)
-            keys = extract[KEY_COLUMNS[name]].drop_duplicates().head(LOGGED_KEYS)
+            # the extract of rows_distinct(columns_subset) only has those columns
+            columns = [c for c in KEY_COLUMNS[name] if c in extract.columns] or [
+                c for c in extract.columns if c != "_row_num_"
+            ]
+            keys = extract[columns].drop_duplicates().head(LOGGED_KEYS)
             logger.log(level, f"  first failing rows: {keys.to_dict(orient='records')}")
 
 
