@@ -1,9 +1,9 @@
-# can't yet upgrade to `trixie` as it doesn't include JRE 17
-FROM ghcr.io/astral-sh/uv:0.9.30-python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+FROM ghcr.io/astral-sh/uv:0.13.13-python3.13-trixie-slim@sha256:9e39bc6371dd6bbbff46f98f7228ad4aa0ba50a4082055908b4344f205c49e00
 ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    SPARK_CONF_DIR=/app/spark/conf
+    SPARK_CONF_DIR=/app/spark/conf \
+    REPORTS_DIR=/app/reports
 
 WORKDIR /app
 
@@ -11,7 +11,7 @@ WORKDIR /app
 RUN <<EOF
 set -e
 apt-get update -y
-apt-get install -y --no-install-recommends openjdk-17-jre-headless
+apt-get install -y --no-install-recommends openjdk-21-jre-headless
 rm -rf /var/lib/apt/lists/*
 apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false
 
