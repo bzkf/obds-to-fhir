@@ -232,11 +232,10 @@ public class OperationMapper extends ObdsToFhirMapper {
   private CodeableConcept mapKomplikationKuerzel(String kuerzel) {
     return Onkologie.CodeSystems.MiiCsOnkoOperationKomplikation.fromValue(kuerzel)
         .map(value -> new CodeableConcept(value.coding()))
-        .orElseGet(
-            () -> {
-              LOG.warn("Unknown Komplikation code {}, keeping it as text.", kuerzel);
-              return new CodeableConcept().setText(kuerzel);
-            });
+        .orElseGet(() -> {
+          LOG.warn("Unknown Komplikation code {}, keeping it as text.", kuerzel);
+          return new CodeableConcept().setText(kuerzel);
+        });
   }
 
   /**

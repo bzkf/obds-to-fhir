@@ -199,11 +199,10 @@ class ObdsToFhirBundleMapperTest extends MapperTest {
             .map(e -> e.getResource())
             .filter(Condition.class::isInstance)
             .map(Condition.class::cast)
-            .filter(
-                c ->
-                    c.getIdentifierFirstRep()
-                        .getValue()
-                        .endsWith(pathologieMeldung.getTumorzuordnung().getTumorID()))
+            .filter(c ->
+                c.getIdentifierFirstRep()
+                    .getValue()
+                    .endsWith(pathologieMeldung.getTumorzuordnung().getTumorID()))
             .findFirst()
             .orElseThrow();
 
