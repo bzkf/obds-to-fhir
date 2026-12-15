@@ -1,0 +1,77 @@
+name: fuzz
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: "How long to fuzz, e.g. 30s, 10m, 1h"
+        type: string
+        required: false
+        default: "10m"
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  cancel-in-progress: false
+  group: ${{ github.workflow }}
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-26.04
+    name: Fuzz the oBDS to FHIR mapping (${{ matrix.target }})
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        # mapObds fuzzes the XML, mapMutatedObds the content of valid oBDS
+        target: [mapObds, mapMutatedObds]
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: "25"
+          distribution: "temurin"
+
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Setup Gradle
+        # zizmor: ignore[cache-poisoning] cache writes are already read-only outside the default branch (gradle/actions default behavior)
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # keep the inputs that gained coverage, so each run continues where the last one stopped
+      - name: Cache fuzz corpus
+        # zizmor: ignore[cache-poisoning] no release artifacts are built here, and caches written by a manual run on another branch are scoped to that branch
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: mappings/.cifuzz-corpus/io.github.bzkf.obdstofhir.mapper.mii.ObdsToFhirBundleMapperFuzzTest/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: |
+            fuzz-corpus-${{ matrix.target }}-
+
+      - name: Fuzz
+        env:
+          FUZZ_DURATION: ${{ inputs.duration || '10m' }}
+          FUZZ_TARGET: ${{ matrix.target }}
+        run: |
+          ./gradlew :mappings:fuzz -PfuzzTarget="${FUZZ_TARGET}" -PfuzzDuration="${FUZZ_DURATION}"
+
+      - name: Upload crashing inputs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-findings-${{ matrix.target }}
+          path: |
+            mappings/src/test/resources/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperFuzzTestInputs/${{ matrix.target }}/
+            mappings/build/reports/tests/fuzz/
