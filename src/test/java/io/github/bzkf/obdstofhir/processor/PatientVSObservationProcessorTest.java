@@ -132,10 +132,9 @@ class PatientVSObservationProcessorTest extends MapperTest {
       // the vital status and the death Observation, plus the Provenance
       assertThat(bundle.getEntry())
           .hasSize(3)
-          .allSatisfy(
-              entry ->
-                  assertThat(entry.getResource().getMeta().getSource())
-                      .isEqualTo("onkostar-bestoftumor"));
+          .allSatisfy(entry ->
+              assertThat(entry.getResource().getMeta().getSource())
+                  .isEqualTo("onkostar-bestoftumor"));
       assertThat(bundle.getEntry()).anyMatch(entry -> entry.getResource() instanceof Provenance);
     }
   }

@@ -181,13 +181,12 @@ public class GleasonScoreMapper extends ObdsToFhirMapper {
         var scoreGesamt = mapScoreGesamt(context, total, scoreErgebnis, List.of());
         results.add(scoreGesamt);
         gradeGroup(scoreErgebnis)
-            .map(
-                gradeGroup ->
-                    mapGradeGroup(
-                        context,
-                        gradeGroup,
-                        scoreErgebnis,
-                        List.of(ReferenceUtils.createReferenceTo(scoreGesamt))))
+            .map(gradeGroup ->
+                mapGradeGroup(
+                    context,
+                    gradeGroup,
+                    scoreErgebnis,
+                    List.of(ReferenceUtils.createReferenceTo(scoreGesamt))))
             .ifPresent(results::add);
       }
     } else {
@@ -210,11 +209,8 @@ public class GleasonScoreMapper extends ObdsToFhirMapper {
   private static Optional<GradeGroup> gradeGroup(int primary, int secondary) {
     var isGradeGroup1 = primary + secondary <= 6;
     return GRADE_GROUPS.stream()
-        .filter(
-            g ->
-                isGradeGroup1
-                    ? g.group() == 1
-                    : g.primary() == primary && g.secondary() == secondary)
+        .filter(g ->
+            isGradeGroup1 ? g.group() == 1 : g.primary() == primary && g.secondary() == secondary)
         .findFirst();
   }
 
