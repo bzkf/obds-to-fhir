@@ -522,13 +522,12 @@ public class TNMMapper extends ObdsToFhirMapper {
     var coding =
         Onkologie.CodeSystems.MiiCsOnkoTnmUicc.fromValue(uiccStadium)
             .map(value -> value.coding())
-            .orElseGet(
-                () -> {
-                  LOG.warn("Unknown UICC stadium {}, still using code as-is.", uiccStadium);
-                  return new Coding()
-                      .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc())
-                      .setCode(uiccStadium);
-                });
+            .orElseGet(() -> {
+              LOG.warn("Unknown UICC stadium {}, still using code as-is.", uiccStadium);
+              return new Coding()
+                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc())
+                  .setCode(uiccStadium);
+            });
 
     return new CodeableConcept(coding);
   }

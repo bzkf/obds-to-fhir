@@ -17,11 +17,11 @@ concurrency:
 jobs:
   check-docs:
     name: Check if auto-generated docs are up-to-date
-    runs-on: ubuntu-24.04
-    container: ghcr.io/chgl/kube-powertools:v2.5.53@sha256:2280243b5a06aea44949cf656341941fcdd6c37ecb01c144080faa4355476e99
+    runs-on: ubuntu-26.04
+    container: ghcr.io/chgl/kube-powertools:v2.7.1@sha256:5f51fd770eb92c70b8cf48c3dbb57634a1256bea2fce50984124055ffa93214c
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
           disable-sudo: true
@@ -32,7 +32,7 @@ jobs:
           git config --global --add safe.directory "$(pwd)"
 
       - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           set-safe-directory: true
