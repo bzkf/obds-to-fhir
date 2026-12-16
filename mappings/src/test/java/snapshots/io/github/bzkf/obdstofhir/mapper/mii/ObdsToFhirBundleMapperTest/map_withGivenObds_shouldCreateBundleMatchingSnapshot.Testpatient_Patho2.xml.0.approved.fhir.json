@@ -46,7 +46,7 @@
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor" ],
         "tag": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "255599008",
           "display": "Incomplete (qualifier value)"
         } ]
@@ -80,7 +80,7 @@
       "category": [ {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "55342001",
           "display": "Neoplastic disease"
         } ]
@@ -172,7 +172,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "59847-4",
           "display": "Histology and Behavior ICD-O-3 Cancer"
         } ]
@@ -226,12 +226,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -285,7 +285,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44652-6",
           "display": "Total number of cores in Tissue core"
         } ]
@@ -330,7 +330,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44651-8",
           "display": "Tissue cores.positive.carcinoma in Tissue core"
         } ]
@@ -375,7 +375,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44654-2",
           "display": "Tissue involved by tumor in Prostate tumor"
         } ]
@@ -425,12 +425,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "372278000",
           "display": "Gleason score (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "35266-6",
           "display": "Gleason score in Specimen Qualitative"
         } ]
@@ -453,7 +453,7 @@
             "valueDecimal": 9
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "58925000",
           "display": "Gleason grade score 9 out of 10 (finding)"
         } ],
@@ -462,7 +462,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -503,12 +503,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1812491000004107",
           "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "94734-1",
           "display": "Prostate cancer grade group [Score] in Prostate tumor Qualitative"
         } ]
@@ -527,7 +527,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1279720000",
           "display": "International Society of Urological Pathology grade group 5 (Gleason score 4 + 5 = 9) (qualifier value)"
         } ],
@@ -536,7 +536,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -577,12 +577,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384994009",
           "display": "Primary Gleason pattern (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44641-9",
           "display": "Gleason pattern.primary in Prostate tumor"
         } ]
@@ -605,7 +605,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -613,7 +613,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -649,12 +649,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384995005",
           "display": "Secondary Gleason pattern (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44642-7",
           "display": "Gleason pattern.secondary in Prostate tumor"
         } ]
@@ -677,7 +677,7 @@
             "valueDecimal": 5
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369774002",
           "display": "Gleason Pattern 5 (finding)"
         } ]
@@ -685,7 +685,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -714,7 +714,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "22034-3",
           "display": "Pathology report Cancer Narrative"
         } ]

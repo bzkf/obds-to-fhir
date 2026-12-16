@@ -46,7 +46,7 @@
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor" ],
         "tag": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "255599008",
           "display": "Incomplete (qualifier value)"
         } ]
@@ -62,7 +62,7 @@
       "category": [ {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "55342001",
           "display": "Neoplastic disease"
         } ]
@@ -127,7 +127,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure (procedure)"
         } ]
@@ -198,7 +198,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -276,7 +276,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -354,7 +354,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -432,7 +432,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -510,7 +510,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -588,7 +588,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -666,7 +666,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -744,7 +744,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -809,7 +809,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "84892-9",
           "display": "Residual tumor classification [Type] in Cancer specimen"
         } ]
@@ -904,7 +904,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "59847-4",
           "display": "Histology and Behavior ICD-O-3 Cancer"
         } ]
@@ -964,12 +964,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -1033,7 +1033,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384625004",
           "display": "pT category (observable entity)"
         } ]
@@ -1099,7 +1099,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399534004",
           "display": "cN category (observable entity)"
         } ]
@@ -1165,7 +1165,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399387003",
           "display": "cM category (observable entity)"
         } ]
@@ -1221,7 +1221,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "395715009",
           "display": "Status of lymphatic (small vessel) invasion by tumor (observable entity)"
         } ]
@@ -1277,7 +1277,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371513001",
           "display": "Presence of direct invasion by primary malignant neoplasm to nerve (observable entity)"
         } ]
@@ -1333,7 +1333,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371493002",
           "display": "Status of venous (large vessel) invasion by tumor (observable entity)"
         } ]
@@ -1389,7 +1389,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399390009",
           "display": "TNM stage grouping"
         } ]
@@ -1459,7 +1459,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "2857-1",
           "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
         } ]
@@ -1516,12 +1516,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "372278000",
           "display": "Gleason score (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "35266-6",
           "display": "Gleason score in Specimen Qualitative"
         } ]
@@ -1551,7 +1551,7 @@
             "valueDecimal": 7
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "57403001",
           "display": "Gleason grade score 7 out of 10 (finding)"
         } ],
@@ -1560,7 +1560,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -1601,12 +1601,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1812491000004107",
           "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "94734-1",
           "display": "Prostate cancer grade group [Score] in Prostate tumor Qualitative"
         } ]
@@ -1632,7 +1632,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1279714001",
           "display": "International Society of Urological Pathology grade group 2 (Gleason score 3 + 4 = 7) (qualifier value)"
         } ],
@@ -1641,7 +1641,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -1682,12 +1682,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384994009",
           "display": "Primary Gleason pattern (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44641-9",
           "display": "Gleason pattern.primary in Prostate tumor"
         } ]
@@ -1717,7 +1717,7 @@
             "valueDecimal": 3
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369772003",
           "display": "Gleason Pattern 3 (finding)"
         } ]
@@ -1725,7 +1725,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -1761,12 +1761,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384995005",
           "display": "Secondary Gleason pattern (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44642-7",
           "display": "Gleason pattern.secondary in Prostate tumor"
         } ]
@@ -1796,7 +1796,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -1804,7 +1804,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]

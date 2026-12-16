@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "81175-2",
       "display": "Distance of tumor from closest margin [Length] in Specimen by Macroscopy"
     } ]

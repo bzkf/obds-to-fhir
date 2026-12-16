@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "2532-0",
       "display": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma"
     } ]

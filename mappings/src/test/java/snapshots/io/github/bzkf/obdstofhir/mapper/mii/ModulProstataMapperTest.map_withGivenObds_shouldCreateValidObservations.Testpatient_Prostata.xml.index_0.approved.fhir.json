@@ -19,12 +19,12 @@
   "code": {
     "coding": [ {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "372278000",
       "display": "Gleason score (observable entity)"
     }, {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "35266-6",
       "display": "Gleason score in Specimen Qualitative"
     } ]
@@ -42,7 +42,7 @@
         "valueDecimal": 8
       } ],
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "33013007",
       "display": "Gleason grade score 8 out of 10 (finding)"
     } ],
@@ -51,7 +51,7 @@
   "method": {
     "coding": [ {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "65801008",
       "display": "Excision (procedure)"
     } ]

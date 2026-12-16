@@ -79,7 +79,7 @@
       "category": [ {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "55342001",
           "display": "Neoplastic disease"
         } ]
@@ -151,12 +151,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -207,7 +207,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "385421009",
           "display": "Anatomic location of metastatic spread of malignant neoplasm (observable entity)"
         } ]
@@ -258,7 +258,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "385421009",
           "display": "Anatomic location of metastatic spread of malignant neoplasm (observable entity)"
         } ]
@@ -309,7 +309,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "385421009",
           "display": "Anatomic location of metastatic spread of malignant neoplasm (observable entity)"
         } ]
@@ -360,7 +360,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "385421009",
           "display": "Anatomic location of metastatic spread of malignant neoplasm (observable entity)"
         } ]
@@ -411,7 +411,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "385421009",
           "display": "Anatomic location of metastatic spread of malignant neoplasm (observable entity)"
         } ]
@@ -506,12 +506,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -575,7 +575,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399504009",
           "display": "cT category (observable entity)"
         } ]
@@ -641,7 +641,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399534004",
           "display": "cN category (observable entity)"
         } ]
@@ -707,7 +707,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399387003",
           "display": "cM category (observable entity)"
         } ]
@@ -763,7 +763,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399537006",
           "display": "Clinical TNM stage grouping"
         } ]
@@ -830,7 +830,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371494008",
           "display": "pN category (observable entity)"
         } ]
@@ -886,7 +886,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "395715009",
           "display": "Status of lymphatic (small vessel) invasion by tumor (observable entity)"
         } ]
@@ -942,7 +942,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371513001",
           "display": "Presence of direct invasion by primary malignant neoplasm to nerve (observable entity)"
         } ]
@@ -998,7 +998,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371493002",
           "display": "Status of venous (large vessel) invasion by tumor (observable entity)"
         } ]
@@ -1054,7 +1054,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399588009",
           "display": "Pathologic TNM stage grouping"
         } ]
@@ -1273,14 +1273,14 @@
       "category": [ {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "394593009",
           "display": "Medical oncology (qualifier value)"
         } ]
       }, {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "55342001",
           "display": "Neoplastic disease"
         } ]

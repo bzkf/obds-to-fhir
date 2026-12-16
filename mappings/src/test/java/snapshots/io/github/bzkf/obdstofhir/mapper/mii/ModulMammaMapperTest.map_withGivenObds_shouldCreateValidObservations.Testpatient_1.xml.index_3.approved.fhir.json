@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "48676-1",
       "display": "HER2 Ag [Interpretation] in Tissue"
     } ]

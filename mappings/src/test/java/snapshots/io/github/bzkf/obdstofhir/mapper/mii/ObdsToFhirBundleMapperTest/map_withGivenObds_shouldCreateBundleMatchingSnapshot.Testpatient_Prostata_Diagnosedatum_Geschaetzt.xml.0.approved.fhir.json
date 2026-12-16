@@ -79,7 +79,7 @@
       "category": [ {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "55342001",
           "display": "Neoplastic disease"
         } ]
@@ -146,12 +146,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -174,7 +174,7 @@
           "display": "Einschränkung bei körperlicher Anstrengung, aber gehfähig; leichte körperliche Arbeit bzw. Arbeit im Sitzen (z. B. leichte Hausarbeit oder Büroarbeit) möglich (70 - 80 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9623-5",
           "display": "Restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g., light house work, office work"
         } ]
@@ -207,12 +207,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "372278000",
           "display": "Gleason score (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "35266-6",
           "display": "Gleason score in Specimen Qualitative"
         } ]
@@ -235,7 +235,7 @@
             "valueDecimal": 7
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "57403001",
           "display": "Gleason grade score 7 out of 10 (finding)"
         } ],
@@ -244,7 +244,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -282,12 +282,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1812491000004107",
           "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "94734-1",
           "display": "Prostate cancer grade group [Score] in Prostate tumor Qualitative"
         } ]
@@ -306,7 +306,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1279714001",
           "display": "International Society of Urological Pathology grade group 2 (Gleason score 3 + 4 = 7) (qualifier value)"
         } ],
@@ -315,7 +315,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -353,12 +353,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384994009",
           "display": "Primary Gleason pattern (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44641-9",
           "display": "Gleason pattern.primary in Prostate tumor"
         } ]
@@ -381,7 +381,7 @@
             "valueDecimal": 3
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369772003",
           "display": "Gleason Pattern 3 (finding)"
         } ]
@@ -389,7 +389,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -422,12 +422,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384995005",
           "display": "Secondary Gleason pattern (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44642-7",
           "display": "Gleason pattern.secondary in Prostate tumor"
         } ]
@@ -450,7 +450,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -458,7 +458,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]

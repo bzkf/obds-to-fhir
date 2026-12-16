@@ -86,6 +86,7 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
       if (substanz.getATC() != null && StringUtils.hasText(substanz.getATC().getCode())) {
         substanzId = substanz.getATC().getCode();
         atcCode =
+            // only use the ATC version from the oBDS message, never the configured default one
             createAtcCoding(substanz.getATC().getCode(), substanz.getATC().getVersion())
                 .setUserSelected(true);
       } else {
@@ -101,8 +102,12 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
 
         var mappedCode = substanzToAtcMapper.getCode(substanz.getBezeichnung());
         if (mappedCode.isPresent()) {
-          atcCode =
-              fhirProperties.getCodings().atc().setCode(mappedCode.get()).setUserSelected(false);
+          // the version is from the mapping file, or the configured one if the file has none
+          var version = mappedCode.get().version();
+          if (version == null) {
+            version = fhirProperties.getCodings().atc().getVersion();
+          }
+          atcCode = createAtcCoding(mappedCode.get().code(), version).setUserSelected(false);
         } else {
           LOG.warn(
               "Substanz in Systemische Therapie with Bezeichnung '{}' could not be mapped to an ATC code.",
@@ -192,7 +197,6 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
   }
 
   private Coding createAtcCoding(String code, @Nullable String version) {
-    // only use the ATC version from the oBDS message, never the configured default one
     var coding = fhirProperties.getCodings().atc().setCode(code);
     if (StringUtils.hasText(version)) {
       coding.setVersion(version);

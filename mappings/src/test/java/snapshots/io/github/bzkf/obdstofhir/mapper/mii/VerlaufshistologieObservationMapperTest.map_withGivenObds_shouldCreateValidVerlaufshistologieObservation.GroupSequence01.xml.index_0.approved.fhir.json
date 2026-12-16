@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "59847-4",
       "display": "Histology and Behavior ICD-O-3 Cancer"
     } ]

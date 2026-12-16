@@ -23,6 +23,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.StringUtils;
 
 public abstract class ObdsToFhirMapper {
+  private static final String OPS_KATEGORIE_VERSION = "2026";
+
   protected final FhirProperties fhirProperties;
 
   protected static final Slugify slugifier =
@@ -124,6 +126,20 @@ public abstract class ObdsToFhirMapper {
   /** A SNOMED CT coding in the configured edition and version. */
   protected Coding snomed(@NonNull String code, @Nullable String display) {
     return fhirProperties.getCodings().snomed().setCode(code).setDisplay(display);
+  }
+
+  /**
+   * An OPS coding for a category of therapies, which the mapper derives itself, so there is no OPS
+   * version in the oBDS message. Defaults to {@link #OPS_KATEGORIE_VERSION} if none is configured.
+   */
+  protected Coding opsKategorie(@NonNull String code, @NonNull String display) {
+    return opsKategorie().setCode(code).setDisplay(display);
+  }
+
+  /** Like {@link #opsKategorie(String, String)}, but without a code, e.g. if it is absent. */
+  protected Coding opsKategorie() {
+    var coding = fhirProperties.getCodings().ops();
+    return coding.hasVersion() ? coding : coding.setVersion(OPS_KATEGORIE_VERSION);
   }
 
   /** A LOINC coding in the configured version. */

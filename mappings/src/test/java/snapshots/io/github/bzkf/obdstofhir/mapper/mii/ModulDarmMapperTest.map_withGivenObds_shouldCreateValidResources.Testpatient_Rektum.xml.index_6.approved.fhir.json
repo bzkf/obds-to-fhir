@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "97816-3",
       "display": "American society of anesthesiologists morbidity state"
     } ]
@@ -38,7 +38,7 @@
       "display": "ASA I"
     }, {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "LA28813-6",
       "display": "ASA I"
     } ]

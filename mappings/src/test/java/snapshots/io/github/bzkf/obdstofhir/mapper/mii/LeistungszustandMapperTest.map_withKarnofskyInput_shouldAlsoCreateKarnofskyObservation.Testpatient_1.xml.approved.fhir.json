@@ -19,12 +19,12 @@
   "code": {
     "coding": [ {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "761869008",
       "display": "Karnofsky Performance Status score (observable entity)"
     }, {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "89243-0",
       "display": "Karnofsky Performance Status score"
     } ]

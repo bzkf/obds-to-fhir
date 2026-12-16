@@ -19,12 +19,12 @@
   "code": {
     "coding": [ {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "384994009",
       "display": "Primary Gleason pattern (observable entity)"
     }, {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "44641-9",
       "display": "Gleason pattern.primary in Prostate tumor"
     } ]
@@ -42,7 +42,7 @@
         "valueDecimal": 3
       } ],
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "369772003",
       "display": "Gleason Pattern 3 (finding)"
     } ]
@@ -50,7 +50,7 @@
   "method": {
     "coding": [ {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
       "code": "65801008",
       "display": "Excision (procedure)"
     } ]
