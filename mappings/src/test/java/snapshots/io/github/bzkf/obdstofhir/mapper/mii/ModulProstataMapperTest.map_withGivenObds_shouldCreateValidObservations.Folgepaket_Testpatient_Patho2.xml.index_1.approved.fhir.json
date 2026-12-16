@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "44651-8",
       "display": "Tissue cores.positive.carcinoma in Tissue core"
     } ]

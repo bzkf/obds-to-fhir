@@ -321,12 +321,7 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
               .setCode("399315003")
               .setDisplay("Radionuclide therapy");
 
-      var code =
-          fhirProperties
-              .getCodings()
-              .ops()
-              .setCode("8-53")
-              .setDisplay("Nuklearmedizinische Therapie");
+      var code = opsKategorie("8-53", "Nuklearmedizinische Therapie");
 
       return new StrahlenTherapieCategoryAndCode(
           new CodeableConcept(category), new CodeableConcept(code));
@@ -349,7 +344,7 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
               .snomed()
               .setCode("1287742003")
               .setDisplay("Radiotherapy (procedure)");
-      var code = fhirProperties.getCodings().ops().setCode("8-52").setDisplay("Strahlentherapie");
+      var code = opsKategorie("8-52", "Strahlentherapie");
 
       return new StrahlenTherapieCategoryAndCode(
           new CodeableConcept(category), new CodeableConcept(code));

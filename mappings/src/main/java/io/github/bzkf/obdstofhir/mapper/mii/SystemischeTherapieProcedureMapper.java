@@ -78,7 +78,7 @@ public class SystemischeTherapieProcedureMapper extends ObdsToFhirMapper {
     } else {
       LOG.warn("Therapieart is unset for SYST_ID={}", syst.getSYSTID());
       var dataAbsentExtension = DataAbsentReason.unknown();
-      var absentOpsCoding = fhirProperties.getCodings().ops();
+      var absentOpsCoding = opsKategorie();
       absentOpsCoding.getCodeElement().addExtension(dataAbsentExtension);
       procedure.setCode(new CodeableConcept().addCoding(absentOpsCoding));
 
@@ -132,30 +132,16 @@ public class SystemischeTherapieProcedureMapper extends ObdsToFhirMapper {
       case CH, IM, CI, CIZ, CZ, IZ, ZS -> {
         category = medicationCategory;
         code =
-            fhirProperties
-                .getCodings()
-                .ops()
-                .setCode("8-54")
-                .setDisplay(
-                    "Zytostatische Chemotherapie, Immuntherapie und antiretrovirale Therapie");
+            opsKategorie(
+                "8-54", "Zytostatische Chemotherapie, Immuntherapie und antiretrovirale Therapie");
       }
       case SZ -> {
         category = medicationCategory;
-        code =
-            fhirProperties
-                .getCodings()
-                .ops()
-                .setCode("8-86")
-                .setDisplay("Therapie mit besonderen Zellen und Blutbestandteilen");
+        code = opsKategorie("8-86", "Therapie mit besonderen Zellen und Blutbestandteilen");
       }
       case HO -> {
         category = medicationCategory;
-        code =
-            fhirProperties
-                .getCodings()
-                .ops()
-                .setCode("6-00")
-                .setDisplay("Applikation von Medikamenten");
+        code = opsKategorie("6-00", "Applikation von Medikamenten");
       }
       case WW ->
           code =

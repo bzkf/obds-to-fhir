@@ -96,17 +96,15 @@ class OperationMapperTest extends MapperTest {
         .containsOnly("5-870.a");
     assertThat(
             children.stream()
-                .map(
-                    p ->
-                        (Coding)
-                            p.getCode()
-                                .getCodingFirstRep()
-                                .getExtensionByUrl(SEITENLOKALISATION_URL)
-                                .getValue()))
-        .allMatch(
-            c ->
-                c.getSystem()
-                    .equals("https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION"))
+                .map(p ->
+                    (Coding)
+                        p.getCode()
+                            .getCodingFirstRep()
+                            .getExtensionByUrl(SEITENLOKALISATION_URL)
+                            .getValue()))
+        .allMatch(c ->
+            c.getSystem()
+                .equals("https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION"))
         .extracting(Coding::getCode)
         .containsExactlyInAnyOrder("L", "R");
   }
@@ -135,13 +133,12 @@ class OperationMapperTest extends MapperTest {
 
     assertThat(procedures).hasSizeGreaterThan(1);
     assertThat(procedures)
-        .allSatisfy(
-            procedure -> {
-              assertThat(procedure.getComplication()).hasSize(1);
-              var coding = procedure.getComplicationFirstRep().getCodingFirstRep();
-              assertThat(coding.getSystem()).isEqualTo(KOMPLIKATION_SYSTEM);
-              assertThat(coding.getCode()).isEqualTo("N");
-            });
+        .allSatisfy(procedure -> {
+          assertThat(procedure.getComplication()).hasSize(1);
+          var coding = procedure.getComplicationFirstRep().getCodingFirstRep();
+          assertThat(coding.getSystem()).isEqualTo(KOMPLIKATION_SYSTEM);
+          assertThat(coding.getCode()).isEqualTo("N");
+        });
   }
 
   @Test

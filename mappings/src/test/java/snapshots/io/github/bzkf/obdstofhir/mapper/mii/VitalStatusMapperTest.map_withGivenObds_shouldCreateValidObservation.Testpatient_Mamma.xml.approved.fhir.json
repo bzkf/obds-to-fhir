@@ -18,7 +18,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "67162-8",
       "display": "Patient Disposition"
     } ]

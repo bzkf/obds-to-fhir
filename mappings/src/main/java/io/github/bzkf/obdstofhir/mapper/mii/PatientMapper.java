@@ -112,11 +112,10 @@ public class PatientMapper extends ObdsToFhirMapper {
           deathReports.stream()
               .filter(m -> m.getTod().getSterbedatum() != null)
               .sorted(
-                  Comparator.comparing(
-                      m -> {
-                        var d = m.getTod().getSterbedatum();
-                        return LocalDate.of(d.getYear(), d.getMonth(), d.getDay());
-                      }))
+                  Comparator.comparing(m -> {
+                    var d = m.getTod().getSterbedatum();
+                    return LocalDate.of(d.getYear(), d.getMonth(), d.getDay());
+                  }))
               .toList();
 
       if (latestReports.isEmpty()) {

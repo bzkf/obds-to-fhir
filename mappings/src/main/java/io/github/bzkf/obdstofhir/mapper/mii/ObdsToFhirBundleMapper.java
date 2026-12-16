@@ -113,6 +113,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
   @Value("${fhir.mappings.patient-id-regex}")
   private Pattern patientIdRegex;
 
+  @Value("${fhir.mappings.full-url-base}")
+  private String fullUrlBase;
+
   private final Function<OBDS.MengePatient.Patient, PatientLookupResult> patientReferenceGenerator;
 
   public ObdsToFhirBundleMapper(
@@ -181,15 +184,34 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     this.patientReferenceGenerator = patientReferenceGenerator;
   }
 
+  /**
+   * Maps each of the given oBDS to bundles of its own. The Meldungen of a patient are usually split
+   * into one oBDS per tumor, each resulting in a bundle that contains the Patient. To set {@code
+   * Patient.deceased} in all of them, no matter which tumor the Tod Meldung belongs to, it is
+   * derived from the Meldungen the patient has across all given oBDS.
+   */
   public List<BundleMapperResult> map(List<OBDS> groupedObds) {
+    var meldungenByPatientId = new HashMap<String, List<Meldung>>();
+    for (OBDS obds : groupedObds) {
+      for (var obdsPatient : obds.getMengePatient().getPatient()) {
+        meldungenByPatientId
+            .computeIfAbsent(obdsPatient.getPatientID(), patientId -> new ArrayList<>())
+            .addAll(obdsPatient.getMengeMeldung().getMeldung());
+      }
+    }
+
     var results = new ArrayList<BundleMapperResult>();
     for (OBDS obds : groupedObds) {
-      results.addAll(map(obds));
+      results.addAll(map(obds, meldungenByPatientId));
     }
     return results;
   }
 
   public List<BundleMapperResult> map(OBDS obds) {
+    return map(List.of(obds));
+  }
+
+  private List<BundleMapperResult> map(OBDS obds, Map<String, List<Meldung>> meldungenByPatientId) {
 
     var results = new ArrayList<BundleMapperResult>();
 
@@ -197,6 +219,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       var bundle = new Bundle();
       bundle.setType(BundleType.TRANSACTION);
       var bundleProvenances = new ArrayList<Provenance>();
+
+      // looked up here, because the regex below changes the Patient_ID they were collected by
+      var allMeldungenOfPatient = meldungenByPatientId.get(obdsPatient.getPatientID());
 
       if (!patientIdRegex.pattern().isBlank()) {
         var matcher = patientIdRegex.matcher(obdsPatient.getPatientID().trim());
@@ -233,11 +258,11 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       }
 
       // Patient
-      // XXX: this assumes that the "meldungen" contains every single Meldung for the
+      // XXX: this assumes that the "allMeldungenOfPatient" contains every single Meldung for the
       // patient
       // e.g. in case of Folgepakete, this might not be the case. The main Problem is
       // the Patient.deceased information which is not present in every single Paket.
-      var patient = patientMapper.map(obdsPatient, meldungen);
+      var patient = patientMapper.map(obdsPatient, allMeldungenOfPatient);
 
       var patientLookupResult = patientReferenceGenerator.apply(obdsPatient);
 
@@ -625,7 +650,8 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
               context.patient(),
               context.condition(),
               effective,
-              op));
+              op,
+              specimen));
     }
 
     if (modules.darm() != null) {
@@ -747,11 +773,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       var fruehereTumorerkrankungenExtensions =
           fruehereTumorErkrankungen.stream()
               .map(ReferenceUtils::createReferenceTo)
-              .map(
-                  reference ->
-                      new Extension(
-                          fhirProperties.getExtensions().getConditionOccurredFollowing(),
-                          reference))
+              .map(reference ->
+                  new Extension(
+                      fhirProperties.getExtensions().getConditionOccurredFollowing(), reference))
               .toList();
 
       // again, not great to modify the resource after its creation.
@@ -857,10 +881,8 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       var stProfile = Onkologie.Profiles.miiPrOnkoStrahlentherapie();
       var primaryProcedure =
           stProcedures.stream()
-              .filter(
-                  p ->
-                      p.getMeta().getProfile().stream()
-                          .anyMatch(c -> stProfile.equals(c.getValue())))
+              .filter(p ->
+                  p.getMeta().getProfile().stream().anyMatch(c -> stProfile.equals(c.getValue())))
               .findFirst();
 
       if (primaryProcedure.isPresent()) {
@@ -986,12 +1008,13 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     }
 
     var url = String.format("%s/%s", resource.getResourceType(), resource.getIdBase());
+    var fullUrl = fullUrlBase + url;
     // if a resource entry already exists, it will be replaced.
     // this should only be necessary for the Condition resource,
     // which can be created from the TumorzuordnungTyp present in all kinds of
     // Meldungen.
     var duplicateEntries =
-        bundle.getEntry().stream().filter(entry -> entry.getFullUrl().equals(url)).toList();
+        bundle.getEntry().stream().filter(entry -> entry.getFullUrl().equals(fullUrl)).toList();
 
     if (duplicateEntries.size() > 1) {
       throw new IllegalStateException(
@@ -1053,7 +1076,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     } else {
       bundle
           .addEntry()
-          .setFullUrl(url)
+          .setFullUrl(fullUrl)
           .setResource(resource)
           .getRequest()
           .setMethod(HTTPVerb.PUT)

@@ -1,5 +1,7 @@
 package io.github.bzkf.obdstofhir;
 
+import static org.apache.commons.lang3.StringUtils.normalizeSpace;
+
 import jakarta.annotation.PostConstruct;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -11,7 +13,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVRecord;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
@@ -21,7 +25,15 @@ public class SubstanzToAtcMapper {
   private static final String ATC_CODE_VALID_UNTIL_COLUMN =
       "ATC-Code g\u00FCltig bis (WHO-ATC alterations)";
 
-  private final Map<String, String> substanzToCode = new HashMap<>();
+  private static final String ATC_VERSION_COLUMN = "atc_version";
+
+  /**
+   * An ATC code and the version of the ATC classification it is from, which is null if the mapping
+   * file doesn't specify one.
+   */
+  public record AtcCode(@NonNull String code, @Nullable String version) {}
+
+  private final Map<String, AtcCode> substanzToCode = new HashMap<>();
   private static CSVFormat csvFormat =
       CSVFormat.DEFAULT
           .builder()
@@ -36,7 +48,7 @@ public class SubstanzToAtcMapper {
 
   @PostConstruct
   public void init() throws IOException {
-    var resource = new ClassPathResource("mappings/Umsetzungsleitfaden_Substanzen_2025-08.csv");
+    var resource = new ClassPathResource("mappings/Umsetzungsleitfaden_Substanzen_2026-07.csv");
 
     try (var reader = new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8)) {
       loadMappings(reader, false);
@@ -50,12 +62,13 @@ public class SubstanzToAtcMapper {
     }
   }
 
+  // normalizeSpace also handles non-breaking spaces, unlike strip() and Spring's StringUtils
   void loadMappings(Reader reader, boolean override) throws IOException {
     // whether the code currently stored for a Substanz comes from an expired row
     var storedIsExpired = new HashMap<String, Boolean>();
     for (var row : csvFormat.parse(reader)) {
-      var substanz = clean(row.get("Substanzbezeichnung"));
-      var code = clean(row.get("ATC-Code"));
+      var substanz = normalizeSpace(row.get("Substanzbezeichnung"));
+      var code = normalizeSpace(row.get("ATC-Code"));
 
       if (code.isEmpty() || "fehlt".equals(code)) {
         continue;
@@ -68,27 +81,28 @@ public class SubstanzToAtcMapper {
       // current one.
       var expired =
           row.isMapped(ATC_CODE_VALID_UNTIL_COLUMN)
-              && !clean(row.get(ATC_CODE_VALID_UNTIL_COLUMN)).isEmpty();
+              && !normalizeSpace(row.get(ATC_CODE_VALID_UNTIL_COLUMN)).isEmpty();
       var storedIsCurrent =
           substanzToCode.containsKey(substanz) && !storedIsExpired.getOrDefault(substanz, false);
 
       if (override || !expired || !storedIsCurrent) {
-        substanzToCode.put(substanz, code);
+        substanzToCode.put(substanz, new AtcCode(code, getVersion(row)));
         storedIsExpired.put(substanz, expired);
       }
     }
   }
 
-  /**
-   * Trims the value, including non-breaking spaces, which {@link String#trim()} and {@link
-   * String#strip()} both keep.
-   */
-  private static String clean(String value) {
-    return value.replace('\u00A0', ' ').strip();
+  private static @Nullable String getVersion(CSVRecord row) {
+    // isSet, since the column is optional in the extra mappings file
+    if (!row.isSet(ATC_VERSION_COLUMN)) {
+      return null;
+    }
+    var version = normalizeSpace(row.get(ATC_VERSION_COLUMN));
+    return version.isEmpty() ? null : version;
   }
 
-  public Optional<String> getCode(@NonNull String substanz) {
-    var code = substanzToCode.get(clean(substanz));
+  public Optional<AtcCode> getCode(@NonNull String substanz) {
+    var code = substanzToCode.get(normalizeSpace(substanz));
     return Optional.ofNullable(code);
   }
 }

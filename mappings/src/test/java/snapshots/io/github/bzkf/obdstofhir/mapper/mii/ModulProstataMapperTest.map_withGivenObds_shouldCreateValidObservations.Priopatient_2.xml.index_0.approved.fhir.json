@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "2857-1",
       "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
     } ]
