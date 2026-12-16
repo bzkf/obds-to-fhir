@@ -15,8 +15,9 @@ import tools.jackson.dataformat.xml.XmlMapper;
 public abstract class MapperTest {
 
   /** Scrubs the version suffix (e.g. {@code |2026.0.3}) from canonical profile URLs. */
+  // matches both releases and pre-releases, e.g. |2027.0.0 and |2027.0.0-ballot.1
   protected static final Scrubber PROFILE_VERSION_SCRUBBER =
-      new RegExScrubber("\\|[0-9]+\\.[0-9]+\\.[0-9]+-[^\"]+(?=\")", "");
+      new RegExScrubber("\\|[0-9]+\\.[0-9]+\\.[0-9]+(?:-[^\"]+)?(?=\")", "");
 
   /**
    * Provides the XmlMapper used in production, so tests parse oBDS v3 exactly like the application

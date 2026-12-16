@@ -5,6 +5,7 @@
   "dependencies": {
     "hl7.fhir.r4.core": "4.0.1",
     "de.medizininformatikinitiative.kerndatensatz.base": "2027.0.0",
+    "de.medizininformatikinitiative.kerndatensatz.medikation": "2027.0.0",
     "de.medizininformatikinitiative.kerndatensatz.onkologie": "2027.0.0-ballot.1"
   },
   "fhirVersions": [
