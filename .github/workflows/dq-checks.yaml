@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    uses: miracum/.github/.github/workflows/standard-build.yaml@cca0bcc51093bb9292344cdefd5eeff9cf41c973 # v1.32.1
+    uses: miracum/.github/.github/workflows/standard-build.yaml@e8c5415311bc15d1e4110b2e23c71e336b121253 # v1.33.2
     permissions:
       contents: write
       id-token: write
