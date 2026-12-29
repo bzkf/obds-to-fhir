@@ -16,6 +16,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
 
 env:
+  # The package cache of Firely Terminal. The location used by the Java validator can't be changed, it
+  # always uses /root/.fhir/packages, as do the packages shipped with the image. Use the same one for
+  # all of them, so each package is only downloaded once.
+  FHIR_PACKAGE_CACHE: /root/.fhir/packages
+
   # ModulProstataMapperTest:
   # error: Instance count is 2, which is not within the specified cardinality of 1..1 (for slice Diagnose)
   # error: Instance count is 0, which is not within the specified cardinality of 1..1 (for slice Operation)
@@ -26,9 +31,16 @@ env:
   # the first slice. Confirmed as a false positive: the same resource validates cleanly once it
   # is inside its Bundle with a resolvable (absolute) Bundle.entry.fullUrl, which is what
   # actually gets validated by the validate-bundles job.
+  #
+  # PatientMapperTest, TumorkonferenzMapperTest:
+  # error: Failed to convert ElementDefinition at Patient.address:Strassenanschrift.country...
+  # error: ... discriminator path 'reference.resolve()' leads to multiple ElementDefinitions
+  # Firely Terminal 5 is unable to load the KDS 2027 Patient and Therapieplan profiles, so these
+  # resources aren't validated here at all. The Java validator in the validate-bundles job supports
+  # the profiles and validates the Patient and CarePlan resources in the bundles.
   MAPPERS_TO_IGNORE_VALIDATION_ERRORS: |
     [
-      "TumorKonferenzMapperTest",
+      "TumorkonferenzMapperTest",
       "PatientMapperTest",
       "ModulProstataMapperTest"
     ]
@@ -61,7 +73,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            /github/home/.fhir/packages
+            /root/.fhir/packages
             fhirpkg.lock.json
           key: fhir-packages-expanded-${{ hashFiles('package.json') }}
           restore-keys: |
@@ -76,8 +88,12 @@ jobs:
         run: |
           fhir cache location --path
           fhir cache list
-          fhir restore || echo "::warning::fhir restore exited with code $?, checking the installed packages"
           PACKAGES_DIR=$(fhir cache location --path)
+          # The core package shipped with the image lacks the index Firely Terminal needs to expand its
+          # ValueSets below, so let it install its own.
+          R4_CORE_VERSION=$(jq -er '.dependencies["hl7.fhir.r4.core"]' package.json)
+          rm -rf "${PACKAGES_DIR:?}/hl7.fhir.r4.core#${R4_CORE_VERSION}"
+          fhir restore || echo "::warning::fhir restore exited with code $?, checking the installed packages"
           jq -r '.dependencies | to_entries[] | "\(.key)#\(.value)"' package.json | while read -r package; do
             if [ ! -d "$PACKAGES_DIR/$package" ]; then
               echo "::error::FHIR package $package is missing after fhir restore"
@@ -96,6 +112,9 @@ jobs:
         run: |
           R4_CORE_VERSION=$(jq -er '.dependencies["hl7.fhir.r4.core"]' package.json)
           fhir inflate --package "hl7.fhir.r4.core@${R4_CORE_VERSION}" --expand --force
+          # fhir inflate also succeeds if it didn't find anything to expand
+          jq -e '.expansion.contains | length > 0' \
+            "$(fhir cache location --path)/hl7.fhir.r4.core#${R4_CORE_VERSION}/package/ValueSet-medication-statement-status.json"
 
   validate-fhir-resource:
     name: validate fhir resources
@@ -131,7 +150,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            /github/home/.fhir/packages
+            /root/.fhir/packages
             fhirpkg.lock.json
           key: fhir-packages-expanded-${{ hashFiles('package.json') }}
           restore-keys: |
@@ -171,12 +190,12 @@ jobs:
           fhir config inflate All
           fhir config validate firely
 
-      - name: Cache FHIR packages
+      - name: Restore cached FHIR packages
         id: fhir-package-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            /github/home/.fhir/packages
+            /root/.fhir/packages
             fhirpkg.lock.json
           key: fhir-packages-expanded-${{ hashFiles('package.json') }}
           restore-keys: |
@@ -184,12 +203,12 @@ jobs:
 
       # de.medizininformatikinitiative.kerndatensatz.base#2027.0.0 depends on these packages, which
       # are only published on the BfArM terminology server (ZTS). Unlike Firely Terminal, the Java
-      # validator aborts on unresolvable dependencies, so install them to its package cache
-      # (/root/.fhir/packages, as it doesn't use $HOME).
+      # validator aborts on unresolvable dependencies, so install them to the package cache.
       # Requesting the token accepts the BfArM download conditions, see
       # https://terminologien.bfarm.de. The package contents must not be redistributed: don't add
-      # them to a build artifact.
+      # them to a build artifact or the GitHub Actions cache, which this job therefore only restores.
       - name: Install FHIR packages from the BfArM ZTS for the Java validator
+        id: zts-packages
         continue-on-error: true
         env:
           ZTS_URL: https://terminologien.bfarm.de
@@ -212,12 +231,16 @@ jobs:
             jq -er '"installed \(.name)#\(.version)"' "$dir/package/package.json"
           done
 
-      # informational only for now, evaluated alongside the .NET (Firely) validator below
-      # before switching over. Does not gate the build yet.
+      # The findings are informational only for now, evaluated alongside the .NET (Firely) validator
+      # below before switching over, so they don't gate the build yet. The step does fail if the
+      # validator didn't produce a report, i.e. if nothing was validated at all. It's skipped if the
+      # ZTS is unavailable. Codes of the ICD-O-3 editions 2003 and 2014 are always reported, since
+      # the ZTS only has the edition 2019.
       # validates all bundles in a single validator_cli.jar invocation (one shared FHIR
       # context load instead of one per file) and produces one combined HTML report.
       - name: Validate bundles (Java validator)
-        continue-on-error: true
+        id: java-validator
+        if: ${{ steps.zts-packages.outcome == 'success' }}
         run: |
           # derives the -version/-ig args for the Java validator (validator_cli.jar) directly
           # from package.json, so it stays in sync with whatever packages are declared there.
@@ -227,12 +250,22 @@ jobs:
             ($base + $igs) | join(" ")
           ' package.json)
           echo "Derived validator args: $VALIDATOR_ARGS"
+          EXIT_CODE=0
           # shellcheck disable=SC2086 # VALIDATOR_ARGS must word-split into separate flags
           java -jar /usr/local/bin/validator_cli.jar \
             mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperTest/*.fhir.json \
-            $VALIDATOR_ARGS -html-output=java-validator-bundles-report.html
+            $VALIDATOR_ARGS -html-output=java-validator-bundles-report.html || EXIT_CODE=$?
+
+          if [ ! -s java-validator-bundles-report.html ]; then
+            echo "::error::The Java validator exited with code $EXIT_CODE without producing a report"
+            exit 1
+          fi
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::warning::The Java validator found errors, see the java-validator-bundles-report artifact"
+          fi
 
       - name: Upload Java validator bundle report
+        if: ${{ steps.java-validator.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: java-validator-bundles-report
