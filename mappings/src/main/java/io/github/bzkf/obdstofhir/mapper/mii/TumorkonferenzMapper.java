@@ -47,7 +47,12 @@ public class TumorkonferenzMapper extends ObdsToFhirMapper {
       category.addCoding(
           Onkologie.CodeSystems.MiiCsOnkoTherapieplanungTyp.fromValueOrThrow(tk.getTyp()).coding());
     } else {
-      category.addExtension(DataAbsentReason.unknown());
+      // the profile requires a coding with a system and code
+      category
+          .addCoding()
+          .setSystem(Onkologie.CodeSystems.miiCsOnkoTherapieplanungTyp())
+          .getCodeElement()
+          .addExtension(DataAbsentReason.unknown());
     }
 
     carePlan.addCategory(category);
