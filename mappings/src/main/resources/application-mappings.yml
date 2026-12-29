@@ -123,9 +123,11 @@ fhir:
       # The job always ships with the mappings from <https://plattform65c.atlassian.net/wiki/spaces/UMK/pages/15532506/Substanzen>,
       # if the extra file contains duplicate mappings to the default ones, the ones from this file take precedence.
       # The optional column `atc_version` sets the ATC version of the code. If it is missing or empty, `fhir.codings.atc.version` is used. If that is unset too, the version is marked as unknown.
+      # If a mapping is added for a Substanz that was previously processed without an ATC code, reprocessing it updates the MedicationStatement to reference the new Medication. The old Medication, which only has the Bezeichnung as text, is not deleted and remains unreferenced.
       extra-mappings-file-path: ""
     weitere-klassifikationen:
       # -- ⚠️ Experimental! Path to a CSV file containing additional Weitere Klassifikationen -> SNOMED code mappings.
-      # The CSV file needs to have these columns: `name;stadium;snomed_code;snomed_display;value_snomed_code;value_snomed_display`, all columns must be seperated by `;`.
+      # The CSV file needs to have these columns: `name;stadium;code_system;code_version;code_code;code_display;value_system;value_version;value_code;value_display`, all columns must be seperated by `;`.
+      # If `code_version` or `value_version` is empty for a SNOMED CT code, `fhir.codings.snomed.version` is used.
       # if the extra file contains duplicate mappings to the default ones, the ones from this file take precedence.
       extra-mappings-file-path: ""

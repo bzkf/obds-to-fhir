@@ -2402,21 +2402,7 @@
           "userSelected": false
         } ],
         "text": "Cisplatin"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",

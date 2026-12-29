@@ -824,9 +824,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
               syst, context.patient(), procedureReference, context.condition());
       for (var mapResults : results) {
         mappedResources.add(mapResults.medicationStatement());
-        if (mapResults.medication().isPresent()) {
-          mappedResources.add(mapResults.medication().get());
-        }
+        mappedResources.add(mapResults.medication());
       }
     }
 

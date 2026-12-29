@@ -1,5 +1,7 @@
 package io.github.bzkf.obdstofhir.mapper.mii;
 
+import static org.apache.commons.lang3.StringUtils.normalizeSpace;
+
 import de.basisdatensatz.obds.v3.SYSTTyp;
 import de.basisdatensatz.obds.v3.SYSTTyp.Meldeanlass;
 import de.basisdatensatz.obds.v3.SYSTTyp.MengeSubstanz;
@@ -15,7 +17,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 import org.apache.commons.lang3.Validate;
 import org.hl7.fhir.r4.model.*;
 import org.jspecify.annotations.NonNull;
@@ -29,7 +30,7 @@ import org.springframework.util.StringUtils;
 @Service
 public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapper {
   public record SystemischeTherapieMappingResults(
-      MedicationStatement medicationStatement, Optional<Medication> medication) {}
+      MedicationStatement medicationStatement, Medication medication) {}
 
   private static final Logger LOG =
       LoggerFactory.getLogger(SystemischeTherapieMedicationStatementMapper.class);
@@ -77,9 +78,6 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
         LOG.warn("Substanz in Systemische Therapie is missing ATC code or Bezeichnung.");
       }
 
-      var mapping =
-          new SystemischeTherapieMappingResults(systMedicationStatement, Optional.empty());
-
       var substanzId = "";
       Coding atcCode = null;
 
@@ -100,58 +98,12 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
         // with just the Substanz).
         substanzId = substanz.getBezeichnung();
 
-        var mappedCode = substanzToAtcMapper.getCode(substanz.getBezeichnung());
-        if (mappedCode.isPresent()) {
-          // the version is from the mapping file, or the configured one if the file has none
-          var version = mappedCode.get().version();
-          if (version == null) {
-            version = fhirProperties.getCodings().atc().getVersion();
-          }
-          atcCode = createAtcCoding(mappedCode.get().code(), version).setUserSelected(false);
-        } else {
-          LOG.warn(
-              "Substanz in Systemische Therapie with Bezeichnung '{}' could not be mapped to an ATC code.",
-              substanz.getBezeichnung());
-          var absentCodeableConcept = new CodeableConcept();
-          absentCodeableConcept.setText(substanz.getBezeichnung());
-          // the profile requires at least one coding. Don't set the ATC system: it would turn this
-          // into an ATC coding, which requires a code and a version.
-          absentCodeableConcept.addCoding().addExtension(DataAbsentReason.asText());
-
-          systMedicationStatement.setMedication(absentCodeableConcept);
-        }
+        atcCode = findAtcCoding(substanz.getBezeichnung());
       }
 
-      // if the atc code is present, then the MedicationStatement
-      // should reference a Medication resource, otherwise a CodeableConcept
-      // with the Bezeichnung as text is already set
-      if (atcCode != null) {
-        var medication = new Medication();
-        medication.getMeta().addProfile(Medikation.Profiles.miiPrMedikationMedication());
-        var medicationIdentifier =
-            new Identifier()
-                .setSystem(
-                    fhirProperties
-                        .getSystems()
-                        .getIdentifiers()
-                        .getSystemischeTherapieMedicationId())
-                .setValue(atcCode.getCode());
-        medication.addIdentifier(medicationIdentifier);
-        medication.setId(IdUtils.fromIdentifier(medicationIdentifier));
-
-        medication.setCode(new CodeableConcept(atcCode).setText(substanz.getBezeichnung()));
-
-        var absentCodeableConcept = new CodeableConcept();
-        var absentCode = fhirProperties.getCodings().snomed();
-        absentCode.getCodeElement().addExtension(DataAbsentReason.notApplicable());
-        absentCodeableConcept.addCoding(absentCode);
-        medication.addIngredient().setItem(absentCodeableConcept);
-
-        systMedicationStatement.setMedication(
-            ReferenceUtils.createReferenceTo(medication).setDisplay(substanz.getBezeichnung()));
-        mapping =
-            new SystemischeTherapieMappingResults(systMedicationStatement, Optional.of(medication));
-      }
+      var medication = createMedication(atcCode, substanz.getBezeichnung());
+      systMedicationStatement.setMedication(
+          ReferenceUtils.createReferenceTo(medication).setDisplay(substanz.getBezeichnung()));
 
       setIdentifierAndId(
           systMedicationStatement,
@@ -185,12 +137,68 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
 
       systMedicationStatement.addReasonReference(primaryConditionReference);
 
-      result.add(mapping);
+      result.add(new SystemischeTherapieMappingResults(systMedicationStatement, medication));
     }
 
     MDC.remove("SYST_ID");
 
     return result;
+  }
+
+  private @Nullable Coding findAtcCoding(@Nullable String bezeichnung) {
+    if (!StringUtils.hasText(bezeichnung)) {
+      return null;
+    }
+
+    var mappedCode = substanzToAtcMapper.getCode(bezeichnung);
+    if (mappedCode.isEmpty()) {
+      LOG.warn(
+          "Substanz in Systemische Therapie with Bezeichnung '{}' could not be mapped to an ATC code.",
+          bezeichnung);
+      return null;
+    }
+
+    // the version is from the mapping file, or the configured one if the file has none
+    var version = mappedCode.get().version();
+    if (version == null) {
+      version = fhirProperties.getCodings().atc().getVersion();
+    }
+    return createAtcCoding(mappedCode.get().code(), version).setUserSelected(false);
+  }
+
+  /**
+   * Creates the Medication referenced by the MedicationStatement. Without an ATC code, it only has
+   * the Bezeichnung as text: the profile doesn't require a coding.
+   */
+  private Medication createMedication(@Nullable Coding atcCode, @Nullable String bezeichnung) {
+    var medication = new Medication();
+    medication.getMeta().addProfile(Medikation.Profiles.miiPrMedikationMedication());
+
+    var code = new CodeableConcept();
+    String identifierValue;
+    if (atcCode != null) {
+      code.addCoding(atcCode).setText(bezeichnung);
+      identifierValue = atcCode.getCode();
+    } else if (StringUtils.hasText(bezeichnung)) {
+      code.setText(bezeichnung);
+      // the prefix makes sure that a Bezeichnung is never the same as an ATC code
+      identifierValue = "Bezeichnung-" + normalizeSpace(bezeichnung);
+    } else {
+      code.addExtension(DataAbsentReason.unknown());
+      identifierValue = "unknown";
+    }
+    medication.setCode(code);
+
+    // not slugified, since different Bezeichnungen could then end up as the same Medication
+    var identifier =
+        new Identifier()
+            .setSystem(
+                fhirProperties.getSystems().getIdentifiers().getSystemischeTherapieMedicationId())
+            .setValue(identifierValue);
+    medication.addIdentifier(identifier);
+    medication.setId(IdUtils.fromIdentifier(identifier));
+
+    return medication;
   }
 
   private Coding createAtcCoding(String code, @Nullable String version) {

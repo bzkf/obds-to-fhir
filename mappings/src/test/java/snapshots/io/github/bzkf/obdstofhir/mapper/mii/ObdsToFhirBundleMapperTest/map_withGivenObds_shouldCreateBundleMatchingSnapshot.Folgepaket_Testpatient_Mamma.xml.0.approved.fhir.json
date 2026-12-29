@@ -261,21 +261,7 @@
           "userSelected": false
         } ],
         "text": "Cyclophosphamid"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
@@ -340,21 +326,7 @@
           "userSelected": false
         } ],
         "text": "Epirubicin"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
@@ -376,14 +348,9 @@
         "reference": "Procedure/de875a1e1285ad0484739a80e4d58a12a2c1483dcc097458852a16ce1b264736"
       } ],
       "status": "completed",
-      "medicationCodeableConcept": {
-        "coding": [ {
-          "extension": [ {
-            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-            "valueCode": "as-text"
-          } ]
-        } ],
-        "text": "Taxotere"
+      "medicationReference": {
+        "reference": "Medication/08966dc5337be88fdaa7f584f6cc20690fe609562d8a0cd3c45aecaca3dcd5a9",
+        "display": "Taxotere"
       },
       "subject": {
         "reference": "Patient/9142ee3ff7990f826ada966f03da267e0fe662f73858158f5e868b772cd68730",
@@ -403,6 +370,26 @@
     "request": {
       "method": "PUT",
       "url": "MedicationStatement/a246e3481c0ddce74570a437e5ce6d40d81f84a0f6f7de9d29823305c0107d04"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/08966dc5337be88fdaa7f584f6cc20690fe609562d8a0cd3c45aecaca3dcd5a9",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "08966dc5337be88fdaa7f584f6cc20690fe609562d8a0cd3c45aecaca3dcd5a9",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+        "value": "Bezeichnung-Taxotere"
+      } ],
+      "code": {
+        "text": "Taxotere"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/08966dc5337be88fdaa7f584f6cc20690fe609562d8a0cd3c45aecaca3dcd5a9"
     }
   }, {
     "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/687b11e821fce78dfbb84ce76cf145d062cdd8174f1f9b1b00622e2480e3328a",

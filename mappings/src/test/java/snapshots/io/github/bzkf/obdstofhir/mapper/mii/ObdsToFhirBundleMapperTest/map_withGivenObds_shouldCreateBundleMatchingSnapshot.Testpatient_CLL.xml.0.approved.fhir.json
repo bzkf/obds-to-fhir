@@ -264,21 +264,7 @@
           "userSelected": false
         } ],
         "text": "Cyclophosphamid"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
@@ -342,21 +328,7 @@
           "userSelected": false
         } ],
         "text": "Rituximab"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
@@ -420,21 +392,7 @@
           "userSelected": false
         } ],
         "text": "Fludarabin"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
@@ -1087,7 +1045,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1149099005",
           "display": "Binet staging classification for chronic lymphocytic leukemia (tumor staging)"
         } ],

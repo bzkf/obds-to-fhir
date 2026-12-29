@@ -460,21 +460,7 @@
           "userSelected": false
         } ],
         "text": "Oxaliplatin"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
@@ -496,14 +482,9 @@
         "reference": "Procedure/f6ed3b0fa56f326e5a7aec89c9c57decd6bef29b24da97bb20060c0b6a5baebe"
       } ],
       "status": "completed",
-      "medicationCodeableConcept": {
-        "coding": [ {
-          "extension": [ {
-            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-            "valueCode": "as-text"
-          } ]
-        } ],
-        "text": "5-Fluorouracil"
+      "medicationReference": {
+        "reference": "Medication/b3668a7969769f3a9fd3cc448e8c8be7dfbbfdcbf51736a4fb21674ab5768747",
+        "display": "5-Fluorouracil"
       },
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
@@ -523,6 +504,26 @@
     "request": {
       "method": "PUT",
       "url": "MedicationStatement/80f7337b98988210f5caafb650ef66dfa4ff276d249e38a732dfa0f6faf9b0d4"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/b3668a7969769f3a9fd3cc448e8c8be7dfbbfdcbf51736a4fb21674ab5768747",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "b3668a7969769f3a9fd3cc448e8c8be7dfbbfdcbf51736a4fb21674ab5768747",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+        "value": "Bezeichnung-5-Fluorouracil"
+      } ],
+      "code": {
+        "text": "5-Fluorouracil"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/b3668a7969769f3a9fd3cc448e8c8be7dfbbfdcbf51736a4fb21674ab5768747"
     }
   }, {
     "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/MedicationStatement/5155ba198d1d251ce2f4fc29bc802d4496c7f15b65ada0e16e4372f8eb32ec60",
@@ -583,21 +584,7 @@
           "userSelected": false
         } ],
         "text": "Folinsäure"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/11000274103/version/20261115",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",

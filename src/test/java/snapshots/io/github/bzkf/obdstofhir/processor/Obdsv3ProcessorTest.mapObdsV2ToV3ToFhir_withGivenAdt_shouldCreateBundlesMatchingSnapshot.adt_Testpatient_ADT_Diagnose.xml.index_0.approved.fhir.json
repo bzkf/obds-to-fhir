@@ -320,7 +320,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "396921005",
           "display": "World Health Organization grade finding for central nervous system tumor (finding)"
         } ],
@@ -347,7 +347,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "396924002",
           "display": "World Health Organization grade III central nervous system tumor (finding)"
         } ],
