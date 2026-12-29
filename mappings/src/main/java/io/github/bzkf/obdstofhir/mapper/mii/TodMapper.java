@@ -40,12 +40,7 @@ public class TodMapper extends ObdsToFhirMapper {
             todesZeitpunkt);
 
     // Code | 184305005 | Cause of death (observable entity)
-    var snomedCode =
-        fhirProperties
-            .getCodings()
-            .snomed()
-            .setCode("184305005")
-            .setDisplay("Cause of death (observable entity)");
+    var snomedCode = snomed("184305005", "Cause of death (observable entity)");
     observation.setCode(new CodeableConcept(snomedCode));
 
     // Interpretation | Tod Tumorbedingt

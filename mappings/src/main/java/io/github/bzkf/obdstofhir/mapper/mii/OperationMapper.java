@@ -54,12 +54,7 @@ public class OperationMapper extends ObdsToFhirMapper {
     var parentProcedure = createBaseProcedure(op, op.getOPID(), subject, condition);
 
     parentProcedure.setCode(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("387713003")
-                .setDisplay("Surgical procedure (procedure)")));
+        new CodeableConcept(snomed("387713003", "Surgical procedure (procedure)")));
 
     if (op.getModulDarm() != null) {
       // the KRK Anastomoseninsuffizienz Observation references this (parent) Procedure as its
@@ -113,13 +108,7 @@ public class OperationMapper extends ObdsToFhirMapper {
           break;
       }
 
-      procedure.setCategory(
-          new CodeableConcept(
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode(categoryCode)
-                  .setDisplay(categoryDisplay)));
+      procedure.setCategory(new CodeableConcept(snomed(categoryCode, categoryDisplay)));
 
       MDC.remove("opsCode");
 

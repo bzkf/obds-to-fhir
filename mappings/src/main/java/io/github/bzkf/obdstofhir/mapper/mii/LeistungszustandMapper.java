@@ -90,17 +90,8 @@ public class LeistungszustandMapper extends ObdsToFhirMapper {
 
     var codeConcept = new CodeableConcept();
     codeConcept.addCoding(
-        fhirProperties
-            .getCodings()
-            .snomed()
-            .setCode("761869008")
-            .setDisplay("Karnofsky Performance Status score (observable entity)"));
-    codeConcept.addCoding(
-        fhirProperties
-            .getCodings()
-            .loinc()
-            .setCode("89243-0")
-            .setDisplay("Karnofsky Performance Status score"));
+        snomed("761869008", "Karnofsky Performance Status score (observable entity)"));
+    codeConcept.addCoding(loinc("89243-0", "Karnofsky Performance Status score"));
 
     observation.setCode(codeConcept);
 
@@ -151,18 +142,10 @@ public class LeistungszustandMapper extends ObdsToFhirMapper {
 
     var codeConcept = new CodeableConcept();
     codeConcept.addCoding(
-        fhirProperties
-            .getCodings()
-            .snomed()
-            .setCode("423740007")
-            .setDisplay(
-                "Eastern Cooperative Oncology Group performance status (observable entity)"));
-    codeConcept.addCoding(
-        fhirProperties
-            .getCodings()
-            .loinc()
-            .setCode("89262-0")
-            .setDisplay("ECOG Performance Status [Interpretation]"));
+        snomed(
+            "423740007",
+            "Eastern Cooperative Oncology Group performance status (observable entity)"));
+    codeConcept.addCoding(loinc("89262-0", "ECOG Performance Status [Interpretation]"));
 
     observation.setCode(codeConcept);
 

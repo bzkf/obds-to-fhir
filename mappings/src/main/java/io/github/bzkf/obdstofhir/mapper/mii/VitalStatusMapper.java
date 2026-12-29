@@ -49,13 +49,7 @@ public class VitalStatusMapper extends ObdsToFhirMapper {
                 .setCode("survey"));
     observation.addCategory(category);
 
-    var code =
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("67162-8")
-                .setDisplay("Patient Disposition"));
+    var code = new CodeableConcept(loinc("67162-8", "Patient Disposition"));
 
     observation.setCode(code);
     // set effectiveDateTime

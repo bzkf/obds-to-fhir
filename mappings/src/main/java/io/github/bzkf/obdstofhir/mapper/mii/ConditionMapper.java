@@ -86,12 +86,7 @@ public class ConditionMapper extends ObdsToFhirMapper {
     if (meldung.getDiagnose() == null) {
       LOG.debug(
           "Diagnose is null for Meldung. Only the Tumorzuordnung and Pathologie, if any, will be used to create the Condition.");
-      var tag =
-          fhirProperties
-              .getCodings()
-              .snomed()
-              .setCode("255599008")
-              .setDisplay("Incomplete (qualifier value)");
+      var tag = snomed("255599008", "Incomplete (qualifier value)");
       condition.getMeta().addTag(tag);
     }
 
@@ -103,13 +98,7 @@ public class ConditionMapper extends ObdsToFhirMapper {
     condition.setSubject(patient);
     condition.getMeta().addProfile(Onkologie.Profiles.miiPrOnkoDiagnosePrimaertumor());
 
-    condition.addCategory(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("55342001")
-                .setDisplay("Neoplastic disease")));
+    condition.addCategory(new CodeableConcept(snomed("55342001", "Neoplastic disease")));
 
     var tumorzuordnung = meldung.getTumorzuordnung();
 

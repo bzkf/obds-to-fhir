@@ -121,12 +121,7 @@ public class SystemischeTherapieProcedureMapper extends ObdsToFhirMapper {
     Coding category = null;
     Coding code = null;
 
-    var medicationCategory =
-        fhirProperties
-            .getCodings()
-            .snomed()
-            .setCode("18629005")
-            .setDisplay("Administration of drug or medicament (procedure)");
+    var medicationCategory = snomed("18629005", "Administration of drug or medicament (procedure)");
 
     switch (therapieart) {
       case CH, IM, CI, CIZ, CZ, IZ, ZS -> {
@@ -144,39 +139,12 @@ public class SystemischeTherapieProcedureMapper extends ObdsToFhirMapper {
         code = opsKategorie("6-00", "Applikation von Medikamenten");
       }
       case WW ->
-          code =
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode("373818007")
-                  .setDisplay("No anti-cancer treatment - watchful waiting (finding)");
-      case AS ->
-          code =
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode("424313000")
-                  .setDisplay("Active surveillance (regime/therapy)");
-      case WS ->
-          code =
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode("310341009")
-                  .setDisplay("Follow-up (wait and see) (finding)");
+          code = snomed("373818007", "No anti-cancer treatment - watchful waiting (finding)");
+      case AS -> code = snomed("424313000", "Active surveillance (regime/therapy)");
+      case WS -> code = snomed("310341009", "Follow-up (wait and see) (finding)");
       case SO -> {
-        category =
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("394841004")
-                .setDisplay("Other category (qualifier value)");
-        code =
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("74964007")
-                .setDisplay("Other (qualifier value)");
+        category = snomed("394841004", "Other category (qualifier value)");
+        code = snomed("74964007", "Other (qualifier value)");
       }
     }
 

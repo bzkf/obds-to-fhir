@@ -62,13 +62,7 @@ public class VerlaufshistologieObservationMapper extends ObdsToFhirMapper {
       observation.setStatus(Observation.ObservationStatus.FINAL);
 
       // Code
-      var code =
-          new CodeableConcept(
-              fhirProperties
-                  .getCodings()
-                  .loinc()
-                  .setCode("59847-4")
-                  .setDisplay("Histology and Behavior ICD-O-3 Cancer"));
+      var code = new CodeableConcept(loinc("59847-4", "Histology and Behavior ICD-O-3 Cancer"));
       observation.setCode(code);
 
       // subject

@@ -39,11 +39,7 @@ public class VerlaufObservationMapper extends ObdsToFhirMapper {
     // Code
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("396432002")
-                .setDisplay("Status of regression of tumor (observable entity)")));
+            snomed("396432002", "Status of regression of tumor (observable entity)")));
 
     // Subject
     observation.setSubject(patient);
@@ -66,11 +62,7 @@ public class VerlaufObservationMapper extends ObdsToFhirMapper {
           new Observation.ObservationComponentComponent()
               .setCode(
                   new CodeableConcept(
-                      fhirProperties
-                          .getCodings()
-                          .snomed()
-                          .setCode("445200009")
-                          .setDisplay("Status of residual neoplasm (observable entity)")))
+                      snomed("445200009", "Status of residual neoplasm (observable entity)")))
               .setValue(new CodeableConcept(tumorstatusPrimaertumor.coding())));
     }
 
@@ -84,12 +76,9 @@ public class VerlaufObservationMapper extends ObdsToFhirMapper {
           new Observation.ObservationComponentComponent()
               .setCode(
                   new CodeableConcept(
-                      fhirProperties
-                          .getCodings()
-                          .snomed()
-                          .setCode("399656008")
-                          .setDisplay(
-                              "Presence of metastatic neoplasm in regional lymph node (observable entity)")))
+                      snomed(
+                          "399656008",
+                          "Presence of metastatic neoplasm in regional lymph node (observable entity)")))
               .setValue(new CodeableConcept(tumorstatusLymphknoten.coding())));
     }
 
@@ -103,11 +92,7 @@ public class VerlaufObservationMapper extends ObdsToFhirMapper {
           new Observation.ObservationComponentComponent()
               .setCode(
                   new CodeableConcept(
-                      fhirProperties
-                          .getCodings()
-                          .snomed()
-                          .setCode("399608002")
-                          .setDisplay("Status of distant metastasis (observable entity)")))
+                      snomed("399608002", "Status of distant metastasis (observable entity)")))
               .setValue(new CodeableConcept(tumorstatusFernmetastasen.coding())));
     }
 

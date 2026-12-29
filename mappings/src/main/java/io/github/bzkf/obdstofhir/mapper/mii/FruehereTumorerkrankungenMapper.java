@@ -71,13 +71,7 @@ public class FruehereTumorerkrankungenMapper extends ObdsToFhirMapper {
     condition.setSubject(patient);
     condition.getMeta().addProfile(Onkologie.Profiles.miiPrOnkoFruehereTumorerkrankung());
 
-    condition.addCategory(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("55342001")
-                .setDisplay("Neoplastic disease")));
+    condition.addCategory(new CodeableConcept(snomed("55342001", "Neoplastic disease")));
 
     if (fruehereTumorerkrankung.getICD() != null
         && StringUtils.hasText(fruehereTumorerkrankung.getICD().getCode())) {

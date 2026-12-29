@@ -171,13 +171,7 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
             condition,
             effective);
 
-    observation.setCode(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("33748-5")
-                .setDisplay("Distance from anal verge")));
+    observation.setCode(new CodeableConcept(loinc("33748-5", "Distance from anal verge")));
 
     setDistanceValue(observation, modulDarm.getRektumAbstandAnokutanlinie(), "cm");
 
@@ -207,12 +201,9 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
     // default to the macroscopy code, matching the official MII example.
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("81175-2")
-                .setDisplay(
-                    "Distance of tumor from closest margin [Length] in Specimen by Macroscopy")));
+            loinc(
+                "81175-2",
+                "Distance of tumor from closest margin [Length] in Specimen by Macroscopy")));
 
     setDistanceValue(observation, modulDarm.getRektumAbstandAboralerResektionsrand(), "mm");
 
@@ -245,13 +236,10 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
     // default to the macroscopy code, matching the official MII example.
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("81176-0")
-                .setDisplay(
-                    "Distance of tumor from circumferential resection margin [Length] in Specimen"
-                        + " by Macroscopy")));
+            loinc(
+                "81176-0",
+                "Distance of tumor from circumferential resection margin [Length] in Specimen"
+                    + " by Macroscopy")));
 
     setDistanceValue(observation, modulDarm.getRektumAbstandCircResektionsebene(), "mm");
 
@@ -321,12 +309,7 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
             effective);
 
     observation.setCode(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("236091002")
-                .setDisplay("Large intestine anastomotic leak (disorder)")));
+        new CodeableConcept(snomed("236091002", "Large intestine anastomotic leak (disorder)")));
 
     var coding =
         Onkologie.CodeSystems.MiiCsOnkoKrkAnastomoseninsuffizienz.fromValueOrThrow(
@@ -358,11 +341,7 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
 
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("97816-3")
-                .setDisplay("American society of anesthesiologists morbidity state")));
+            loinc("97816-3", "American society of anesthesiologists morbidity state")));
 
     var value =
         new CodeableConcept(
@@ -370,12 +349,7 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
 
     var loincAnswer = ASA_LOINC_ANSWERS.get(modulDarm.getASA());
     if (loincAnswer != null) {
-      value.addCoding(
-          fhirProperties
-              .getCodings()
-              .loinc()
-              .setCode(loincAnswer.code())
-              .setDisplay(loincAnswer.display()));
+      value.addCoding(loinc(loincAnswer.code(), loincAnswer.display()));
     }
 
     observation.setValue(value);
@@ -403,21 +377,11 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
         fhirProperties.getSystems().getIdentifiers().getKrkStomaMarkierungProcedureId(),
         meldungId + "-modul-darm-stoma-markierung");
 
-    procedure.setCategory(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("387713003")
-                .setDisplay("Surgical procedure")));
+    procedure.setCategory(new CodeableConcept(snomed("387713003", "Surgical procedure")));
 
     procedure.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("225134005")
-                .setDisplay("Marking position of planned stoma site (procedure)")));
+            snomed("225134005", "Marking position of planned stoma site (procedure)")));
 
     // the oBDS code only documents whether/how the marking was done, so we derive
     // status/statusReason from it, based on the MII_CM_Onko_KRK_Stoma_oBDS_SCT ConceptMap.
@@ -433,38 +397,21 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
       case "N" -> {
         procedure.setStatus(Procedure.ProcedureStatus.NOTDONE);
         procedure.setStatusReason(
-            new CodeableConcept(
-                fhirProperties
-                    .getCodings()
-                    .snomed()
-                    .setCode("262008008")
-                    .setDisplay("Not performed (qualifier value)")));
+            new CodeableConcept(snomed("262008008", "Not performed (qualifier value)")));
       }
       case "K" -> {
         procedure.setStatus(Procedure.ProcedureStatus.NOTDONE);
         procedure.setStatusReason(
-            new CodeableConcept(
-                fhirProperties
-                    .getCodings()
-                    .snomed()
-                    .setCode("428119001")
-                    .setDisplay("Procedure not indicated (situation)")));
+            new CodeableConcept(snomed("428119001", "Procedure not indicated (situation)")));
       }
       case "S" -> {
         procedure.setStatus(Procedure.ProcedureStatus.UNKNOWN);
         procedure.setStatusReason(
-            new CodeableConcept(
-                fhirProperties
-                    .getCodings()
-                    .snomed()
-                    .setCode("373068000")
-                    .setDisplay("Undetermined (qualifier value)")));
+            new CodeableConcept(snomed("373068000", "Undetermined (qualifier value)")));
       }
       default -> {
         procedure.setStatus(Procedure.ProcedureStatus.UNKNOWN);
-        procedure.setStatusReason(
-            new CodeableConcept(
-                fhirProperties.getCodings().snomed().setCode("261665006").setDisplay("Unknown")));
+        procedure.setStatusReason(new CodeableConcept(snomed("261665006", "Unknown")));
       }
     }
 
@@ -493,13 +440,7 @@ public class ModulDarmMapper extends ObdsToFhirMapper {
       observation.setSpecimen(specimen);
     }
 
-    observation.setCode(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("69548-6")
-                .setDisplay("Genetic variant assessment")));
+    observation.setCode(new CodeableConcept(loinc("69548-6", "Genetic variant assessment")));
 
     observation.addCategory(observationCategory(ObservationCategory.LABORATORY));
     observation.addCategory(

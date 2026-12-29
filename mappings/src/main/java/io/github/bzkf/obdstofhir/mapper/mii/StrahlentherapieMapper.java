@@ -314,12 +314,7 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
     // evaluates to true
     // in that case, we want to default to radiotherapy
     if (!bestrahlungenWithApplikationsart.isEmpty() && allMetabolic) {
-      var category =
-          fhirProperties
-              .getCodings()
-              .snomed()
-              .setCode("399315003")
-              .setDisplay("Radionuclide therapy");
+      var category = snomed("399315003", "Radionuclide therapy");
 
       var code = opsKategorie("8-53", "Nuklearmedizinische Therapie");
 
@@ -338,12 +333,7 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
                 + "Defaulting to radiotherapy for the whole-resource code and category.");
       }
 
-      var category =
-          fhirProperties
-              .getCodings()
-              .snomed()
-              .setCode("1287742003")
-              .setDisplay("Radiotherapy (procedure)");
+      var category = snomed("1287742003", "Radiotherapy (procedure)");
       var code = opsKategorie("8-52", "Strahlentherapie");
 
       return new StrahlenTherapieCategoryAndCode(
