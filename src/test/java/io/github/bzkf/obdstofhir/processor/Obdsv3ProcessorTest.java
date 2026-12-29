@@ -95,7 +95,6 @@ import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
       WeitereKlassifikationMapper.class,
       Obdsv2v3MapperConfig.class,
       Obdsv2v3MapperProperties.class,
-      ErstdiagnoseEvidenzListMapper.class,
       NebenwirkungMapper.class,
       PatientReferenceGenerator.class,
       SubstanzToAtcMapper.class,
@@ -242,14 +241,13 @@ class Obdsv3ProcessorTest extends MapperTest {
 
       var conditions =
           outputRecords.stream()
-              .map(
-                  r ->
-                      BundleUtil.toListOfResourcesOfType(ctx, (Bundle) r.value, Condition.class)
-                          .getFirst()
-                          .getCode()
-                          .getCoding()
-                          .getFirst()
-                          .getCode())
+              .map(r ->
+                  BundleUtil.toListOfResourcesOfType(ctx, (Bundle) r.value, Condition.class)
+                      .getFirst()
+                      .getCode()
+                      .getCoding()
+                      .getFirst()
+                      .getCode())
               .toList();
 
       // validate prioritization
@@ -336,12 +334,11 @@ class Obdsv3ProcessorTest extends MapperTest {
 
       var kafkaMessageKeys = new HashSet<>();
       AtomicInteger dulpicateKeyCount = new AtomicInteger();
-      keys.forEach(
-          keyInTopic -> {
-            if (kafkaMessageKeys.add(keyInTopic)) {
-              dulpicateKeyCount.getAndIncrement();
-            }
-          });
+      keys.forEach(keyInTopic -> {
+        if (kafkaMessageKeys.add(keyInTopic)) {
+          dulpicateKeyCount.getAndIncrement();
+        }
+      });
       assertThat(dulpicateKeyCount.get()).isLessThan(2);
     }
   }
@@ -393,14 +390,30 @@ class Obdsv3ProcessorTest extends MapperTest {
 
     assertThat(fruehereTumorerkrankungen)
         .isNotEmpty()
-        .allSatisfy(
-            condition -> {
-              var assertedDate =
-                  condition.getExtensionByUrl(
-                      "http://hl7.org/fhir/StructureDefinition/condition-assertedDate");
-              assertThat(assertedDate.getValue().primitiveValue()).matches("20\\d{2}");
-              assertThat(condition.getIdentifierFirstRep().getValue()).matches(".*-20\\d{2}");
-            });
+        .allSatisfy(condition -> {
+          var assertedDate =
+              condition.getExtensionByUrl(
+                  "http://hl7.org/fhir/StructureDefinition/condition-assertedDate");
+          assertThat(assertedDate.getValue().primitiveValue()).matches("20\\d{2}");
+          assertThat(condition.getIdentifierFirstRep().getValue()).matches(".*-20\\d{2}");
+        });
+  }
+
+  @Test
+  void process_withTodMeldungOfAnotherTumor_shouldSetPatientDeceasedInEveryBundle()
+      throws IOException {
+    // both belong to patient 10: Testpatient_1.xml contains the Tod Meldung and is grouped as
+    // tumor 101, Test_ST_1.xml is a Meldung of tumor 1
+    var bundles = processAll("Testpatient_1.xml", "Test_ST_1.xml");
+
+    // one bundle for the first file, then one per tumor for the second file
+    assertThat(bundles)
+        .hasSize(3)
+        .allSatisfy(bundle ->
+            assertThat(BundleUtil.toListOfResourcesOfType(ctx, bundle, Patient.class))
+                .singleElement()
+                .extracting(patient -> patient.getDeceasedDateTimeType().getValueAsString())
+                .isEqualTo("2022-08-01"));
   }
 
   @Test

@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "85339-0",
       "display": "Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune stain"
     } ]
@@ -34,7 +34,7 @@
   "valueCodeableConcept": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "LA4489-6",
       "display": "Unknown"
     } ]

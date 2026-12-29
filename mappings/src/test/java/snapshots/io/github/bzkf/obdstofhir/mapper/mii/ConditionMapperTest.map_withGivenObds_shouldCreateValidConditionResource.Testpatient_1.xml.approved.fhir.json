@@ -9,6 +9,7 @@
     "valueCodeableConcept": {
       "coding": [ {
         "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+        "version": "2019",
         "code": "8010/3"
       } ],
       "text": "Karzinom o.n.A."
@@ -31,6 +32,14 @@
       "display": "histologische Untersuchung eines Primärtumors"
     } ]
   },
+  "category": [ {
+    "coding": [ {
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
+      "code": "55342001",
+      "display": "Neoplastic disease"
+    } ]
+  } ],
   "code": {
     "coding": [ {
       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
@@ -42,6 +51,7 @@
   "bodySite": [ {
     "coding": [ {
       "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+      "version": "2019",
       "code": "C50.9"
     } ],
     "text": "rechte Brust"

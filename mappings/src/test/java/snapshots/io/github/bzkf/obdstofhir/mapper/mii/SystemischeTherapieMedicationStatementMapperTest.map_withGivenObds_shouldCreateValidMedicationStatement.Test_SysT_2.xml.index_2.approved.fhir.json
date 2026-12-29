@@ -12,17 +12,9 @@
     "reference": "Procedure/any"
   } ],
   "status": "completed",
-  "medicationCodeableConcept": {
-    "coding": [ {
-      "system": "http://fhir.de/CodeSystem/bfarm/atc",
-      "_code": {
-        "extension": [ {
-          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-          "valueCode": "as-text"
-        } ]
-      }
-    } ],
-    "text": "Revumenib"
+  "medicationReference": {
+    "reference": "Medication/dd269d66aabb653ca78ca79b2970eec60d5eb53c8f23c6760c8bb5e9c88587b4",
+    "display": "Revumenib"
   },
   "subject": {
     "reference": "Patient/any"

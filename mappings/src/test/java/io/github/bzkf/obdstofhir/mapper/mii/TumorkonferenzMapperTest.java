@@ -32,7 +32,7 @@ class TumorkonferenzMapperTest extends MapperTest {
     "Testpatient_2.xml",
     "Testpatient_CLL.xml",
     "Testpatient_Prostata.xml",
-    "Therapieempfhelung_Typ_Null.xml"
+    "Therapieempfehlung_Typ_Null.xml"
   })
   void map_withGivenObds_shouldCreateValidCarePlan(String sourceFile) throws IOException {
     final var resource = this.getClass().getClassLoader().getResource("obds3/" + sourceFile);

@@ -37,8 +37,10 @@ public class WeitereKlassifikationCodingMapper {
   @Value("${fhir.mappings.weitere-klassifikationen.extra-mappings-file-path}")
   private Optional<Path> extraMappingsFilePath;
 
-  public WeitereKlassifikationCodingMapper() {
-    // no-args constructor
+  private final FhirProperties fhirProperties;
+
+  public WeitereKlassifikationCodingMapper(FhirProperties fhirProperties) {
+    this.fhirProperties = fhirProperties;
   }
 
   @PostConstruct
@@ -75,17 +77,28 @@ public class WeitereKlassifikationCodingMapper {
         continue;
       }
 
-      var code = new Coding(codeSystem, codeCode, codeDisplay).setVersion(codeVersion);
+      var code = createCoding(codeSystem, codeVersion, codeCode, codeDisplay);
 
       Coding value = null;
       if (StringUtils.hasText(valueCode)) {
-        value = new Coding(valueSystem, valueCode, valueDisplay).setVersion(valueVersion);
+        value = createCoding(valueSystem, valueVersion, valueCode, valueDisplay);
       }
 
       map.put(
           new MappingKey(name, einstufung),
           new ObservationCodeValue(code, Optional.ofNullable(value)));
     }
+  }
+
+  /** SNOMED CT codes without a version in the mapping file use the configured one. */
+  private Coding createCoding(String system, String version, String code, String display) {
+    var coding = new Coding(system, code, display);
+    if (StringUtils.hasText(version)) {
+      return coding.setVersion(version);
+    }
+
+    var snomed = fhirProperties.getCodings().snomed();
+    return snomed.getSystem().equals(system) ? coding.setVersion(snomed.getVersion()) : coding;
   }
 
   public Optional<ObservationCodeValue> lookup(@NonNull String name, @NonNull String einstufung) {

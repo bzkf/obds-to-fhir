@@ -3,7 +3,7 @@
   "id": "a02e16474896f1d528cac71f2c9b4c45ac3c9028e3a53fb414a1f7882991ee07",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "Patient/a02e16474896f1d528cac71f2c9b4c45ac3c9028e3a53fb414a1f7882991ee07",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Patient/a02e16474896f1d528cac71f2c9b4c45ac3c9028e3a53fb414a1f7882991ee07",
     "resource": {
       "resourceType": "Patient",
       "id": "a02e16474896f1d528cac71f2c9b4c45ac3c9028e3a53fb414a1f7882991ee07",
@@ -38,7 +38,7 @@
       "url": "Patient/a02e16474896f1d528cac71f2c9b4c45ac3c9028e3a53fb414a1f7882991ee07"
     }
   }, {
-    "fullUrl": "Condition/5e4b2f91fa2ef84922f2aa3ce0e3524ccbec1ac2673a424917d1be5aa56c7571",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/5e4b2f91fa2ef84922f2aa3ce0e3524ccbec1ac2673a424917d1be5aa56c7571",
     "resource": {
       "resourceType": "Condition",
       "id": "5e4b2f91fa2ef84922f2aa3ce0e3524ccbec1ac2673a424917d1be5aa56c7571",
@@ -50,6 +50,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2014",
             "code": "8461/3"
           } ],
           "text": "Seröses papilläres Oberflächenkarzinom"
@@ -72,6 +73,14 @@
           "display": "histologische Untersuchung eines Primärtumors"
         } ]
       },
+      "category": [ {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "55342001",
+          "display": "Neoplastic disease"
+        } ]
+      } ],
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
@@ -83,6 +92,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2014",
           "code": "C56.9"
         } ],
         "text": "Ovar"
@@ -103,7 +113,23 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/1d23de097c0082ec9a1c3e7fb033ded2e5300bccb3b4b38360b2708d12fc5cf3"
+          "reference": "Observation/6ff37297dfe99bf538549b388e8a9dad85756899519ef6e8e1775da5273bac8d"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/1e7d5d97cd0cd644942036d8c612b5421ccda0a6d0fd2c961d02d028f7c086dd"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/1a7595f3cc59b52cdbdc9a860086b514e9826d9c0b1ae30368d8c8a843b5581c"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/1f738862ff53685fad437a568b3c2e909aeb4008d785609e69725361cfde9546"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/62144eefa15c66801937b70211b152e2c9b1e02786dc0d8fee5e9a9b8fd688c3"
         } ]
       } ]
     },
@@ -112,7 +138,7 @@
       "url": "Condition/5e4b2f91fa2ef84922f2aa3ce0e3524ccbec1ac2673a424917d1be5aa56c7571"
     }
   }, {
-    "fullUrl": "Observation/6ff37297dfe99bf538549b388e8a9dad85756899519ef6e8e1775da5273bac8d",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/6ff37297dfe99bf538549b388e8a9dad85756899519ef6e8e1775da5273bac8d",
     "resource": {
       "resourceType": "Observation",
       "id": "6ff37297dfe99bf538549b388e8a9dad85756899519ef6e8e1775da5273bac8d",
@@ -134,12 +160,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -162,7 +188,7 @@
           "display": "Einschränkung bei körperlicher Anstrengung, aber gehfähig; leichte körperliche Arbeit bzw. Arbeit im Sitzen (z. B. leichte Hausarbeit oder Büroarbeit) möglich (70 - 80 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9623-5",
           "display": "Restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g., light house work, office work"
         } ]
@@ -173,7 +199,7 @@
       "url": "Observation/6ff37297dfe99bf538549b388e8a9dad85756899519ef6e8e1775da5273bac8d"
     }
   }, {
-    "fullUrl": "Specimen/f67905a247bee2ed0a0a6388c4a820b19cd668be1482a0a2fc7df81c15576ffa",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Specimen/f67905a247bee2ed0a0a6388c4a820b19cd668be1482a0a2fc7df81c15576ffa",
     "resource": {
       "resourceType": "Specimen",
       "id": "f67905a247bee2ed0a0a6388c4a820b19cd668be1482a0a2fc7df81c15576ffa",
@@ -203,7 +229,7 @@
       "url": "Specimen/f67905a247bee2ed0a0a6388c4a820b19cd668be1482a0a2fc7df81c15576ffa"
     }
   }, {
-    "fullUrl": "Observation/1e7d5d97cd0cd644942036d8c612b5421ccda0a6d0fd2c961d02d028f7c086dd",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/1e7d5d97cd0cd644942036d8c612b5421ccda0a6d0fd2c961d02d028f7c086dd",
     "resource": {
       "resourceType": "Observation",
       "id": "1e7d5d97cd0cd644942036d8c612b5421ccda0a6d0fd2c961d02d028f7c086dd",
@@ -225,12 +251,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -262,7 +288,7 @@
       "url": "Observation/1e7d5d97cd0cd644942036d8c612b5421ccda0a6d0fd2c961d02d028f7c086dd"
     }
   }, {
-    "fullUrl": "Observation/1a7595f3cc59b52cdbdc9a860086b514e9826d9c0b1ae30368d8c8a843b5581c",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/1a7595f3cc59b52cdbdc9a860086b514e9826d9c0b1ae30368d8c8a843b5581c",
     "resource": {
       "resourceType": "Observation",
       "id": "1a7595f3cc59b52cdbdc9a860086b514e9826d9c0b1ae30368d8c8a843b5581c",
@@ -297,7 +323,7 @@
       "url": "Observation/1a7595f3cc59b52cdbdc9a860086b514e9826d9c0b1ae30368d8c8a843b5581c"
     }
   }, {
-    "fullUrl": "Observation/1f738862ff53685fad437a568b3c2e909aeb4008d785609e69725361cfde9546",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/1f738862ff53685fad437a568b3c2e909aeb4008d785609e69725361cfde9546",
     "resource": {
       "resourceType": "Observation",
       "id": "1f738862ff53685fad437a568b3c2e909aeb4008d785609e69725361cfde9546",
@@ -312,7 +338,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "396921005",
           "display": "World Health Organization grade finding for central nervous system tumor (finding)"
         } ],
@@ -332,7 +358,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "396923008",
           "display": "World Health Organization grade II central nervous system tumor (finding)"
         } ],
@@ -344,7 +370,7 @@
       "url": "Observation/1f738862ff53685fad437a568b3c2e909aeb4008d785609e69725361cfde9546"
     }
   }, {
-    "fullUrl": "Observation/62144eefa15c66801937b70211b152e2c9b1e02786dc0d8fee5e9a9b8fd688c3",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/62144eefa15c66801937b70211b152e2c9b1e02786dc0d8fee5e9a9b8fd688c3",
     "resource": {
       "resourceType": "Observation",
       "id": "62144eefa15c66801937b70211b152e2c9b1e02786dc0d8fee5e9a9b8fd688c3",
@@ -377,54 +403,6 @@
     "request": {
       "method": "PUT",
       "url": "Observation/62144eefa15c66801937b70211b152e2c9b1e02786dc0d8fee5e9a9b8fd688c3"
-    }
-  }, {
-    "fullUrl": "List/1d23de097c0082ec9a1c3e7fb033ded2e5300bccb3b4b38360b2708d12fc5cf3",
-    "resource": {
-      "resourceType": "List",
-      "id": "1d23de097c0082ec9a1c3e7fb033ded2e5300bccb3b4b38360b2708d12fc5cf3",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "10-1"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/a02e16474896f1d528cac71f2c9b4c45ac3c9028e3a53fb414a1f7882991ee07",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "10"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/6ff37297dfe99bf538549b388e8a9dad85756899519ef6e8e1775da5273bac8d"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/1e7d5d97cd0cd644942036d8c612b5421ccda0a6d0fd2c961d02d028f7c086dd"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/1a7595f3cc59b52cdbdc9a860086b514e9826d9c0b1ae30368d8c8a843b5581c"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/1f738862ff53685fad437a568b3c2e909aeb4008d785609e69725361cfde9546"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/62144eefa15c66801937b70211b152e2c9b1e02786dc0d8fee5e9a9b8fd688c3"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/1d23de097c0082ec9a1c3e7fb033ded2e5300bccb3b4b38360b2708d12fc5cf3"
     }
   } ]
 }

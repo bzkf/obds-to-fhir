@@ -40,6 +40,7 @@ class SystemischeTherapieMedicationStatementMapperTest extends MapperTest {
     "Test_SysT_0.xml",
     "Test_SysT_1.xml",
     "Test_SysT_2.xml",
+    "Test_SysT_1_unset_ATC_Version.xml",
   })
   void map_withGivenObds_shouldCreateValidMedicationStatement(String sourceFile)
       throws IOException {
@@ -62,8 +63,7 @@ class SystemischeTherapieMedicationStatementMapperTest extends MapperTest {
 
     List<Resource> flattened =
         list.stream()
-            .flatMap(
-                r -> Stream.concat(Stream.of(r.medicationStatement()), r.medication().stream()))
+            .flatMap(r -> Stream.of(r.medicationStatement(), r.medication()))
             .map(Resource.class::cast)
             .toList();
 
@@ -97,8 +97,56 @@ class SystemischeTherapieMedicationStatementMapperTest extends MapperTest {
     assertThat(statement.getMedicationReference().getDisplay()).isEqualTo("Eloxatin");
   }
 
+  @Test
+  void map_withUnmappableBezeichnung_shouldReferenceMedicationWithOnlyTheText() {
+    var result = mapSubstanz(null, null, "Unbekannte Testsubstanz").getFirst();
+
+    var medication = result.medication();
+    assertThat(medication.getCode().getText()).isEqualTo("Unbekannte Testsubstanz");
+    assertThat(medication.getCode().getCoding()).isEmpty();
+    assertThat(medication.getCode().getExtension()).isEmpty();
+    var reference = result.medicationStatement().getMedicationReference();
+    assertThat(reference.getReference()).isEqualTo("Medication/" + medication.getIdPart());
+    assertThat(reference.getDisplay()).isEqualTo("Unbekannte Testsubstanz");
+  }
+
+  @Test
+  void map_withAtcCodeAsUnmappableBezeichnung_shouldNotShareTheMedicationOfTheAtcCode() {
+    var coded = mapMedication("L01XA03", "2024", "Oxaliplatin");
+    var named = mapMedication(null, null, "L01XA03");
+
+    assertThat(named.getCode().getCoding()).isEmpty();
+    assertThat(named.getId()).isNotEqualTo(coded.getId());
+  }
+
+  @Test
+  void map_withSimilarUnmappableBezeichnungen_shouldCreateSeparateMedications() {
+    var first = mapMedication(null, null, "Testsubstanz A+B");
+    var second = mapMedication(null, null, "Testsubstanz A/B");
+
+    assertThat(first.getId()).isNotEqualTo(second.getId());
+  }
+
+  @Test
+  void map_withoutAtcCodeAndBezeichnung_shouldReferenceMedicationWithUnknownCode() {
+    var result = mapSubstanz(null, null, null).getFirst();
+
+    var code = result.medication().getCode();
+    assertThat(code.hasText()).isFalse();
+    assertThat(code.getCoding()).isEmpty();
+    assertThat(code.getExtensionFirstRep().getValue().primitiveValue()).isEqualTo("unknown");
+    assertThat(result.medicationStatement().getMedicationReference().getReference())
+        .isEqualTo("Medication/" + result.medication().getIdPart());
+  }
+
+  @Test
+  void map_shouldNotSetAnIngredient() {
+    assertThat(mapMedication("L01XA03", "2024", "Oxaliplatin").hasIngredient()).isFalse();
+    assertThat(mapMedication(null, null, "Unbekannte Testsubstanz").hasIngredient()).isFalse();
+  }
+
   private static Medication mapMedication(String atcCode, String version, String bezeichnung) {
-    return mapSubstanz(atcCode, version, bezeichnung).getFirst().medication().orElseThrow();
+    return mapSubstanz(atcCode, version, bezeichnung).getFirst().medication();
   }
 
   private static List<

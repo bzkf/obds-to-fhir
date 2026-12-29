@@ -2,11 +2,17 @@ package io.github.bzkf.obdstofhir.mapper.mii;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.basisdatensatz.obds.v3.HistologieTyp;
+import de.basisdatensatz.obds.v3.MorphologieICDO4Typ;
+import de.basisdatensatz.obds.v3.MorphologieICDOTyp;
 import de.basisdatensatz.obds.v3.OBDS;
 import de.basisdatensatz.obds.v3.OBDS.MengePatient.Patient.MengeMeldung.Meldung;
+import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import java.io.IOException;
+import java.util.List;
 import java.util.function.Consumer;
+import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Coding;
 import org.hl7.fhir.r4.model.Condition;
 import org.hl7.fhir.r4.model.Reference;
@@ -142,6 +148,7 @@ class ConditionMapperTest extends MapperTest {
     assertThat(condition.getBodySiteFirstRep().getText()).isEqualTo("Brust");
     assertThat(condition.getBodySiteFirstRep().getCodingFirstRep().getSystem())
         .isEqualTo("http://terminology.hl7.org/CodeSystem/icd-o-3");
+    assertThat(condition.getBodySiteFirstRep().getCodingFirstRep().getVersion()).isEqualTo("2019");
     assertThat(condition.getVerificationStatus().getCoding())
         .extracting(Coding::getCode)
         .containsExactly("confirmed", "7");
@@ -156,6 +163,88 @@ class ConditionMapperTest extends MapperTest {
     assertThat(condition.getVerificationStatus().getCoding())
         .extracting(Coding::getCode)
         .containsExactly("confirmed");
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "31,2003,",
+    "32,2014,",
+    "33,2019,",
+    "40,,not-applicable",
+    "bb,,not-applicable",
+    ",,unknown"
+  })
+  void map_withIcdoVersion_shouldMapItToTheEditionOrSetDataAbsent(
+      String obdsVersion, String expectedVersion, String expectedAbsentReason) throws IOException {
+    var condition =
+        mapPathologieMeldung(m -> {
+          var morphologie = new MorphologieICDOTyp();
+          morphologie.setCode("8500/3");
+          morphologie.setVersion(obdsVersion);
+          m.getTumorzuordnung().setMorphologieICDO(morphologie);
+        });
+
+    var coding =
+        ((CodeableConcept)
+                condition
+                    .getExtensionByUrl(
+                        Onkologie.Extensions.Urls.miiExOnkoHistologyMorphologyBehaviorIcdo3())
+                    .getValue())
+            .getCodingFirstRep();
+
+    assertThat(coding.getVersion()).isEqualTo(expectedVersion);
+    var absentReason =
+        coding
+            .getVersionElement()
+            .getExtensionString("http://hl7.org/fhir/StructureDefinition/data-absent-reason");
+    assertThat(absentReason).isEqualTo(expectedAbsentReason);
+  }
+
+  @Test
+  void map_withSameMorphologieInMultipleVersions_shouldUseTheLatestEdition() throws IOException {
+    final var resource =
+        this.getClass().getClassLoader().getResource("obds3/Testpatient_Diagnose.xml");
+    final var obds = xmlMapper().readValue(resource.openStream(), OBDS.class);
+    var obdsPatient = obds.getMengePatient().getPatient().getFirst();
+    var meldung = obdsPatient.getMengeMeldung().getMeldung().getFirst();
+
+    var histologie = new HistologieTyp();
+    for (var version : List.of("32", "33", "bb")) {
+      var morphologie = new MorphologieICDOTyp();
+      morphologie.setCode("8500/3");
+      morphologie.setVersion(version);
+      histologie.getMorphologieICDO().add(morphologie);
+    }
+    meldung.getDiagnose().setHistologie(histologie);
+
+    var condition =
+        sut.map(
+            meldung, new Reference("Patient/1"), obds.getMeldedatum(), obdsPatient.getPatientID());
+
+    var morphologien =
+        condition.getExtensionsByUrl(
+            Onkologie.Extensions.Urls.miiExOnkoHistologyMorphologyBehaviorIcdo3());
+    assertThat(morphologien).hasSize(1);
+    assertThat(
+            ((CodeableConcept) morphologien.getFirst().getValue()).getCodingFirstRep().getVersion())
+        .isEqualTo("2019");
+  }
+
+  @Test
+  void map_withIcdo4Morphologie_shouldNotMapIt() throws IOException {
+    var condition =
+        mapPathologieMeldung(m -> {
+          var morphologie = new MorphologieICDO4Typ();
+          morphologie.setCode("85000/3");
+          morphologie.setVersion("40");
+          m.getTumorzuordnung().setMorphologieICDO(null);
+          m.getTumorzuordnung().setMorphologieICDO4(morphologie);
+        });
+
+    assertThat(
+            condition.getExtensionsByUrl(
+                Onkologie.Extensions.Urls.miiExOnkoHistologyMorphologyBehaviorIcdo3()))
+        .isEmpty();
   }
 
   private Condition mapPathologieMeldung(Consumer<Meldung> customize) throws IOException {

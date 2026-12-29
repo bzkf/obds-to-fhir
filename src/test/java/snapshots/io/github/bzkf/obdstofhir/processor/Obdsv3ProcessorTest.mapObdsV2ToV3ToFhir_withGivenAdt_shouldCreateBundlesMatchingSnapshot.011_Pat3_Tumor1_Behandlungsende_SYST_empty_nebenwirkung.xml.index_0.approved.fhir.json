@@ -3,7 +3,7 @@
   "id": "bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "Patient/bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Patient/bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
     "resource": {
       "resourceType": "Patient",
       "id": "bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
@@ -38,7 +38,7 @@
       "url": "Patient/bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d"
     }
   }, {
-    "fullUrl": "Condition/2e4bf612e1443c00cc0b40ffde7a9b4ffde7e4be213f2422b7b46fb599612ef6",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/2e4bf612e1443c00cc0b40ffde7a9b4ffde7e4be213f2422b7b46fb599612ef6",
     "resource": {
       "resourceType": "Condition",
       "id": "2e4bf612e1443c00cc0b40ffde7a9b4ffde7e4be213f2422b7b46fb599612ef6",
@@ -46,7 +46,7 @@
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor" ],
         "tag": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "255599008",
           "display": "Incomplete (qualifier value)"
         } ]
@@ -58,6 +58,14 @@
       "identifier": [ {
         "system": "https://bzkf.github.io/obds-to-fhir/identifiers/primaerdiagnose-condition-id",
         "value": "1055555777-1"
+      } ],
+      "category": [ {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "55342001",
+          "display": "Neoplastic disease"
+        } ]
       } ],
       "code": {
         "coding": [ {
@@ -94,7 +102,7 @@
       "url": "Condition/2e4bf612e1443c00cc0b40ffde7a9b4ffde7e4be213f2422b7b46fb599612ef6"
     }
   }, {
-    "fullUrl": "Procedure/a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a",
     "resource": {
       "resourceType": "Procedure",
       "id": "a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a",
@@ -128,7 +136,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "18629005",
           "display": "Administration of drug or medicament (procedure)"
         } ]
@@ -179,7 +187,7 @@
       "url": "Procedure/a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a"
     }
   }, {
-    "fullUrl": "MedicationStatement/0b3be471fe75686ce594b56971537a0ecbd1d02c9958f8131848b0f7b48bdd10",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/MedicationStatement/0b3be471fe75686ce594b56971537a0ecbd1d02c9958f8131848b0f7b48bdd10",
     "resource": {
       "resourceType": "MedicationStatement",
       "id": "0b3be471fe75686ce594b56971537a0ecbd1d02c9958f8131848b0f7b48bdd10",
@@ -225,7 +233,7 @@
       "url": "MedicationStatement/0b3be471fe75686ce594b56971537a0ecbd1d02c9958f8131848b0f7b48bdd10"
     }
   }, {
-    "fullUrl": "Medication/3647d4e589845a68344659d2a2298f0e9ebf1b5185e15f40babcf520dee34fe0",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/3647d4e589845a68344659d2a2298f0e9ebf1b5185e15f40babcf520dee34fe0",
     "resource": {
       "resourceType": "Medication",
       "id": "3647d4e589845a68344659d2a2298f0e9ebf1b5185e15f40babcf520dee34fe0",
@@ -239,38 +247,19 @@
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_version": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "unknown"
-            } ]
-          },
+          "version": "2026",
           "code": "L01AA01",
           "userSelected": false
         } ],
         "text": "Cyclophosphamid"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
       "url": "Medication/3647d4e589845a68344659d2a2298f0e9ebf1b5185e15f40babcf520dee34fe0"
     }
   }, {
-    "fullUrl": "MedicationStatement/9b64b4aa68e33b59f2482f82230d87967900556e2ff401368c19f6d37bbccccf",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/MedicationStatement/9b64b4aa68e33b59f2482f82230d87967900556e2ff401368c19f6d37bbccccf",
     "resource": {
       "resourceType": "MedicationStatement",
       "id": "9b64b4aa68e33b59f2482f82230d87967900556e2ff401368c19f6d37bbccccf",
@@ -285,17 +274,9 @@
         "reference": "Procedure/a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a"
       } ],
       "status": "completed",
-      "medicationCodeableConcept": {
-        "coding": [ {
-          "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_code": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "as-text"
-            } ]
-          }
-        } ],
-        "text": "Methotrexat (MTX)"
+      "medicationReference": {
+        "reference": "Medication/97c00cf5b61b72649d0be4d01bae5115f6f8207a3af4e63969f4113631311ff7",
+        "display": "Methotrexat (MTX)"
       },
       "subject": {
         "reference": "Patient/bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
@@ -324,7 +305,27 @@
       "url": "MedicationStatement/9b64b4aa68e33b59f2482f82230d87967900556e2ff401368c19f6d37bbccccf"
     }
   }, {
-    "fullUrl": "MedicationStatement/e90784df67aeb3544bc2ea875d35bb1ec4affc390b8321f54e079103783020b5",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/97c00cf5b61b72649d0be4d01bae5115f6f8207a3af4e63969f4113631311ff7",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "97c00cf5b61b72649d0be4d01bae5115f6f8207a3af4e63969f4113631311ff7",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+        "value": "Bezeichnung-Methotrexat (MTX)"
+      } ],
+      "code": {
+        "text": "Methotrexat (MTX)"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/97c00cf5b61b72649d0be4d01bae5115f6f8207a3af4e63969f4113631311ff7"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/MedicationStatement/e90784df67aeb3544bc2ea875d35bb1ec4affc390b8321f54e079103783020b5",
     "resource": {
       "resourceType": "MedicationStatement",
       "id": "e90784df67aeb3544bc2ea875d35bb1ec4affc390b8321f54e079103783020b5",
@@ -339,17 +340,9 @@
         "reference": "Procedure/a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a"
       } ],
       "status": "completed",
-      "medicationCodeableConcept": {
-        "coding": [ {
-          "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_code": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "as-text"
-            } ]
-          }
-        } ],
-        "text": "Cytarabin (AraC)"
+      "medicationReference": {
+        "reference": "Medication/3729d94eecbd596cef8ab09c9fed4fc044424991de7bdacf0b572d54e644cb39",
+        "display": "Cytarabin (AraC)"
       },
       "subject": {
         "reference": "Patient/bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
@@ -378,7 +371,27 @@
       "url": "MedicationStatement/e90784df67aeb3544bc2ea875d35bb1ec4affc390b8321f54e079103783020b5"
     }
   }, {
-    "fullUrl": "MedicationStatement/6d7447daf4020c11cc07db168fa4dba01c7767440e61cf92cba301c639b95440",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/3729d94eecbd596cef8ab09c9fed4fc044424991de7bdacf0b572d54e644cb39",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "3729d94eecbd596cef8ab09c9fed4fc044424991de7bdacf0b572d54e644cb39",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+        "value": "Bezeichnung-Cytarabin (AraC)"
+      } ],
+      "code": {
+        "text": "Cytarabin (AraC)"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/3729d94eecbd596cef8ab09c9fed4fc044424991de7bdacf0b572d54e644cb39"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/MedicationStatement/6d7447daf4020c11cc07db168fa4dba01c7767440e61cf92cba301c639b95440",
     "resource": {
       "resourceType": "MedicationStatement",
       "id": "6d7447daf4020c11cc07db168fa4dba01c7767440e61cf92cba301c639b95440",
@@ -393,17 +406,9 @@
         "reference": "Procedure/a70ef6e26ded3e0e04792a3b6d6ef5e66a4029f6865c477321a14cd21d3fa91a"
       } ],
       "status": "completed",
-      "medicationCodeableConcept": {
-        "coding": [ {
-          "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_code": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "as-text"
-            } ]
-          }
-        } ],
-        "text": "Mercaptopurin (6-MP, Purinethol)"
+      "medicationReference": {
+        "reference": "Medication/e218aea75c4324e01c1f151b3e1c8e8a3135cf764490b982c71bec931f0a7645",
+        "display": "Mercaptopurin (6-MP, Purinethol)"
       },
       "subject": {
         "reference": "Patient/bd13e896d33d762520be9f788ef531c5ee227d867168541371a53b15ac2a8f9d",
@@ -432,7 +437,27 @@
       "url": "MedicationStatement/6d7447daf4020c11cc07db168fa4dba01c7767440e61cf92cba301c639b95440"
     }
   }, {
-    "fullUrl": "AdverseEvent/2655d6017069cafdb77982f756aa2eb3a0489e935a754eff828ff7d7181bc872",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/e218aea75c4324e01c1f151b3e1c8e8a3135cf764490b982c71bec931f0a7645",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "e218aea75c4324e01c1f151b3e1c8e8a3135cf764490b982c71bec931f0a7645",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+        "value": "Bezeichnung-Mercaptopurin (6-MP, Purinethol)"
+      } ],
+      "code": {
+        "text": "Mercaptopurin (6-MP, Purinethol)"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Medication/e218aea75c4324e01c1f151b3e1c8e8a3135cf764490b982c71bec931f0a7645"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/2655d6017069cafdb77982f756aa2eb3a0489e935a754eff828ff7d7181bc872",
     "resource": {
       "resourceType": "AdverseEvent",
       "id": "2655d6017069cafdb77982f756aa2eb3a0489e935a754eff828ff7d7181bc872",

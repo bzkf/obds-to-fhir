@@ -84,6 +84,18 @@ There's also some more details on the setup at <https://github.com/bzkf/onco-ana
 
 See [package.json](package.json) for a list of used packages and their versions.
 
+### Deviations from the implementation guide
+
+The generated resources conform to the profiles, but in some places they are used differently than the implementation
+guide describes:
+
+- **Gleason Score Gesamt:** the IG uses `mii-pr-onko-prostate-gleason-score-gesamt` only for reports that document
+  the total Gleason score without the primary and secondary pattern or an ISUP grade group. This job creates it
+  whenever the total score is known, from `ScoreErgebnis` or as the sum of both patterns, in addition to the
+  `mii-pr-onko-prostate-gleason-grade-group` and `mii-pr-onko-prostate-gleason-patterns` Observations. This way every
+  report has its total score in one place: as the SNOMED code of `valueCodeableConcept` and as a number in the
+  coding's `itemWeight` extension. If `ScoreErgebnis` contradicts the patterns, the total is the sum of the patterns.
+
 ## De-Identification
 
 The generated FHIR resources contain identifying information directly taken from the source oBDS data.
@@ -146,13 +158,12 @@ use the death Observations instead of `Patient.deceased`:
 - `mii-pr-person-vitalstatus` Observations, created from the ONKOSTAR patient data if
   `fhir.mappings.from-onkostar-patient-data.enabled` is set
 
-The reason is that the job creates one Bundle per patient and tumor, and each one contains a Patient resource built
-only from that tumor's `Meldungen`. If a patient has several tumors, these Patient resources can differ, and the
-one written last replaces the others:
+The reason is that the job creates one Bundle per patient and tumor, and each one contains a Patient resource whose
+master data, such as the address, comes from that tumor's latest `Meldung`. If a patient has several tumors, these
+Patient resources can differ, and the one written last replaces the others, even if a `Meldung` of another tumor
+contains more recent data.
 
-- `Patient.deceased` is only set if that tumor has a `Tod` Meldung, so a deceased patient can end up without it.
-- The master data, such as the address, comes from that tumor's latest `Meldung`, so a newer `Meldung` of another tumor
-  can contain more recent data.
+`Patient.deceased` is the same in all of them: it is set from the `Tod` Meldungen of all tumors of the patient.
 
 ### Order of the `Meldungen` of a tumor
 

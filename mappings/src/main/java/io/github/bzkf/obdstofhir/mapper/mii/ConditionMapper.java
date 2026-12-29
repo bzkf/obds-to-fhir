@@ -103,6 +103,14 @@ public class ConditionMapper extends ObdsToFhirMapper {
     condition.setSubject(patient);
     condition.getMeta().addProfile(Onkologie.Profiles.miiPrOnkoDiagnosePrimaertumor());
 
+    condition.addCategory(
+        new CodeableConcept(
+            fhirProperties
+                .getCodings()
+                .snomed()
+                .setCode("55342001")
+                .setDisplay("Neoplastic disease")));
+
     var tumorzuordnung = meldung.getTumorzuordnung();
 
     var details = PrimaryTumorDetails.of(meldung.getDiagnose(), pathologie);
@@ -122,21 +130,19 @@ public class ConditionMapper extends ObdsToFhirMapper {
     condition.setCode(code);
 
     if (meldung.getDiagnose() != null && meldung.getDiagnose().getHistologie() != null) {
-      var distinctMorphologyCodes =
-          meldung.getDiagnose().getHistologie().getMorphologieICDO().stream()
-              .map(MorphologieICDOTyp::getCode)
-              .distinct()
-              .toList();
+      var morphologien = distinctMorphologien(meldung.getDiagnose().getHistologie());
 
-      if (distinctMorphologyCodes.size() > 1) {
+      if (morphologien.size() > 1) {
         LOG.warn(
             "Diagnonse Histologie element contains more than one distinct ICD-O3 code: {}. "
                 + "Adding multiple extensions.",
-            distinctMorphologyCodes);
+            morphologien.stream().map(MorphologieICDOTyp::getCode).toList());
       }
 
-      for (var morphologieCode : distinctMorphologyCodes) {
-        var morphologie = new CodeableConcept(icdo3Coding(morphologieCode));
+      for (var morphologieIcdo : morphologien) {
+        var morphologie =
+            new CodeableConcept(
+                icdo3Coding(morphologieIcdo.getCode(), morphologieIcdo.getVersion()));
 
         morphologie.setText(meldung.getDiagnose().getHistologie().getMorphologieFreitext());
 
@@ -144,10 +150,17 @@ public class ConditionMapper extends ObdsToFhirMapper {
             Onkologie.Extensions.miiExOnkoHistologyMorphologyBehaviorIcdo3(morphologie));
       }
     } else {
+      if (tumorzuordnung.getMorphologieICDO4() != null) {
+        warnAboutIcdo4(tumorzuordnung.getMorphologieICDO4());
+      }
+
       if (tumorzuordnung.getMorphologieICDO() != null
           && tumorzuordnung.getMorphologieICDO().getCode() != null) {
         var morphologie =
-            new CodeableConcept(icdo3Coding(tumorzuordnung.getMorphologieICDO().getCode()));
+            new CodeableConcept(
+                icdo3Coding(
+                    tumorzuordnung.getMorphologieICDO().getCode(),
+                    tumorzuordnung.getMorphologieICDO().getVersion()));
 
         condition.addExtension(
             Onkologie.Extensions.miiExOnkoHistologyMorphologyBehaviorIcdo3(morphologie));
@@ -156,7 +169,9 @@ public class ConditionMapper extends ObdsToFhirMapper {
 
     if (details != null) {
       if (details.topographie() != null) {
-        condition.addBodySite(new CodeableConcept(icdo3Coding(details.topographie().getCode())));
+        condition.addBodySite(
+            new CodeableConcept(
+                icdo3Coding(details.topographie().getCode(), details.topographie().getVersion())));
       }
 
       if (details.topographieFreitext() != null) {
@@ -212,11 +227,5 @@ public class ConditionMapper extends ObdsToFhirMapper {
             });
 
     return condition;
-  }
-
-  private Coding icdo3Coding(String code) {
-    // no version: the oBDS ICD-O version ("31", "32", "33", "bb") is not a version of the
-    // terminology.hl7.org ICD-O-3 CodeSystem
-    return new Coding().setSystem(fhirProperties.getSystems().getIcdo3Morphologie()).setCode(code);
   }
 }

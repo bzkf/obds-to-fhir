@@ -15,19 +15,5 @@
       "code": "L01FF05",
       "userSelected": true
     } ]
-  },
-  "ingredient": [ {
-    "itemCodeableConcept": {
-      "coding": [ {
-        "system": "http://snomed.info/sct",
-        "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-        "_code": {
-          "extension": [ {
-            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-            "valueCode": "not-applicable"
-          } ]
-        }
-      } ]
-    }
-  } ]
+  }
 }

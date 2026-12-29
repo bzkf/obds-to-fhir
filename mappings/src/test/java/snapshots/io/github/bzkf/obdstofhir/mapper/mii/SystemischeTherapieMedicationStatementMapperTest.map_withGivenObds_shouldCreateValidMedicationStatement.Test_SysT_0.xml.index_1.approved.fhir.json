@@ -11,29 +11,10 @@
   "code": {
     "coding": [ {
       "system": "http://fhir.de/CodeSystem/bfarm/atc",
-      "_version": {
-        "extension": [ {
-          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-          "valueCode": "unknown"
-        } ]
-      },
+      "version": "2026",
       "code": "L02BB03",
       "userSelected": false
     } ],
     "text": "Bicalutamid"
-  },
-  "ingredient": [ {
-    "itemCodeableConcept": {
-      "coding": [ {
-        "system": "http://snomed.info/sct",
-        "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-        "_code": {
-          "extension": [ {
-            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-            "valueCode": "not-applicable"
-          } ]
-        }
-      } ]
-    }
-  } ]
+  }
 }
