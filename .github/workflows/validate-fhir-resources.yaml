@@ -171,6 +171,36 @@ jobs:
           restore-keys: |
             fhir-packages-
 
+      # de.medizininformatikinitiative.kerndatensatz.base#2027.0.0 depends on these packages, which
+      # are only published on the BfArM terminology server (ZTS). Unlike Firely Terminal, the Java
+      # validator aborts on unresolvable dependencies, so install them to its package cache
+      # (/root/.fhir/packages, as it doesn't use $HOME).
+      # Requesting the token accepts the BfArM download conditions, see
+      # https://terminologien.bfarm.de. The package contents must not be redistributed: don't add
+      # them to a build artifact.
+      - name: Install FHIR packages from the BfArM ZTS for the Java validator
+        continue-on-error: true
+        env:
+          ZTS_URL: https://terminologien.bfarm.de
+          ZTS_PACKAGES: >-
+            kbv.all.terminology.allergyintolerance#1.0.0
+            bfarm.terminologien.icdo3#2019.0.0
+        run: |
+          BODY=$(jq -cn --arg packages "$ZTS_PACKAGES" \
+            '{packages: ($packages | split(" ") | map(split("#")[0]))}')
+          TOKEN=$(curl -fsS --retry 3 -X POST -H "Content-Type: application/json" -d "$BODY" \
+            "$ZTS_URL/api/generate-token" | jq -er .token)
+          echo "::add-mask::$TOKEN"
+
+          for package in $ZTS_PACKAGES; do
+            dir="/root/.fhir/packages/$package"
+            curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" -o /tmp/package.tgz \
+              "$ZTS_URL/packages/${package%#*}/${package#*#}"
+            mkdir -p "$dir"
+            tar -xzf /tmp/package.tgz -C "$dir"
+            jq -er '"installed \(.name)#\(.version)"' "$dir/package/package.json"
+          done
+
       # informational only for now, evaluated alongside the .NET (Firely) validator below
       # before switching over. Does not gate the build yet.
       # validates all bundles in a single validator_cli.jar invocation (one shared FHIR
