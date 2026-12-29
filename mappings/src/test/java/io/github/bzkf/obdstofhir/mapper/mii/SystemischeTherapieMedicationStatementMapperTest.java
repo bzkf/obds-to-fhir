@@ -98,6 +98,22 @@ class SystemischeTherapieMedicationStatementMapperTest extends MapperTest {
     assertThat(statement.getMedicationReference().getDisplay()).isEqualTo("Eloxatin");
   }
 
+  @Test
+  void map_withUnmappableBezeichnung_shouldOnlySetTheTextAndNoAtcCoding() {
+    var result = mapSubstanz(null, null, "Unbekannte Testsubstanz").getFirst();
+
+    assertThat(result.medication()).isEmpty();
+    var concept = result.medicationStatement().getMedicationCodeableConcept();
+    assertThat(concept.getText()).isEqualTo("Unbekannte Testsubstanz");
+    assertThat(concept.getCoding()).hasSize(1);
+    var coding = concept.getCodingFirstRep();
+    assertThat(coding.hasSystem()).isFalse();
+    assertThat(coding.hasVersionElement()).isFalse();
+    assertThat(coding.hasCodeElement()).isFalse();
+    assertThat(coding.getExtension()).hasSize(1);
+    assertThat(coding.getExtensionFirstRep().getValue().primitiveValue()).isEqualTo("as-text");
+  }
+
   private static Medication mapMedication(String atcCode, String version, String bezeichnung) {
     return mapSubstanz(atcCode, version, bezeichnung).getFirst().medication().orElseThrow();
   }

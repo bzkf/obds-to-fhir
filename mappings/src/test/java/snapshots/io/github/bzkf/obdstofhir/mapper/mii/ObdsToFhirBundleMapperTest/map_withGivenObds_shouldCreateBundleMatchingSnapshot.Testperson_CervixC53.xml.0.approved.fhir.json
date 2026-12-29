@@ -51,6 +51,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2003",
             "code": "8085/3"
           } ],
           "text": "Plattenepithelkarzinom, HPV-positiv"
@@ -92,6 +93,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C53.9"
         } ],
         "text": "Cervix"
@@ -112,7 +114,31 @@
       "recordedDate": "2024-06-14",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/5b3d7580703cbe7929a5c6b066ab02400c32d8171e3b130f47f104f2e5a47ac0"
+          "reference": "Observation/d8da9e230494224c1f567f73dd9ea9fddfb8a3115276d5f6205416ed1ccc4193"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/4a7a22ed7475d2cd34a72eb4ef645dee8a4ae29a828263c3778288c5e4bfc01f"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/4510682c29cc3b917b158ad5f92e311d522af7e121be58e55663aadd4951a583"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/c308aa4b51dcbebfb128e6162664e71b2bec4d0cb504460400ec1fb3ad770fc2"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/43885f935a98e2fd38e0e3680e36240c2e89c3b39d67a6ee82f410e4b9208351"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/46b8749655484be0cf194d5949e7685075d973747bb132e8af040888873960fd"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/5d6770585c8f29ba01cdc6fb0dd2c41ddb9543ab9782b4a103e6770d1c74c960"
         } ]
       } ]
     },
@@ -1394,62 +1420,6 @@
     "request": {
       "method": "PUT",
       "url": "Observation/5d6770585c8f29ba01cdc6fb0dd2c41ddb9543ab9782b4a103e6770d1c74c960"
-    }
-  }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/5b3d7580703cbe7929a5c6b066ab02400c32d8171e3b130f47f104f2e5a47ac0",
-    "resource": {
-      "resourceType": "List",
-      "id": "5b3d7580703cbe7929a5c6b066ab02400c32d8171e3b130f47f104f2e5a47ac0",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "17-171"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/5098a39800d97f3939da3ee42943b863a227d051c05789f223880279dc077203",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "17"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/d8da9e230494224c1f567f73dd9ea9fddfb8a3115276d5f6205416ed1ccc4193"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/4a7a22ed7475d2cd34a72eb4ef645dee8a4ae29a828263c3778288c5e4bfc01f"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/4510682c29cc3b917b158ad5f92e311d522af7e121be58e55663aadd4951a583"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/c308aa4b51dcbebfb128e6162664e71b2bec4d0cb504460400ec1fb3ad770fc2"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/43885f935a98e2fd38e0e3680e36240c2e89c3b39d67a6ee82f410e4b9208351"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/46b8749655484be0cf194d5949e7685075d973747bb132e8af040888873960fd"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/5d6770585c8f29ba01cdc6fb0dd2c41ddb9543ab9782b4a103e6770d1c74c960"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/5b3d7580703cbe7929a5c6b066ab02400c32d8171e3b130f47f104f2e5a47ac0"
     }
   } ]
 }

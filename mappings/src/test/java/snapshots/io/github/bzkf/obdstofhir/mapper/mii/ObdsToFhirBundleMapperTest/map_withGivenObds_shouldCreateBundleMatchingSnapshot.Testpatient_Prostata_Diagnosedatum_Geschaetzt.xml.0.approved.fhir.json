@@ -55,6 +55,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2003",
             "code": "8140/3"
           } ]
         }
@@ -95,6 +96,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2003",
           "code": "C61.9"
         } ],
         "text": "Prostata"
@@ -115,7 +117,23 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/fda64a0e5dbffeac9bdafdbdab6310186fdc320f872a2ad665fbd3368b779d13"
+          "reference": "Observation/246edab170d03020fd8ade4e37b5ffffe6de6414ffb6529e5fe239424ce939e1"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/3bd3687131b72b4c8321c6a321862d43b921f77b826c55244261991c8727b3b6"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/149029251fb1b505a021041bc582db207a87846821f42f7d2878c0133e66d5ac"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/40a6da98222f652d008d9ad74f7bbb4fda6853c99a74f354912ac9b52b88d1ac"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/10a3c07b40995aa374b052745a306d35c2622a4a49286152ce9ff991f19aa344"
         } ]
       } ]
     },
@@ -467,54 +485,6 @@
     "request": {
       "method": "PUT",
       "url": "Observation/10a3c07b40995aa374b052745a306d35c2622a4a49286152ce9ff991f19aa344"
-    }
-  }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/fda64a0e5dbffeac9bdafdbdab6310186fdc320f872a2ad665fbd3368b779d13",
-    "resource": {
-      "resourceType": "List",
-      "id": "fda64a0e5dbffeac9bdafdbdab6310186fdc320f872a2ad665fbd3368b779d13",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "80-diagnosedatum-geschaetzt-802"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/b812f60a2822c1f7ffd4ab0e421fc3179453c9a9d78dce7c81439543f2230b4b",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "80-diagnosedatum-geschaetzt"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/246edab170d03020fd8ade4e37b5ffffe6de6414ffb6529e5fe239424ce939e1"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/3bd3687131b72b4c8321c6a321862d43b921f77b826c55244261991c8727b3b6"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/149029251fb1b505a021041bc582db207a87846821f42f7d2878c0133e66d5ac"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/40a6da98222f652d008d9ad74f7bbb4fda6853c99a74f354912ac9b52b88d1ac"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/10a3c07b40995aa374b052745a306d35c2622a4a49286152ce9ff991f19aa344"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/fda64a0e5dbffeac9bdafdbdab6310186fdc320f872a2ad665fbd3368b779d13"
     }
   } ]
 }

@@ -76,14 +76,6 @@ public class FruehereTumorerkrankungenMapper extends ObdsToFhirMapper {
             fhirProperties
                 .getCodings()
                 .snomed()
-                .setCode("394593009")
-                .setDisplay("Medical oncology (qualifier value)")));
-
-    condition.addCategory(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
                 .setCode("55342001")
                 .setDisplay("Neoplastic disease")));
 

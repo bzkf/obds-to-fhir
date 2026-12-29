@@ -50,6 +50,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2014",
             "code": "9391/3"
           } ]
         }
@@ -94,6 +95,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2014",
           "code": "C61.0"
         } ]
       }, {
@@ -120,7 +122,71 @@
       "recordedDate": "2021-05-20",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/c95e73643ae11857ba3be6afb5eeb4724cfb243ae8bf81728626949480e9a6c4"
+          "reference": "Observation/d17615305f00d018a116e3878cbc0f4f7d8bfa24f5c8218c0ef7ae856d64e328"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/7df1acebcc93d88f1204d2071f0956cb7f2f1b93b6f976ec268f0b1267bc8536"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/d4d705dc637653bfc9b33cb179d72a700a7d1925d2f6a156cccd72f61bab5dcd"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/aff61baa97541ff77970509dad7f67896b838823867d76a3fcc7ef1c97d20e1e"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/ad36ffba351935b7c1570ecda69faacb277613908c9bef06dc2d99b5aeb27abe"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/ac8630ab2a026a54320911a6c1843a45a6f06abc76921e63687ad7088b33334a"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/fb401fb5655012eb6390b6289cb62375f78700736b7d287a3256e57781ecc592"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/fec84101aedcbe0013096fed13904e289c3231800971cd6839b20601ceda3558"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/6a4f2e06d0df357814323ed0e9be02750d7e8cf6142ce148e60384e64e8d2ced"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/fbeede31d3f961863c0143c66561b99e43ad6845b47ad6fc665c794701b9ae12"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/bbb29baea699b6b13e60562380836ee124c5d4016bd4a4c098a8b8a9d4b410a6"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/756644c5b200240f9e5d00ab47be91ae757e30dbe70eb9f5109676a36a6b5548"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/d9574196f41eb08bffdcd26d362fbb3612e59a24a8ded0c8a9d25177449f0050"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/869bceba6e4baa3717fdb7c46ff8ff617dec24555ba5865fe33986386c046b58"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/195c4895ee95be8f88a5764ebbe30948f4531ad3cb7e267bb86ec0cef52c3b68"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/9db7e3d4e8fd77e197ef322bbf2243ed71be09ffb2c274972383aa92305c3124"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/7a7a9e37872e0f0466da734b68fe4f3fc29c7c42ae8ce24910a1a550d29f7f10"
         } ]
       } ]
     },
@@ -1152,109 +1218,6 @@
       "url": "Observation/7a7a9e37872e0f0466da734b68fe4f3fc29c7c42ae8ce24910a1a550d29f7f10"
     }
   }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/c95e73643ae11857ba3be6afb5eeb4724cfb243ae8bf81728626949480e9a6c4",
-    "resource": {
-      "resourceType": "List",
-      "id": "c95e73643ae11857ba3be6afb5eeb4724cfb243ae8bf81728626949480e9a6c4",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "1055555999-1"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
-        "identifier": {
-          "type": {
-            "coding": [ {
-              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
-              "code": "MR",
-              "display": "Medical record number"
-            } ]
-          },
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "1055555999"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/d17615305f00d018a116e3878cbc0f4f7d8bfa24f5c8218c0ef7ae856d64e328"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/7df1acebcc93d88f1204d2071f0956cb7f2f1b93b6f976ec268f0b1267bc8536"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/d4d705dc637653bfc9b33cb179d72a700a7d1925d2f6a156cccd72f61bab5dcd"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/aff61baa97541ff77970509dad7f67896b838823867d76a3fcc7ef1c97d20e1e"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/ad36ffba351935b7c1570ecda69faacb277613908c9bef06dc2d99b5aeb27abe"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/ac8630ab2a026a54320911a6c1843a45a6f06abc76921e63687ad7088b33334a"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/fb401fb5655012eb6390b6289cb62375f78700736b7d287a3256e57781ecc592"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/fec84101aedcbe0013096fed13904e289c3231800971cd6839b20601ceda3558"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/6a4f2e06d0df357814323ed0e9be02750d7e8cf6142ce148e60384e64e8d2ced"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/fbeede31d3f961863c0143c66561b99e43ad6845b47ad6fc665c794701b9ae12"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/bbb29baea699b6b13e60562380836ee124c5d4016bd4a4c098a8b8a9d4b410a6"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/756644c5b200240f9e5d00ab47be91ae757e30dbe70eb9f5109676a36a6b5548"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/d9574196f41eb08bffdcd26d362fbb3612e59a24a8ded0c8a9d25177449f0050"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/869bceba6e4baa3717fdb7c46ff8ff617dec24555ba5865fe33986386c046b58"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/195c4895ee95be8f88a5764ebbe30948f4531ad3cb7e267bb86ec0cef52c3b68"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/9db7e3d4e8fd77e197ef322bbf2243ed71be09ffb2c274972383aa92305c3124"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/7a7a9e37872e0f0466da734b68fe4f3fc29c7c42ae8ce24910a1a550d29f7f10"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/c95e73643ae11857ba3be6afb5eeb4724cfb243ae8bf81728626949480e9a6c4"
-    }
-  }, {
     "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/8190bb687137df2fee6ee00fe380eb17806cb3d2ab8ccc8ff6203c6d46bba5a1",
     "resource": {
       "resourceType": "Condition",
@@ -1271,13 +1234,6 @@
         "value": "1055555999-1-C41-01-2021-02-08"
       } ],
       "category": [ {
-        "coding": [ {
-          "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/11000274103/version/20261115",
-          "code": "394593009",
-          "display": "Medical oncology (qualifier value)"
-        } ]
-      }, {
         "coding": [ {
           "system": "http://snomed.info/sct",
           "version": "http://snomed.info/sct/11000274103/version/20261115",

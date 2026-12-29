@@ -49,17 +49,12 @@
   "component": [ {
     "code": {
       "coding": [ {
-        "system": "http://loinc.org",
-        "version": "2.83",
-        "code": "42030-7",
-        "display": "Multiple tumors reported as single primary Cancer"
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/11000274103/version/20261115",
+        "code": "443748007",
+        "display": "Number of malignant neoplasm foci"
       } ]
     },
-    "valueCodeableConcept": {
-      "coding": [ {
-        "system": "https://www.uicc.org/resources/tnm",
-        "code": "3"
-      } ]
-    }
+    "valueInteger": 3
   } ]
 }

@@ -95,7 +95,6 @@ import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
       WeitereKlassifikationMapper.class,
       Obdsv2v3MapperConfig.class,
       Obdsv2v3MapperProperties.class,
-      ErstdiagnoseEvidenzListMapper.class,
       NebenwirkungMapper.class,
       PatientReferenceGenerator.class,
       SubstanzToAtcMapper.class,

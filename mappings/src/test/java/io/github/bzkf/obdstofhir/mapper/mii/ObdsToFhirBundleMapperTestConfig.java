@@ -43,7 +43,6 @@ import org.springframework.context.annotation.Import;
   ModulMammaMapper.class,
   ModulMalignesMelanomMapper.class,
   WeitereKlassifikationMapper.class,
-  ErstdiagnoseEvidenzListMapper.class,
   NebenwirkungMapper.class,
   SubstanzToAtcMapper.class,
   WeitereKlassifikationCodingMapper.class,

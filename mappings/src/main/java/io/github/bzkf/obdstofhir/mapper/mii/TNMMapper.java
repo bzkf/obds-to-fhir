@@ -7,7 +7,6 @@ import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.regex.Pattern;
 import javax.xml.datatype.XMLGregorianCalendar;
 import org.hl7.fhir.r4.model.*;
@@ -27,8 +26,10 @@ public class TNMMapper extends ObdsToFhirMapper {
   private static final Pattern SUFFIX_PATTERN =
       Pattern.compile("\\(?(\\Qi-\\E|\\Qi+\\E|\\Qmol-\\E|\\Qmol+\\E|\\Qsn\\E)\\)?");
 
-  private static final Set<String> M_SYMBOL_CODES =
-      Set.of("m", "2", "3", "4", "5", "6", "7", "8", "9", "10");
+  /** The m-Symbol: {@code m} or the number of tumors, and/or {@code is}, e.g. {@code 3,is}. */
+  private static final Pattern M_SYMBOL_PATTERN =
+      Pattern.compile(
+          "^(?:(?<multiple>m)|(?<anzahl>[2-9]|[1-9]\\d{1,2}))?(?:(?:^|,)(?<inSitu>is))?$");
 
   public enum TnmType {
     CLINICAL,
@@ -122,9 +123,9 @@ public class TNMMapper extends ObdsToFhirMapper {
       addPraefixModifierExtensions(tKategorieObservation, tnmTyp);
 
       // since KDS Onkologie 2027, the m-Symbol is no longer mapped as a separate symbol
-      // observation, but as a component of the T category
+      // observation, but as components of the T category
       if (tnmTyp.getMSymbol() != null) {
-        addMultipleTumorenComponent(tKategorieObservation, tnmTyp.getMSymbol());
+        addMSymbolComponents(tKategorieObservation, tnmTyp.getMSymbol());
       }
 
       memberObservationList.add(tKategorieObservation);
@@ -252,23 +253,41 @@ public class TNMMapper extends ObdsToFhirMapper {
   }
 
   /**
-   * The value of the multipleTumoren component has a required binding to the m-Symbol ValueSet. An
-   * m-Symbol outside of it (see {@link #createMSymbolValue}) is kept as a note on the T category
-   * instead, with the component's dataAbsentReason set.
+   * Splits the m-Symbol into the components of the T category: {@code m} is multipleTumoren, a
+   * number is anzahlTumoren and {@code is} is inSituAnteil. An m-Symbol that isn't valid per the
+   * oBDS schema is kept as a note.
    */
-  private void addMultipleTumorenComponent(Observation tKategorie, String mSymbol) {
-    var component =
-        tKategorie
-            .addComponent()
-            .setCode(
-                getCodeableConceptLoinc(
-                    "42030-7", "Multiple tumors reported as single primary Cancer"));
-    var value = createMSymbolValue(mSymbol);
-    if (value.hasCoding()) {
-      component.setValue(value);
-    } else {
-      component.setDataAbsentReason(dataAbsentReason(Enumerations.DataAbsentReason.ASTEXT));
-      tKategorie.addNote().setText("m-Symbol: " + value.getText());
+  private void addMSymbolComponents(Observation tKategorie, String mSymbol) {
+    var matcher = M_SYMBOL_PATTERN.matcher(mSymbol);
+    if (mSymbol.isEmpty() || !matcher.matches()) {
+      LOG.warn("Unable to parse the TNM m-Symbol '{}', keeping it as a note.", mSymbol);
+      tKategorie.addNote().setText("m-Symbol: " + mSymbol);
+      return;
+    }
+
+    if (matcher.group("multiple") != null) {
+      tKategorie
+          .addComponent()
+          .setCode(
+              getCodeableConceptLoinc(
+                  "42030-7", "Multiple tumors reported as single primary Cancer"))
+          .setValue(new CodeableConcept(MiiCsOnkoTnmUicc.M.coding()));
+    }
+
+    if (matcher.group("anzahl") != null) {
+      tKategorie
+          .addComponent()
+          .setCode(getCodeableConceptSnomed("443748007", "Number of malignant neoplasm foci"))
+          .setValue(new IntegerType(matcher.group("anzahl")));
+    }
+
+    if (matcher.group("inSitu") != null) {
+      tKategorie
+          .addComponent()
+          .setCode(
+              new CodeableConcept(
+                  Onkologie.CodeSystems.MiiCsOnkoTnmInSituAnteil.IN_SITU_ANTEIL.coding()))
+          .setValue(new CodeableConcept(MiiCsOnkoTnmUicc.IS.coding()));
     }
   }
 
@@ -414,22 +433,6 @@ public class TNMMapper extends ObdsToFhirMapper {
     }
 
     return codeableConcept;
-  }
-
-  /**
-   * The ValueSet only has {@code m} and the counts 2 to 10, while oBDS also allows more tumors and
-   * an in-situ marker ({@code m,is} or just {@code is}). What the ValueSet can't express is kept as
-   * text.
-   */
-  private CodeableConcept createMSymbolValue(String mSymbol) {
-    var code = mSymbol.replace(",is", "");
-    if (!M_SYMBOL_CODES.contains(code)) {
-      LOG.debug("m_Symbol {} has no code in the ValueSet, keeping it as text.", mSymbol);
-      return new CodeableConcept().setText(mSymbol);
-    }
-
-    var value = getCodeableConceptTnmUicc(code);
-    return code.equals(mSymbol) ? value : value.setText(mSymbol);
   }
 
   private Coding getSnomedCoding(String snomedCode, String display) {

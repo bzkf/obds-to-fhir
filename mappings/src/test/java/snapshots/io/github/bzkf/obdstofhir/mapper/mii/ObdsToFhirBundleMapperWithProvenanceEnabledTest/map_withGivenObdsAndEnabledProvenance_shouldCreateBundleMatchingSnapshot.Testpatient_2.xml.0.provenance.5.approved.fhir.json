@@ -21,8 +21,6 @@
     "reference": "Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e"
   }, {
     "reference": "Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e"
-  }, {
-    "reference": "List/6384c15ef79a9610a5b9f6f4b53e68292d378e87cc0454c2b30d77809e5d9641"
   } ],
   "occurredDateTime": "2000-01-01T11:11:11Z",
   "recorded": "2000-01-01T11:11:11Z",

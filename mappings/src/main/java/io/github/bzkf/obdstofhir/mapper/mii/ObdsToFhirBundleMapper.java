@@ -90,7 +90,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
   private final ModulMammaMapper modulMammaMapper;
   private final ModulMalignesMelanomMapper modulMalignesMelanomMapper;
   private final WeitereKlassifikationMapper weitereKlassifikationMapper;
-  private final ErstdiagnoseEvidenzListMapper erstdiagnoseEvidenzListMapper;
   private final NebenwirkungMapper nebenwirkungMapper;
   private final FruehereTumorerkrankungenMapper fruehereTumorErkrankungenMapper;
   private final ProvenanceMapper provenanceMapper;
@@ -145,7 +144,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       ModulMammaMapper modulMammaMapper,
       ModulMalignesMelanomMapper modulMalignesMelanomMapper,
       WeitereKlassifikationMapper weitereKlassifikationMapper,
-      ErstdiagnoseEvidenzListMapper erstdiagnoseEvidenzListMapper,
       NebenwirkungMapper nebenwirkungMapper,
       FruehereTumorerkrankungenMapper fruehereTumorErkrankungenMapper,
       ProvenanceMapper provenanceMapper,
@@ -177,7 +175,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     this.modulMammaMapper = modulMammaMapper;
     this.modulMalignesMelanomMapper = modulMalignesMelanomMapper;
     this.weitereKlassifikationMapper = weitereKlassifikationMapper;
-    this.erstdiagnoseEvidenzListMapper = erstdiagnoseEvidenzListMapper;
     this.nebenwirkungMapper = nebenwirkungMapper;
     this.fruehereTumorErkrankungenMapper = fruehereTumorErkrankungenMapper;
     this.provenanceMapper = provenanceMapper;
@@ -333,13 +330,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
         if (meldung.getDiagnose() != null) {
           var resources =
-              mapDiagnose(
-                  meldung.getDiagnose(),
-                  meldung,
-                  obdsPatient.getPatientID(),
-                  condition,
-                  obds.getMeldedatum(),
-                  context);
+              mapDiagnose(meldung.getDiagnose(), meldung, condition, obds.getMeldedatum(), context);
           resourcesMappedFromMeldung.addAll(resources);
         }
 
@@ -690,7 +681,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
   private List<Resource> mapDiagnose(
       DiagnoseTyp diagnose,
       Meldung meldung,
-      String patientId,
       Condition primaryCondition,
       XMLGregorianCalendar meldedatum,
       MeldungContext context) {
@@ -739,28 +729,13 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
     mapWeitereKlassifikationen(diagnose.getMengeWeitereKlassifikation(), context, mappedResources);
 
-    var evidenzReferenceList =
-        mappedResources.stream()
-            .filter(r -> r instanceof Observation || r instanceof DiagnosticReport)
-            .map(ReferenceUtils::createReferenceTo)
-            .toList();
-
-    var evidenzListe =
-        erstdiagnoseEvidenzListMapper.map(
-            patientId,
-            meldung.getTumorzuordnung().getTumorID(),
-            context.patient(),
-            evidenzReferenceList);
-
     // It's not ideal to modify the Condition resource after it's creation in the
     // mapper.
-    primaryCondition.addEvidence().addDetail(ReferenceUtils.createReferenceTo(evidenzListe));
+    mappedResources.stream()
+        .filter(r -> r instanceof Observation || r instanceof DiagnosticReport)
+        .map(ReferenceUtils::createReferenceTo)
+        .forEach(reference -> primaryCondition.addEvidence().addDetail(reference));
 
-    mappedResources.add(evidenzListe);
-
-    // we map these after the evidenz list since it may only contain
-    // Observation/DiagnosticReport
-    // resources.
     if (diagnose.getMengeFruehereTumorerkrankung() != null) {
       var fruehereTumorErkrankungen =
           fruehereTumorErkrankungenMapper.map(

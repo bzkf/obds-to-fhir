@@ -5,12 +5,18 @@ import com.github.slugify.Slugify;
 import de.basisdatensatz.obds.v3.DatumTagOderMonatGenauTyp;
 import de.basisdatensatz.obds.v3.DatumTagOderMonatGenauTypSchaetzOptional;
 import de.basisdatensatz.obds.v3.DatumTagOderMonatOderJahrOderNichtGenauTyp;
+import de.basisdatensatz.obds.v3.HistologieTyp;
+import de.basisdatensatz.obds.v3.MorphologieICDO4Typ;
+import de.basisdatensatz.obds.v3.MorphologieICDOTyp;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import io.github.dizuker.tofhir.IdUtils;
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import javax.xml.datatype.DatatypeConstants;
 import javax.xml.datatype.XMLGregorianCalendar;
 import org.apache.commons.lang3.Validate;
@@ -110,17 +116,6 @@ public abstract class ObdsToFhirMapper {
     var absentDateTime = new DateTimeType();
     absentDateTime.addExtension(DataAbsentReason.unknown());
     return absentDateTime;
-  }
-
-  /**
-   * A data-absent-reason concept for elements typed as one, e.g. {@code
-   * Observation.dataAbsentReason}. to-fhir 0.2.23 offers {@code
-   * FhirExtensions.DataAbsentReason.codeableConcept} for this, but the 0.3.0 alphas used for the
-   * 2027 IG don't have it yet.
-   */
-  protected static CodeableConcept dataAbsentReason(Enumerations.DataAbsentReason reason) {
-    return new CodeableConcept(
-        new Coding(reason.getSystem(), reason.toCode(), reason.getDisplay()));
   }
 
   /** A SNOMED CT coding in the configured edition and version. */
@@ -254,6 +249,70 @@ public abstract class ObdsToFhirMapper {
       concept.setText(code);
     }
     return concept;
+  }
+
+  /**
+   * The edition of the ICD-O-3 CodeSystem for an oBDS ICD-O version. The Onkologie module names the
+   * editions by year, as the MII terminology server does.
+   *
+   * @return empty if the version is unset or no edition, i.e. {@code bb} for codes from the WHO
+   *     Blue Books
+   */
+  private static Optional<String> icdo3Edition(@Nullable String obdsVersion) {
+    return switch (obdsVersion) {
+      case "31" -> Optional.of("2003");
+      case "32" -> Optional.of("2014");
+      case "33" -> Optional.of("2019");
+      case null, default -> Optional.empty();
+    };
+  }
+
+  /**
+   * Maps an oBDS topography or morphology to an ICD-O-3 coding. The profiles require the version,
+   * so it has a data-absent-reason if the oBDS version doesn't name an edition.
+   */
+  protected Coding icdo3Coding(@NonNull String code, @Nullable String obdsVersion) {
+    var coding =
+        new Coding().setSystem(fhirProperties.getSystems().getIcdo3Morphologie()).setCode(code);
+
+    var edition = icdo3Edition(obdsVersion);
+    if (edition.isPresent()) {
+      return coding.setVersion(edition.get());
+    }
+
+    log.warn("ICD-O version '{}' is not an ICD-O-3 edition. Setting data absent.", obdsVersion);
+    var absentVersion = new StringType();
+    absentVersion.addExtension(
+        StringUtils.hasText(obdsVersion)
+            ? DataAbsentReason.notApplicable()
+            : DataAbsentReason.unknown());
+    return coding.setVersionElement(absentVersion);
+  }
+
+  /**
+   * The ICD-O-3 morphologies with distinct codes, in their original order. If a code is given in
+   * multiple versions, the one of the latest edition is used.
+   */
+  protected static Collection<MorphologieICDOTyp> distinctMorphologien(
+      @NonNull HistologieTyp histologie) {
+    histologie.getMorphologieICDO4().forEach(ObdsToFhirMapper::warnAboutIcdo4);
+
+    return histologie.getMorphologieICDO().stream()
+        .collect(
+            Collectors.toMap(
+                MorphologieICDOTyp::getCode,
+                Function.identity(),
+                BinaryOperator.maxBy(
+                    Comparator.comparing(m -> icdo3Edition(m.getVersion()).orElse(""))),
+                LinkedHashMap::new))
+        .values();
+  }
+
+  /** The Onkologie module has no profile or ValueSet for the ICD-O-4 of oBDS 3.1.0 yet. */
+  protected static void warnAboutIcdo4(@NonNull MorphologieICDO4Typ morphologie) {
+    log.warn(
+        "ICD-O-4 morphology {} is not mapped, the Onkologie module only supports ICD-O-3.",
+        morphologie.getCode());
   }
 
   public static Optional<DateType> convertObdsDatumToDateType(

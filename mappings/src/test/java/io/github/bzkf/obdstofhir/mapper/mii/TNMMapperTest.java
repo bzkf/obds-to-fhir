@@ -12,6 +12,7 @@ import io.github.dizuker.tofhir.FhirSystems;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Extension;
 import org.hl7.fhir.r4.model.Observation;
@@ -274,31 +275,50 @@ class TNMMapperTest extends MapperTest {
   }
 
   @ParameterizedTest
-  @CsvSource({"m,m,", "10,10,", "'m,is',m,'m,is'", "'2,is',2,'2,is'"})
-  void map_withMSymbolInValueSet_shouldUseTheCodeAndKeepTheRestAsText(
-      String mSymbol, String expectedCode, String expectedText) {
-    var tnm = new TNMTyp();
-    tnm.setT("1");
-    tnm.setMSymbol(mSymbol);
-
-    var value = multipleTumorenComponent(tnm).getValueCodeableConcept();
-
-    assertThat(value.getCodingFirstRep().getCode()).isEqualTo(expectedCode);
-    assertThat(value.getText()).isEqualTo(expectedText);
-  }
-
-  @ParameterizedTest
-  @CsvSource({"is", "11", "'11,is'"})
-  void map_withMSymbolOutsideOfValueSet_shouldKeepItAsNoteWithoutAValue(String mSymbol) {
+  @CsvSource({
+    "m,true,,false",
+    "'m,is',true,,true",
+    "2,false,2,false",
+    "10,false,10,false",
+    "'3,is',false,3,true",
+    "999,false,999,false",
+    "is,false,,true"
+  })
+  void map_withMSymbol_shouldSplitItIntoComponents(
+      String mSymbol, boolean expectedMultiple, Integer expectedAnzahl, boolean expectedInSitu) {
     var tnm = new TNMTyp();
     tnm.setT("1");
     tnm.setMSymbol(mSymbol);
 
     var tKategorie = byProfile(mapTnm(tnm), Onkologie.Profiles.miiPrOnkoTnmTKategorie());
-    var component = tKategorie.getComponentFirstRep();
 
-    assertThat(component.hasValue()).isFalse();
-    assertThat(component.getDataAbsentReason().getCodingFirstRep().getCode()).isEqualTo("as-text");
+    var multiple = component(tKategorie, "42030-7");
+    assertThat(multiple.isPresent()).isEqualTo(expectedMultiple);
+    multiple.ifPresent(
+        c -> assertThat(c.getValueCodeableConcept().getCodingFirstRep().getCode()).isEqualTo("m"));
+
+    var anzahl = component(tKategorie, "443748007");
+    assertThat(anzahl.map(c -> c.getValueIntegerType().getValue()).orElse(null))
+        .isEqualTo(expectedAnzahl);
+
+    var inSitu = component(tKategorie, "in-situ-anteil");
+    assertThat(inSitu.isPresent()).isEqualTo(expectedInSitu);
+    inSitu.ifPresent(
+        c -> assertThat(c.getValueCodeableConcept().getCodingFirstRep().getCode()).isEqualTo("is"));
+
+    assertThat(tKategorie.hasNote()).isFalse();
+  }
+
+  @ParameterizedTest
+  @CsvSource({"1", "x", "''"})
+  void map_withInvalidMSymbol_shouldKeepItAsNoteWithoutAComponent(String mSymbol) {
+    var tnm = new TNMTyp();
+    tnm.setT("1");
+    tnm.setMSymbol(mSymbol);
+
+    var tKategorie = byProfile(mapTnm(tnm), Onkologie.Profiles.miiPrOnkoTnmTKategorie());
+
+    assertThat(tKategorie.hasComponent()).isFalse();
     assertThat(tKategorie.getNoteFirstRep().getText()).isEqualTo("m-Symbol: " + mSymbol);
   }
 
@@ -351,9 +371,11 @@ class TNMMapperTest extends MapperTest {
         .isEqualTo("u");
   }
 
-  private static Observation.ObservationComponentComponent multipleTumorenComponent(TNMTyp tnm) {
-    return byProfile(mapTnm(tnm), Onkologie.Profiles.miiPrOnkoTnmTKategorie())
-        .getComponentFirstRep();
+  private static Optional<Observation.ObservationComponentComponent> component(
+      Observation observation, String code) {
+    return observation.getComponent().stream()
+        .filter(c -> c.getCode().getCodingFirstRep().getCode().equals(code))
+        .findFirst();
   }
 
   private static Observation byProfile(List<Observation> observations, String profile) {

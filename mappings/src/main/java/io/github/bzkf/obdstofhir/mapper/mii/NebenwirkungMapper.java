@@ -2,6 +2,7 @@ package io.github.bzkf.obdstofhir.mapper.mii;
 
 import de.basisdatensatz.obds.v3.NebenwirkungTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
+import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie.CodeSystems.MiiCsOnkoNebenwirkungCtcaeVersion;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
@@ -9,10 +10,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.hl7.fhir.r4.model.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class NebenwirkungMapper extends ObdsToFhirMapper {
+
+  private static final Logger LOG = LoggerFactory.getLogger(NebenwirkungMapper.class);
 
   public NebenwirkungMapper(FhirProperties fhirProperties) {
     super(fhirProperties);
@@ -67,9 +72,7 @@ public class NebenwirkungMapper extends ObdsToFhirMapper {
         }
         adverseEvent.setEvent(code);
 
-        var ctcaeVersion =
-            Onkologie.CodeSystems.MiiCsOnkoNebenwirkungCtcaeVersion.fromValueOrThrow(
-                nb.getVersion());
+        var ctcaeVersion = mapCtcaeVersion(nb.getVersion());
         adverseEvent.addExtension(
             Onkologie.Extensions.miiExOnkoNebenwirkungCtcaeVersion(ctcaeVersion));
 
@@ -85,6 +88,15 @@ public class NebenwirkungMapper extends ObdsToFhirMapper {
       }
     }
     return adverseEvents;
+  }
+
+  /** The CodeSystem doesn't have version 6.0 of oBDS 3.1.0 yet, so it's mapped to Sonstige. */
+  private static MiiCsOnkoNebenwirkungCtcaeVersion mapCtcaeVersion(String version) {
+    if ("6.0".equals(version)) {
+      LOG.warn("CTCAE version 6.0 is not supported by the Onkologie module, using Sonstige.");
+      return MiiCsOnkoNebenwirkungCtcaeVersion.SONSTIGE;
+    }
+    return MiiCsOnkoNebenwirkungCtcaeVersion.fromValueOrThrow(version);
   }
 
   private AdverseEvent createAdverseEventMax2(

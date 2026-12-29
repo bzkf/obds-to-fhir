@@ -290,13 +290,10 @@
       "status": "completed",
       "medicationCodeableConcept": {
         "coding": [ {
-          "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_code": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "as-text"
-            } ]
-          }
+          "extension": [ {
+            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+            "valueCode": "as-text"
+          } ]
         } ],
         "text": "Methotrexat (MTX)"
       },
@@ -344,13 +341,10 @@
       "status": "completed",
       "medicationCodeableConcept": {
         "coding": [ {
-          "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_code": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "as-text"
-            } ]
-          }
+          "extension": [ {
+            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+            "valueCode": "as-text"
+          } ]
         } ],
         "text": "Cytarabin (AraC)"
       },
@@ -398,13 +392,10 @@
       "status": "completed",
       "medicationCodeableConcept": {
         "coding": [ {
-          "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_code": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "as-text"
-            } ]
-          }
+          "extension": [ {
+            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+            "valueCode": "as-text"
+          } ]
         } ],
         "text": "Mercaptopurin (6-MP, Purinethol)"
       },

@@ -5,6 +5,7 @@ import de.basisdatensatz.obds.v3.ModulMammaTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -317,7 +318,8 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
             .setText(codeText));
 
     if ("U".equals(rawValue)) {
-      observation.setDataAbsentReason(dataAbsentReason(Enumerations.DataAbsentReason.UNKNOWN));
+      observation.setDataAbsentReason(
+          DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.UNKNOWN));
       return observation;
     }
 

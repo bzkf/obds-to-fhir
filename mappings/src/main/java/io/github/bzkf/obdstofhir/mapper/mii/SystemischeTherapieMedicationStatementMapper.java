@@ -114,12 +114,9 @@ public class SystemischeTherapieMedicationStatementMapper extends ObdsToFhirMapp
               substanz.getBezeichnung());
           var absentCodeableConcept = new CodeableConcept();
           absentCodeableConcept.setText(substanz.getBezeichnung());
-          var absentCode = new CodeType();
-          absentCode.addExtension(DataAbsentReason.asText());
-          absentCodeableConcept
-              .addCoding()
-              .setSystem(fhirProperties.getSystems().getAtcBfarm())
-              .setCodeElement(absentCode);
+          // the profile requires at least one coding. Don't set the ATC system: it would turn this
+          // into an ATC coding, which requires a code and a version.
+          absentCodeableConcept.addCoding().addExtension(DataAbsentReason.asText());
 
           systMedicationStatement.setMedication(absentCodeableConcept);
         }

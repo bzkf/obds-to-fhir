@@ -335,7 +335,7 @@ class ObdsToFhirBundleMapperFuzzTest {
   private static Schema loadObdsSchema() {
     var factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
     // the XSD ships with the obds2-to-obds3 library that also contains the oBDS model classes
-    var xsd = ObdsToFhirBundleMapperFuzzTest.class.getResource("/schema/oBDS_v3.0.4.xsd");
+    var xsd = ObdsToFhirBundleMapperFuzzTest.class.getResource("/schema/oBDS_v3.1.0.xsd");
     try {
       return factory.newSchema(xsd);
     } catch (SAXException e) {

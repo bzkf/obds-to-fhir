@@ -26,19 +26,11 @@ env:
   # the first slice. Confirmed as a false positive: the same resource validates cleanly once it
   # is inside its Bundle with a resolvable (absolute) Bundle.entry.fullUrl, which is what
   # actually gets validated by the validate-bundles job.
-  # ModulMalignesMelanomMapperTest:
-  # error: Instance failed constraint mii-onko-melanom-sicherheitsabstand-1 "Entweder muss valueQuantity oder dataAbsentReason vorhanden sein"
-  # the invariant's expression is `valueQuantity.exists() or dataAbsentReason.exists()`, but FHIRPath labels a
-  # choice element by its name without the [x] suffix (<https://hl7.org/fhir/R4/fhirpath.html>, "Polymorphism in
-  # FHIR"), so every Observation that carries a measured margin fails it and only the dataAbsentReason case passes.
-  # Remove once the IG corrects the expression, see
-  # <https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/issues/341>.
   MAPPERS_TO_IGNORE_VALIDATION_ERRORS: |
     [
       "TumorKonferenzMapperTest",
       "PatientMapperTest",
-      "ModulProstataMapperTest",
-      "ModulMalignesMelanomMapperTest"
+      "ModulProstataMapperTest"
     ]
 
 jobs:

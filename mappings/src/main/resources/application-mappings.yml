@@ -46,7 +46,6 @@ fhir:
       tnm-v-kategorie-observation-id: "${fhir.systems.identifiers.base-url}/tnm-v-kategorie-observation-id"
       tumorkonferenz-care-plan-id: "${fhir.systems.identifiers.base-url}/tumorkonferenz-care-plan-id"
       weitere-klassifikation-observation-id: "${fhir.systems.identifiers.base-url}/weitere-klassifikation-observation-id"
-      erstdiagnose-evidenz-list-id: "${fhir.systems.identifiers.base-url}/erstdiagnose-evidenz-list-id"
       fruehere-tumorerkrankung-condition-id: "${fhir.systems.identifiers.base-url}/fruehere-tumorerkrankung-condition-id"
       prostata-psa-observation-id: "${fhir.systems.identifiers.base-url}/prostata-psa-observation-id"
       prostata-anzahl-stanzen-observation-id: "${fhir.systems.identifiers.base-url}/prostata-anzahl-stanzen-observation-id"

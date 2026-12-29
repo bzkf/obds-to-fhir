@@ -53,7 +53,6 @@ public class FhirProperties extends io.github.dizuker.tofhir.config.ToFhirProper
     private String tnmPnKategorieObservationId;
     private String tnmSKategorieObservationId;
     private String tnmVKategorieObservationId;
-    private String erstdiagnoseEvidenzListId;
     private String verlaufshistologieObservationId;
     private String strahlentherapieProcedureId;
     private String strahlentherapieBestrahlungProcedureId;

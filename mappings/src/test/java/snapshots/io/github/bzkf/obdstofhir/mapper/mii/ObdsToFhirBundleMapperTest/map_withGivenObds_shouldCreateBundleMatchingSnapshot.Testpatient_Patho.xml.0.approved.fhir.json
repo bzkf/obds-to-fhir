@@ -56,6 +56,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8500/3"
           } ]
         }
@@ -96,6 +97,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C50.9"
         } ],
         "text": "Brust"
@@ -191,6 +193,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "8500/3"
         } ],
         "text": "Invasives duktales Karzinom o.n.A."
@@ -736,7 +739,8 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "https://www.uicc.org/resources/tnm",
-            "code": "m"
+            "code": "m",
+            "display": "(m)"
           } ]
         }
       } ]
@@ -1371,6 +1375,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8010/3"
           } ]
         }
@@ -1411,6 +1416,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C20.9"
         } ],
         "text": "Rektum o.n.A."
@@ -1706,6 +1712,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8720/3"
           } ]
         }
@@ -1746,6 +1753,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C44.6"
         } ],
         "text": "Haut am Oberarm"
@@ -1841,6 +1849,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "8720/3"
         } ],
         "text": "Malignes Melanom o.n.A."

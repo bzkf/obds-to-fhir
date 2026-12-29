@@ -55,6 +55,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2003",
             "code": "8140/3"
           } ],
           "text": "Adenokarzinom o.n.A."
@@ -96,6 +97,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C61.9"
         } ],
         "text": "Prostata o.n.A."
@@ -116,7 +118,59 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/99fb24f238619107b2e1605fd6904aec3efe377942af57c5261068556b666e92"
+          "reference": "Observation/33ffb713694408e707d2cdcc4ce660a637c11a9470ca973e8a62f4354d950d9c"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/c5973b2674e2efe25549a9aad0e5e63ac5a1aad18057623dc9670d24c2c5421d"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/480acc1e1033d5339d6dad87f5e5f88cf43e5043ac42eb749703c8c7759eb713"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/3f36ea26f57b45755843d9d854351ac3e73b92b0ce570c3b66e52ef787cd57ca"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/206b4d5dd86c09f12d4758db9bd79613c648526c5a1fcae75c8e4c33cc01a289"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/a8ed843608bcf026b5338a243a6f19da9822892478322502f2912a8f9cf0c2ad"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/d43bcaa819c917e70da8425cbf3750bb965ec8faecc339a1b6969c93507f7326"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/a44a23c8839afa91b5587b3f88360edc425781d428ba227df0d826b8a76e515a"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/013c118fc9e6439dd67cb60aaae7d5a51312aee429422bb30aab6b510fde47fe"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/00712c24ba9af14eda2149757b13cda0fb7cd8dd4b5d3e26e47150b778bb8e06"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/59ba2af5cdd0b43db1d3d8ce44a71813d23d2be74955f493726ecd27ce37da78"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/18694f09610193e7655a54fd4793453a59995155f1d8896aa670f2973b451692"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/c065d2b3a0b76206eddf59689891b41235210a81d933ba7a0b293b20351bc57b"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/ac4080d8d4abf15dbde681c195ea81c6bd556cbea5fe2a5ac1e9bd21c96af9ec"
         } ]
       } ]
     },
@@ -897,6 +951,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2003",
           "code": "8140/3"
         } ],
         "text": "Adenokarzinom o.n.A."
@@ -2953,90 +3008,6 @@
     "request": {
       "method": "PUT",
       "url": "Observation/ac4080d8d4abf15dbde681c195ea81c6bd556cbea5fe2a5ac1e9bd21c96af9ec"
-    }
-  }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/99fb24f238619107b2e1605fd6904aec3efe377942af57c5261068556b666e92",
-    "resource": {
-      "resourceType": "List",
-      "id": "99fb24f238619107b2e1605fd6904aec3efe377942af57c5261068556b666e92",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "80-801"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/23283daf4d699cc4b3e9d01cd4ce1344cd94f9f9769dfd88da68b2b696332d48",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "80"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/33ffb713694408e707d2cdcc4ce660a637c11a9470ca973e8a62f4354d950d9c"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/c5973b2674e2efe25549a9aad0e5e63ac5a1aad18057623dc9670d24c2c5421d"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/480acc1e1033d5339d6dad87f5e5f88cf43e5043ac42eb749703c8c7759eb713"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/3f36ea26f57b45755843d9d854351ac3e73b92b0ce570c3b66e52ef787cd57ca"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/206b4d5dd86c09f12d4758db9bd79613c648526c5a1fcae75c8e4c33cc01a289"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/a8ed843608bcf026b5338a243a6f19da9822892478322502f2912a8f9cf0c2ad"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/d43bcaa819c917e70da8425cbf3750bb965ec8faecc339a1b6969c93507f7326"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/a44a23c8839afa91b5587b3f88360edc425781d428ba227df0d826b8a76e515a"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/013c118fc9e6439dd67cb60aaae7d5a51312aee429422bb30aab6b510fde47fe"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/00712c24ba9af14eda2149757b13cda0fb7cd8dd4b5d3e26e47150b778bb8e06"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/59ba2af5cdd0b43db1d3d8ce44a71813d23d2be74955f493726ecd27ce37da78"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/18694f09610193e7655a54fd4793453a59995155f1d8896aa670f2973b451692"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/c065d2b3a0b76206eddf59689891b41235210a81d933ba7a0b293b20351bc57b"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/ac4080d8d4abf15dbde681c195ea81c6bd556cbea5fe2a5ac1e9bd21c96af9ec"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/99fb24f238619107b2e1605fd6904aec3efe377942af57c5261068556b666e92"
     }
   } ]
 }

@@ -51,6 +51,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2003",
             "code": "8500/3"
           } ],
           "text": "Invasives duktales Karzinom o.n.A."
@@ -97,6 +98,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C50.4"
         } ],
         "text": "Oberer äußerer Quadrant (Brust, Mamma)"
@@ -117,7 +119,51 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/03f37796811559cbf7fec7785a8f835fae0b70c21dd5f04ea9c6d692ff47f233"
+          "reference": "Observation/b6fd26e16e61fdab680a3578c55dd2b4d167956df235d345ed5070e86ebe1610"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/fb96424cc00fca5db9a5e15f38ff61b952e4b230886be11a5afe31cbc2e23991"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/7ff610c9bf2e197ddbf1d39e141743d50bf78fe4c47996a1a02e6e0ce8ce2e4d"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/888711f2a80e4c8d6e3fab4fc8151633b38d67baf0359f464ff668bb120e4434"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/4d8b9cef30d1bf02ca1ea109c7183c676200693ca3c4c620c951c5bf04322186"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/23c409be8d9a996d3418af5d7a9bbf9fc113704f56ef5820c7e3d9060954c913"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/55932fe7e85861d798f04130c2407ec412aeb6981b262246d207c961a8d1665b"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/8cdb1cf8e0c885084f1bf81ee7cb72566664868b99874bea31d769b49b058d8f"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/a50ed5e5d673dc1527395dc2e105a22713aec4b2064d3f248401f4c1e0f45096"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/a97e516f40f2e79fc45fd453469ce890dd42a8c1aab4e72f9e99daa1e5fd9ff0"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/ba933dd00b206dabd5f29f12c09f72d323d54a7e99af9345f396a40207c1f29a"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/9dee2f68469002dfc4ade7a63738af379a5ec31fd73d6930ea0a7d3760da41f1"
         } ]
       } ]
     },
@@ -488,6 +534,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2003",
           "code": "8500/3"
         } ],
         "text": "Invasives duktales Karzinom o.n.A."
@@ -728,18 +775,13 @@
       "component": [ {
         "code": {
           "coding": [ {
-            "system": "http://loinc.org",
-            "version": "2.83",
-            "code": "42030-7",
-            "display": "Multiple tumors reported as single primary Cancer"
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/11000274103/version/20261115",
+            "code": "443748007",
+            "display": "Number of malignant neoplasm foci"
           } ]
         },
-        "valueCodeableConcept": {
-          "coding": [ {
-            "system": "https://www.uicc.org/resources/tnm",
-            "code": "2"
-          } ]
-        }
+        "valueInteger": 2
       } ]
     },
     "request": {
@@ -1648,6 +1690,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2003",
           "code": "8500/3"
         } ],
         "text": "Invasives duktales Karzinom o.n.A."
@@ -2908,6 +2951,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2003",
           "code": "8500/3"
         } ],
         "text": "Invasives duktales Karzinom o.n.A."
@@ -4600,82 +4644,6 @@
       "url": "Observation/9dee2f68469002dfc4ade7a63738af379a5ec31fd73d6930ea0a7d3760da41f1"
     }
   }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/03f37796811559cbf7fec7785a8f835fae0b70c21dd5f04ea9c6d692ff47f233",
-    "resource": {
-      "resourceType": "List",
-      "id": "03f37796811559cbf7fec7785a8f835fae0b70c21dd5f04ea9c6d692ff47f233",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "60-601"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/9142ee3ff7990f826ada966f03da267e0fe662f73858158f5e868b772cd68730",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "60"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/b6fd26e16e61fdab680a3578c55dd2b4d167956df235d345ed5070e86ebe1610"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/fb96424cc00fca5db9a5e15f38ff61b952e4b230886be11a5afe31cbc2e23991"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/7ff610c9bf2e197ddbf1d39e141743d50bf78fe4c47996a1a02e6e0ce8ce2e4d"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/888711f2a80e4c8d6e3fab4fc8151633b38d67baf0359f464ff668bb120e4434"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/4d8b9cef30d1bf02ca1ea109c7183c676200693ca3c4c620c951c5bf04322186"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/23c409be8d9a996d3418af5d7a9bbf9fc113704f56ef5820c7e3d9060954c913"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/55932fe7e85861d798f04130c2407ec412aeb6981b262246d207c961a8d1665b"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/8cdb1cf8e0c885084f1bf81ee7cb72566664868b99874bea31d769b49b058d8f"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/a50ed5e5d673dc1527395dc2e105a22713aec4b2064d3f248401f4c1e0f45096"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/a97e516f40f2e79fc45fd453469ce890dd42a8c1aab4e72f9e99daa1e5fd9ff0"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/ba933dd00b206dabd5f29f12c09f72d323d54a7e99af9345f396a40207c1f29a"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/9dee2f68469002dfc4ade7a63738af379a5ec31fd73d6930ea0a7d3760da41f1"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/03f37796811559cbf7fec7785a8f835fae0b70c21dd5f04ea9c6d692ff47f233"
-    }
-  }, {
     "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/f8eaa21e15d667e3da84bc8e061ec9be96cbc36fd07cf63575e8626625d4f401",
     "resource": {
       "resourceType": "Condition",
@@ -4692,13 +4660,6 @@
         "value": "60-601-C43-7-1999"
       } ],
       "category": [ {
-        "coding": [ {
-          "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/11000274103/version/20261115",
-          "code": "394593009",
-          "display": "Medical oncology (qualifier value)"
-        } ]
-      }, {
         "coding": [ {
           "system": "http://snomed.info/sct",
           "version": "http://snomed.info/sct/11000274103/version/20261115",

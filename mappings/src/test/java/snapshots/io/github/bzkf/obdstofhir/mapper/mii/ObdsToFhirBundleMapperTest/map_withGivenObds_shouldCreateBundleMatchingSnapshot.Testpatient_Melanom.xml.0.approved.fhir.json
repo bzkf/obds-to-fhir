@@ -50,6 +50,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8720/3"
           } ]
         }
@@ -90,6 +91,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C44.5"
         } ],
         "text": "Rücken"
@@ -110,7 +112,19 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/ece177392ed11236a04a990060ca8b689f8e18e1129e0577149b9f768e01d2b2"
+          "reference": "Observation/6a2d311f5df3a3f9393d6d41f1541e5e6d42b98736e6fdab73148d779f102868"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/2b91491769731d054479f8495f41c484c2e110e0adbc80e2bfe0b0a428bee19d"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/0767c7da0e0e31f300bbf9b94b89a82e474df4306459fbd6d9f161f01bd60ef0"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/c4ae37ead6088c1915e46adc8ee0604e9480e0fdbe9f55d809186b3aa899c1e4"
         } ]
       } ]
     },
@@ -546,6 +560,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "8720/3"
         } ]
       },
@@ -1231,50 +1246,6 @@
       "url": "Observation/c4ae37ead6088c1915e46adc8ee0604e9480e0fdbe9f55d809186b3aa899c1e4"
     }
   }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/ece177392ed11236a04a990060ca8b689f8e18e1129e0577149b9f768e01d2b2",
-    "resource": {
-      "resourceType": "List",
-      "id": "ece177392ed11236a04a990060ca8b689f8e18e1129e0577149b9f768e01d2b2",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "90-901"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "90"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/6a2d311f5df3a3f9393d6d41f1541e5e6d42b98736e6fdab73148d779f102868"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/2b91491769731d054479f8495f41c484c2e110e0adbc80e2bfe0b0a428bee19d"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/0767c7da0e0e31f300bbf9b94b89a82e474df4306459fbd6d9f161f01bd60ef0"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/c4ae37ead6088c1915e46adc8ee0604e9480e0fdbe9f55d809186b3aa899c1e4"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/ece177392ed11236a04a990060ca8b689f8e18e1129e0577149b9f768e01d2b2"
-    }
-  }, {
     "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/f05067c2d5cf43c7d7e85ce7dd2e7b6918d06c22e54321f6e2dd98860e4c749e",
     "resource": {
       "resourceType": "Condition",
@@ -1287,6 +1258,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8720/3"
           } ]
         }
@@ -1332,6 +1304,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C44.7"
         } ]
       }, {
@@ -1351,7 +1324,11 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/5792b971c2d102da31cccd05e21e376e8a1211f6bd6f716e94ac43c943181fa4"
+          "reference": "Observation/8dea24a05f96e601975959cc6aff6c7ce24c2a59b500c1e9d147258ee87a617d"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/8842821f15dc65d5802f9512f3cc68b4b011323f3c106885ed8e3beaf531195b"
         } ]
       } ]
     },
@@ -1473,42 +1450,6 @@
     "request": {
       "method": "PUT",
       "url": "Observation/8842821f15dc65d5802f9512f3cc68b4b011323f3c106885ed8e3beaf531195b"
-    }
-  }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/List/5792b971c2d102da31cccd05e21e376e8a1211f6bd6f716e94ac43c943181fa4",
-    "resource": {
-      "resourceType": "List",
-      "id": "5792b971c2d102da31cccd05e21e376e8a1211f6bd6f716e94ac43c943181fa4",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "90-902"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "90"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/8dea24a05f96e601975959cc6aff6c7ce24c2a59b500c1e9d147258ee87a617d"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/8842821f15dc65d5802f9512f3cc68b4b011323f3c106885ed8e3beaf531195b"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/5792b971c2d102da31cccd05e21e376e8a1211f6bd6f716e94ac43c943181fa4"
     }
   } ]
 }
