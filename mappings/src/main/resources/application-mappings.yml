@@ -1,6 +1,3 @@
-# @ignored
-lib-version: 4.0.0-beta.2
-
 fhir:
   extensions:
     condition-asserted-date: "http://hl7.org/fhir/StructureDefinition/condition-assertedDate"
@@ -82,16 +79,13 @@ fhir:
     v3-observation-value: "http://terminology.hl7.org/CodeSystem/v3-ObservationValue"
     identifier-type: "http://terminology.hl7.org/CodeSystem/v2-0203"
     diagnostic-service-section: "http://terminology.hl7.org/CodeSystem/v2-0074"
-    loinc: "http://loinc.org"
     icdo3Morphologie: "http://terminology.hl7.org/CodeSystem/icd-o-3"
 
     icd10gm: "http://fhir.de/CodeSystem/bfarm/icd-10-gm"
     icd10who: "http://hl7.org/fhir/sid/icd-10"
-    snomed: "http://snomed.info/sct"
     ops: "http://fhir.de/CodeSystem/bfarm/ops"
     ucum: "http://unitsofmeasure.org"
     condition-ver-status: "http://terminology.hl7.org/CodeSystem/condition-ver-status"
-    atcBfarm: "http://fhir.de/CodeSystem/bfarm/atc"
     observation-category: "http://terminology.hl7.org/CodeSystem/observation-category"
     meddra: "https://www.meddra.org"
     gender-amtlich-de: "http://fhir.de/CodeSystem/gender-amtlich-de"

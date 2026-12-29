@@ -111,7 +111,6 @@ public class FhirProperties extends io.github.dizuker.tofhir.config.ToFhirProper
     private String ops;
     private String ucum;
     private String conditionVerStatus;
-    private String atcBfarm;
     private String observationCategory;
     private String meddra;
     private String genderAmtlichDe;

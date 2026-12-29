@@ -13,17 +13,16 @@ import org.hl7.fhir.r4.model.Provenance;
 import org.hl7.fhir.r4.model.Provenance.ProvenanceEntityRole;
 import org.hl7.fhir.r4.model.Reference;
 import org.jspecify.annotations.NonNull;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ProvenanceMapper extends ObdsToFhirMapper {
 
-  @Value("${lib-version}")
-  private String libVersion;
+  private final String libVersion;
 
-  public ProvenanceMapper(FhirProperties fhirProperties) {
+  public ProvenanceMapper(FhirProperties fhirProperties, LibraryVersion libraryVersion) {
     super(fhirProperties);
+    this.libVersion = libraryVersion.value();
   }
 
   public Provenance map(@NonNull List<Reference> targets, @NonNull String meldungId) {

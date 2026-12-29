@@ -10,6 +10,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.PatientReferenceGenerator;
 import io.github.bzkf.obdstofhir.mapper.DeviceMapper;
+import io.github.bzkf.obdstofhir.mapper.LibraryVersion;
 import io.github.bzkf.obdstofhir.mapper.mii.MapperTest;
 import io.github.bzkf.obdstofhir.mapper.mii.TodMapper;
 import io.github.bzkf.obdstofhir.mapper.mii.VitalStatusMapper;
@@ -49,6 +50,7 @@ import org.springframework.test.context.TestPropertySource;
       TodMapper.class,
       VitalStatusMapper.class,
       DeviceMapper.class,
+      LibraryVersion.class,
       PatientReferenceGenerator.class
     })
 @EnableConfigurationProperties(value = {FhirProperties.class})

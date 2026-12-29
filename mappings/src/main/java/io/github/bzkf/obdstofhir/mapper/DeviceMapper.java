@@ -8,17 +8,16 @@ import org.hl7.fhir.r4.model.Device;
 import org.hl7.fhir.r4.model.Device.DeviceNameType;
 import org.hl7.fhir.r4.model.Device.FHIRDeviceStatus;
 import org.hl7.fhir.r4.model.Identifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DeviceMapper extends ObdsToFhirMapper {
 
-  @Value("${lib-version}")
-  private String libVersion;
+  private final String libVersion;
 
-  public DeviceMapper(FhirProperties fhirProperties) {
+  public DeviceMapper(FhirProperties fhirProperties, LibraryVersion libraryVersion) {
     super(fhirProperties);
+    this.libVersion = libraryVersion.value();
   }
 
   public Device map() {

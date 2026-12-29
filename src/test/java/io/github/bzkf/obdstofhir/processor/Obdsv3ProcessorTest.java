@@ -14,6 +14,7 @@ import io.github.bzkf.obdstofhir.config.Obdsv2v3MapperConfig;
 import io.github.bzkf.obdstofhir.config.Obdsv2v3MapperProperties;
 import io.github.bzkf.obdstofhir.config.WriteGroupedObdsToKafkaConfig;
 import io.github.bzkf.obdstofhir.mapper.DeviceMapper;
+import io.github.bzkf.obdstofhir.mapper.LibraryVersion;
 import io.github.bzkf.obdstofhir.mapper.ProvenanceMapper;
 import io.github.bzkf.obdstofhir.mapper.mii.*;
 import io.github.bzkf.obdstofhir.model.MeldungExportV3;
@@ -102,6 +103,7 @@ import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
       WeitereKlassifikationCodingMapper.class,
       ProvenanceMapper.class,
       DeviceMapper.class,
+      LibraryVersion.class,
       VitalStatusMapper.class,
     })
 @EnableConfigurationProperties(value = {FhirProperties.class, WriteGroupedObdsToKafkaConfig.class})

@@ -31,6 +31,16 @@ java {
     withSourcesJar()
 }
 
+// the Device and Provenance resources report the library's version from the manifest
+tasks.named('jar') {
+    manifest {
+        attributes(
+            'Implementation-Title': 'obds-to-fhir',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
 repositories {
     mavenCentral()
 }

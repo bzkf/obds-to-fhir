@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import ca.uhn.fhir.context.FhirContext;
 import io.github.bzkf.obdstofhir.FhirProperties;
+import io.github.bzkf.obdstofhir.LibraryVersionTestConfig;
 import io.github.bzkf.obdstofhir.mapper.DeviceMapper;
 import io.github.bzkf.obdstofhir.mapper.ProvenanceMapper;
 import java.util.List;
@@ -19,7 +20,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(classes = {FhirProperties.class, DeviceMapper.class, ProvenanceMapper.class})
+@SpringBootTest(
+    classes = {
+      FhirProperties.class,
+      LibraryVersionTestConfig.class,
+      DeviceMapper.class,
+      ProvenanceMapper.class
+    })
 @EnableConfigurationProperties
 class ProvenanceMapperTest extends MapperTest {
 
