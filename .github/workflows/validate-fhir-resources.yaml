@@ -37,7 +37,7 @@ jobs:
   extract-mapper-names:
     name: extract mapper names
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.1@sha256:77825ffad88656e5c07df8e6b62866f0473cacfed61a25f953d431c5ec47de72
+    container: ghcr.io/miracum/ig-build-tools:v2.6.2@sha256:7096c62cdb2b2e560a0b2b2c30e55aaea9858ef74ac7a0062768a8d36681336e
     outputs:
       mapper-names: ${{ steps.extract.outputs.mapper-names }}
     steps:
@@ -63,14 +63,14 @@ jobs:
           path: |
             /github/home/.fhir/packages
             fhirpkg.lock.json
-          key: fhir-packages-${{ hashFiles('package.json') }}
+          key: fhir-packages-expanded-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
-      # Firely Terminal 4 exits non-zero on the dependency cycle between hl7.terminology.r4 and
-      # hl7.fhir.uv.extensions.r4 (CircularReference, OutOfRange), even though the packages get
-      # installed. Its exit code is ignored, but the step fails if a direct dependency is missing:
-      # the other jobs only restore the cache, so an incomplete restore must not be saved to it.
+      # Firely Terminal 5 exits non-zero because the BfArM ZTS packages that kerndatensatz.base
+      # depends on aren't in the default registry, even though the others get installed. Its exit
+      # code is ignored, but the step fails if a direct dependency is missing: the other jobs only
+      # restore the cache, so an incomplete restore must not be saved to it.
       - name: Restore FHIR package dependencies
         if: ${{ steps.fhir-package-cache.outputs.cache-hit != 'true' }}
         run: |
@@ -86,10 +86,21 @@ jobs:
             echo "found $package"
           done
 
+      # Firely Terminal 5 resolves unversioned references to the latest version in scope, so the R4
+      # ValueSets would use the R5 CodeSystems from hl7.fhir.uv.xver-r5.r4, which e.g. lack the
+      # MedicationStatement.status "active". Expanding the R4 core ValueSets avoids the lookup. The
+      # result is cached, so change the cache key when changing this.
+      # See <https://github.com/FirelyTeam/firely-validator-api/issues/756>
+      - name: Expand the R4 core ValueSets
+        if: ${{ steps.fhir-package-cache.outputs.cache-hit != 'true' }}
+        run: |
+          R4_CORE_VERSION=$(jq -er '.dependencies["hl7.fhir.r4.core"]' package.json)
+          fhir inflate --package "hl7.fhir.r4.core@${R4_CORE_VERSION}" --expand --force
+
   validate-fhir-resource:
     name: validate fhir resources
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.1@sha256:77825ffad88656e5c07df8e6b62866f0473cacfed61a25f953d431c5ec47de72
+    container: ghcr.io/miracum/ig-build-tools:v2.6.2@sha256:7096c62cdb2b2e560a0b2b2c30e55aaea9858ef74ac7a0062768a8d36681336e
     needs:
       - extract-mapper-names
     strategy:
@@ -122,7 +133,7 @@ jobs:
           path: |
             /github/home/.fhir/packages
             fhirpkg.lock.json
-          key: fhir-packages-${{ hashFiles('package.json') }}
+          key: fhir-packages-expanded-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
@@ -141,7 +152,7 @@ jobs:
   validate-bundles:
     name: validate bundles
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.1@sha256:77825ffad88656e5c07df8e6b62866f0473cacfed61a25f953d431c5ec47de72
+    container: ghcr.io/miracum/ig-build-tools:v2.6.2@sha256:7096c62cdb2b2e560a0b2b2c30e55aaea9858ef74ac7a0062768a8d36681336e
     needs:
       - extract-mapper-names
     steps:
@@ -167,7 +178,7 @@ jobs:
           path: |
             /github/home/.fhir/packages
             fhirpkg.lock.json
-          key: fhir-packages-${{ hashFiles('package.json') }}
+          key: fhir-packages-expanded-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
