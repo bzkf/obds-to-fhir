@@ -8,6 +8,7 @@ import io.github.bzkf.obdstofhir.FhirProperties;
 import java.io.IOException;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Reference;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -50,9 +51,18 @@ class NebenwirkungMapperTest extends MapperTest {
   }
 
   @ParameterizedTest
-  @CsvSource({"4,4", "4.03,4.03", "5.0,5.0", "6.0,Sonstige", "Sonstige,Sonstige"})
-  void map_withCtcaeVersion_shouldSetTheVersionExtension(String version, String expectedCode)
-      throws IOException {
+  @CsvSource({
+    "4,4",
+    "4.03,4.03",
+    "5.0,5.0",
+    "6.0,Sonstige",
+    "Sonstige,Sonstige",
+    "Version 4,Sonstige",
+    "'',Sonstige",
+    ",Sonstige"
+  })
+  void map_withCtcaeVersion_shouldSetTheVersionExtension(
+      @Nullable String version, String expectedCode) throws IOException {
     final var resource = this.getClass().getClassLoader().getResource("obds3/Testpatient_1.xml");
     final var obds = xmlMapper().readValue(resource.openStream(), OBDS.class);
     var nebenwirkungen =

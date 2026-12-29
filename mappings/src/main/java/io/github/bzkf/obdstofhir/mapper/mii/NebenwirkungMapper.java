@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.hl7.fhir.r4.model.*;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -90,13 +91,19 @@ public class NebenwirkungMapper extends ObdsToFhirMapper {
     return adverseEvents;
   }
 
-  /** The CodeSystem doesn't have version 6.0 of oBDS 3.1.0 yet, so it's mapped to Sonstige. */
-  private static MiiCsOnkoNebenwirkungCtcaeVersion mapCtcaeVersion(String version) {
-    if ("6.0".equals(version)) {
-      LOG.warn("CTCAE version 6.0 is not supported by the Onkologie module, using Sonstige.");
-      return MiiCsOnkoNebenwirkungCtcaeVersion.SONSTIGE;
-    }
-    return MiiCsOnkoNebenwirkungCtcaeVersion.fromValueOrThrow(version);
+  /**
+   * Versions the CodeSystem doesn't have are mapped to Sonstige: 6.0, which is new in oBDS 3.1.0,
+   * but also missing or non-conformant ones, so that they don't prevent the report from being
+   * mapped.
+   */
+  private static MiiCsOnkoNebenwirkungCtcaeVersion mapCtcaeVersion(@Nullable String version) {
+    return MiiCsOnkoNebenwirkungCtcaeVersion.fromValue(version)
+        .orElseGet(() -> {
+          LOG.warn(
+              "CTCAE version '{}' is not supported by the Onkologie module, using Sonstige.",
+              version);
+          return MiiCsOnkoNebenwirkungCtcaeVersion.SONSTIGE;
+        });
   }
 
   private AdverseEvent createAdverseEventMax2(
