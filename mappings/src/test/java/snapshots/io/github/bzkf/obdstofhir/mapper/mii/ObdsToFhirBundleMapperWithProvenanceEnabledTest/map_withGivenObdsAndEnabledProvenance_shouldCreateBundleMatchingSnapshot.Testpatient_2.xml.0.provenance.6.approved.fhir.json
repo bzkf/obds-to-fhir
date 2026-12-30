@@ -1,6 +1,6 @@
 {
   "resourceType": "Provenance",
-  "id": "b042d93562bf5bc318cc48f8b21a073541cac55804540f6778dff071328c9311",
+  "id": "adc9773e939aba26898af51d24a8535fe33f634df0794957fabcf669a1fcf2ef",
   "target": [ {
     "reference": "Condition/25b51cb24c996e4f33e49aaeff58ecda1cf832ee83a01e90c6b795702a10dbac"
   }, {
@@ -11,8 +11,6 @@
     "reference": "Observation/e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0"
   }, {
     "reference": "Observation/a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d"
-  }, {
-    "reference": "List/68f894434b99e7de5b5769c52326baf79d0e07ab4ff8e7912e25a3689cffdb7d"
   } ],
   "occurredDateTime": "2000-01-01T11:11:11Z",
   "recorded": "2000-01-01T11:11:11Z",
@@ -41,7 +39,7 @@
     "who": {
       "identifier": {
         "system": "https://bzkf.github.io/obds-to-fhir/identifiers/obds-to-fhir-device-id",
-        "value": "obds-to-fhir-0.0.0-test"
+        "value": "obds-to-fhir-v0.0.0-test"
       },
       "display": "oBDS-to-FHIR v0.0.0-test"
     }

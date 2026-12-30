@@ -13,6 +13,7 @@ import de.basisdatensatz.obds.v3.ZielgebietTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.ReferenceUtils;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -158,8 +159,7 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
     procedure.addExtension(
         Onkologie.Extensions.miiExOnkoStrahlentherapieStellungzurop(stellungZurOp));
 
-    var mainStrahlentherapieProcedureReference =
-        new Reference(procedure.getResourceType().name() + "/" + procedure.getId());
+    var mainStrahlentherapieProcedureReference = ReferenceUtils.createReferenceTo(procedure);
 
     var result = new ArrayList<Procedure>();
 
@@ -314,19 +314,9 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
     // evaluates to true
     // in that case, we want to default to radiotherapy
     if (!bestrahlungenWithApplikationsart.isEmpty() && allMetabolic) {
-      var category =
-          fhirProperties
-              .getCodings()
-              .snomed()
-              .setCode("399315003")
-              .setDisplay("Radionuclide therapy");
+      var category = snomed("399315003", "Radionuclide therapy");
 
-      var code =
-          fhirProperties
-              .getCodings()
-              .ops()
-              .setCode("8-53")
-              .setDisplay("Nuklearmedizinische Therapie");
+      var code = opsKategorie("8-53", "Nuklearmedizinische Therapie");
 
       return new StrahlenTherapieCategoryAndCode(
           new CodeableConcept(category), new CodeableConcept(code));
@@ -343,13 +333,8 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
                 + "Defaulting to radiotherapy for the whole-resource code and category.");
       }
 
-      var category =
-          fhirProperties
-              .getCodings()
-              .snomed()
-              .setCode("1287742003")
-              .setDisplay("Radiotherapy (procedure)");
-      var code = fhirProperties.getCodings().ops().setCode("8-52").setDisplay("Strahlentherapie");
+      var category = snomed("1287742003", "Radiotherapy (procedure)");
+      var code = opsKategorie("8-52", "Strahlentherapie");
 
       return new StrahlenTherapieCategoryAndCode(
           new CodeableConcept(category), new CodeableConcept(code));

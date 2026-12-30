@@ -5,11 +5,11 @@ import de.basisdatensatz.obds.v3.ModulMalignesMelanomTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.hl7.fhir.r4.model.*;
-import org.hl7.fhir.r4.model.codesystems.DataAbsentReason;
 import org.hl7.fhir.r4.model.codesystems.ObservationCategory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -96,16 +96,14 @@ public class ModulMalignesMelanomMapper extends ObdsToFhirMapper {
 
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("396511007")
-                .setDisplay(
-                    "Distance of in situ melanoma from closest lateral surgical margin in excised"
-                        + " specimen of skin (observable entity)")));
+            snomed(
+                "396511007",
+                "Distance of in situ melanoma from closest lateral surgical margin in excised"
+                    + " specimen of skin (observable entity)")));
 
     if (sicherheitsabstand == -1) {
-      observation.setDataAbsentReason(dataAbsentReason(DataAbsentReason.UNKNOWN));
+      observation.setDataAbsentReason(
+          DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.UNKNOWN));
       return observation;
     }
 
@@ -131,11 +129,7 @@ public class ModulMalignesMelanomMapper extends ObdsToFhirMapper {
 
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("106243009")
-                .setDisplay("Breslow depth staging for melanoma of skin (observable entity)")));
+            snomed("106243009", "Breslow depth staging for melanoma of skin (observable entity)")));
 
     observation.setValue(ucumQuantity(tumordicke, "mm"));
 
@@ -172,12 +166,8 @@ public class ModulMalignesMelanomMapper extends ObdsToFhirMapper {
     // oBDS says nothing about the assay, so this is the method-agnostic code of the value set
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("2532-0")
-                .setDisplay(
-                    "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma")));
+            loinc(
+                "2532-0", "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma")));
 
     observation.setValue(ucumQuantity(BigDecimal.valueOf(ldh), "U/L"));
 
@@ -201,12 +191,9 @@ public class ModulMalignesMelanomMapper extends ObdsToFhirMapper {
 
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("6270001000004106")
-                .setDisplay(
-                    "Presence of ulcer in primary malignant melanoma of skin (observable entity)")));
+            snomed(
+                "6270001000004106",
+                "Presence of ulcer in primary malignant melanoma of skin (observable entity)")));
 
     var coding =
         Onkologie.CodeSystems.MiiCsOnkoMelanomUlzeration.fromValueOrThrow(ulzeration.value())

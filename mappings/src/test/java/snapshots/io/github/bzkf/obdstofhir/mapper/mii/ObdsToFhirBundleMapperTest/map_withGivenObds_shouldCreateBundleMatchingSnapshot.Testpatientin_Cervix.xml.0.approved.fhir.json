@@ -3,7 +3,7 @@
   "id": "43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
     "resource": {
       "resourceType": "Patient",
       "id": "43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
@@ -38,7 +38,7 @@
       "url": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849"
     }
   }, {
-    "fullUrl": "Condition/60c7c9e7ec920151bab3675602c2c7653c354b96d9b5bcdda96151fc7d6dca06",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/60c7c9e7ec920151bab3675602c2c7653c354b96d9b5bcdda96151fc7d6dca06",
     "resource": {
       "resourceType": "Condition",
       "id": "60c7c9e7ec920151bab3675602c2c7653c354b96d9b5bcdda96151fc7d6dca06",
@@ -50,6 +50,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8077/2"
           } ],
           "text": "Zervikale intraepitheliale Neoplasie Grad 3"
@@ -70,13 +71,22 @@
       "verificationStatus": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-          "code": "confirmed"
+          "code": "confirmed",
+          "display": "Confirmed"
         }, {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-primaertumor-diagnosesicherung",
           "code": "5",
           "display": "Zytologie"
         } ]
       },
+      "category": [ {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "55342001",
+          "display": "Neoplastic disease"
+        } ]
+      } ],
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
@@ -88,6 +98,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C53.9"
         } ],
         "text": "Cervix uteri"
@@ -101,6 +112,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -108,7 +126,47 @@
       "recordedDate": "2024-04-22",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/d1c7f88bae7347ce3687489f726bb619b240436ae19c7c5189a8d57de8b4c5c8"
+          "reference": "Observation/ee9229bfb55adfac28d31404e6774949fe5f9e3e9f3a3a7c6c0e987a1e192d62"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/e635685c1dd8eccfb98195fbf658b3880e72664d04be47cedf02aa55d311a7d2"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/a4f48c0d03fd5a64e824a2212358ffd1c5ce291d1ae5b32acc0006e86fe6c701"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/6d7b06463726948fb1eb187f9846500ea3ac180d0c492ed65f10e46a908431f5"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/bed6250c7d294deb7245a840f29225e468ac63755320f27da2b3807f703c8cbb"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/5b26379361b8193384eb57cbc44847e4a2248b5611716c3ead11f5fdef815393"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/c38c194d0b638d00470c51d26348360a7e42d6b35dc0523fad7f378f92a9639a"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/d684f7abdc9379d5691c78df1f94f49dc55b749d38ededec40ba5a0cdccf097e"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/e182e9a0e83d1279eee8ab48b7d93b2b6ea53a9ee1f7b29b6fc29c188da4c1bc"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/59e23324dfe626ea52a4ef53ac7aa90a4a784a38e834e2e3315501425cc7f9bc"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/6c3549429c4757ea9158550e7a97bcf2873eee5baff07ddb603d4de7398e82d2"
         } ]
       } ]
     },
@@ -117,7 +175,7 @@
       "url": "Condition/60c7c9e7ec920151bab3675602c2c7653c354b96d9b5bcdda96151fc7d6dca06"
     }
   }, {
-    "fullUrl": "Procedure/f95625ba941023a6c2600bea431e427dfc5aa0284af24d0a33b49d285fa559b2",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/f95625ba941023a6c2600bea431e427dfc5aa0284af24d0a33b49d285fa559b2",
     "resource": {
       "resourceType": "Procedure",
       "id": "f95625ba941023a6c2600bea431e427dfc5aa0284af24d0a33b49d285fa559b2",
@@ -142,7 +200,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure (procedure)"
         } ]
@@ -150,6 +208,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -164,14 +229,21 @@
           "code": "R0",
           "display": "Kein Residualtumor"
         } ]
-      }
+      },
+      "complication": [ {
+        "coding": [ {
+          "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-operation-komplikation",
+          "code": "N",
+          "display": "nein"
+        } ]
+      } ]
     },
     "request": {
       "method": "PUT",
       "url": "Procedure/f95625ba941023a6c2600bea431e427dfc5aa0284af24d0a33b49d285fa559b2"
     }
   }, {
-    "fullUrl": "Procedure/96cc691987174cc9176cee9837860076876b327ec5eab756f6f8e4e3d2e15fdd",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/96cc691987174cc9176cee9837860076876b327ec5eab756f6f8e4e3d2e15fdd",
     "resource": {
       "resourceType": "Procedure",
       "id": "96cc691987174cc9176cee9837860076876b327ec5eab756f6f8e4e3d2e15fdd",
@@ -199,7 +271,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -214,6 +286,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -228,14 +307,21 @@
           "code": "R0",
           "display": "Kein Residualtumor"
         } ]
-      }
+      },
+      "complication": [ {
+        "coding": [ {
+          "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-operation-komplikation",
+          "code": "N",
+          "display": "nein"
+        } ]
+      } ]
     },
     "request": {
       "method": "PUT",
       "url": "Procedure/96cc691987174cc9176cee9837860076876b327ec5eab756f6f8e4e3d2e15fdd"
     }
   }, {
-    "fullUrl": "Observation/4039fb1c7eb636f48eb37893b683752a6f41e7e05dffc8b12bb3fe8a336d5008",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/4039fb1c7eb636f48eb37893b683752a6f41e7e05dffc8b12bb3fe8a336d5008",
     "resource": {
       "resourceType": "Observation",
       "id": "4039fb1c7eb636f48eb37893b683752a6f41e7e05dffc8b12bb3fe8a336d5008",
@@ -250,7 +336,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "84892-9",
           "display": "Residual tumor classification [Type] in Cancer specimen"
         } ]
@@ -258,6 +344,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -279,7 +372,7 @@
       "url": "Observation/4039fb1c7eb636f48eb37893b683752a6f41e7e05dffc8b12bb3fe8a336d5008"
     }
   }, {
-    "fullUrl": "Specimen/ce61305b9676650bf63e434b8504ca3851677155a6d471328210b35d4e1637c7",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Specimen/ce61305b9676650bf63e434b8504ca3851677155a6d471328210b35d4e1637c7",
     "resource": {
       "resourceType": "Specimen",
       "id": "ce61305b9676650bf63e434b8504ca3851677155a6d471328210b35d4e1637c7",
@@ -296,6 +389,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -309,7 +409,7 @@
       "url": "Specimen/ce61305b9676650bf63e434b8504ca3851677155a6d471328210b35d4e1637c7"
     }
   }, {
-    "fullUrl": "Observation/1abd87a18bca5717b511aad44bef3f0569480a8de7d47a0600e200e8fc59c14f",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/1abd87a18bca5717b511aad44bef3f0569480a8de7d47a0600e200e8fc59c14f",
     "resource": {
       "resourceType": "Observation",
       "id": "1abd87a18bca5717b511aad44bef3f0569480a8de7d47a0600e200e8fc59c14f",
@@ -331,7 +431,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "59847-4",
           "display": "Histology and Behavior ICD-O-3 Cancer"
         } ]
@@ -339,6 +439,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -350,6 +457,7 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "8077/2"
         } ],
         "text": "Zervikale intraepitheliale Neoplasie Grad 3"
@@ -363,7 +471,7 @@
       "url": "Observation/1abd87a18bca5717b511aad44bef3f0569480a8de7d47a0600e200e8fc59c14f"
     }
   }, {
-    "fullUrl": "Observation/0c3247797f283c23fed499dffafc570fbdb6787d732ce735fc6aeb18ed8ab3b8",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/0c3247797f283c23fed499dffafc570fbdb6787d732ce735fc6aeb18ed8ab3b8",
     "resource": {
       "resourceType": "Observation",
       "id": "0c3247797f283c23fed499dffafc570fbdb6787d732ce735fc6aeb18ed8ab3b8",
@@ -385,12 +493,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -398,6 +506,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -422,7 +537,7 @@
       "url": "Observation/0c3247797f283c23fed499dffafc570fbdb6787d732ce735fc6aeb18ed8ab3b8"
     }
   }, {
-    "fullUrl": "Observation/d79a7b68bf458c0167cad5c173572b078877d7f0e34c333fe24ad287ab16095e",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/d79a7b68bf458c0167cad5c173572b078877d7f0e34c333fe24ad287ab16095e",
     "resource": {
       "resourceType": "Observation",
       "id": "d79a7b68bf458c0167cad5c173572b078877d7f0e34c333fe24ad287ab16095e",
@@ -447,7 +562,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384625004",
           "display": "pT category (observable entity)"
         } ]
@@ -455,6 +570,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -466,13 +588,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "Tis"
+          "code": "Tis",
+          "display": "Tis"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -481,7 +605,7 @@
       "url": "Observation/d79a7b68bf458c0167cad5c173572b078877d7f0e34c333fe24ad287ab16095e"
     }
   }, {
-    "fullUrl": "Observation/c77f4341767d48873aad119527c2496cfe5ce208358282670d688347aaa8edc7",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/c77f4341767d48873aad119527c2496cfe5ce208358282670d688347aaa8edc7",
     "resource": {
       "resourceType": "Observation",
       "id": "c77f4341767d48873aad119527c2496cfe5ce208358282670d688347aaa8edc7",
@@ -496,7 +620,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399390009",
           "display": "TNM stage grouping"
         } ]
@@ -504,6 +628,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -522,7 +653,8 @@
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       },
       "hasMember": [ {
@@ -534,7 +666,7 @@
       "url": "Observation/c77f4341767d48873aad119527c2496cfe5ce208358282670d688347aaa8edc7"
     }
   }, {
-    "fullUrl": "Observation/ee9229bfb55adfac28d31404e6774949fe5f9e3e9f3a3a7c6c0e987a1e192d62",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/ee9229bfb55adfac28d31404e6774949fe5f9e3e9f3a3a7c6c0e987a1e192d62",
     "resource": {
       "resourceType": "Observation",
       "id": "ee9229bfb55adfac28d31404e6774949fe5f9e3e9f3a3a7c6c0e987a1e192d62",
@@ -556,12 +688,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -569,6 +701,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -584,7 +723,7 @@
           "display": "Normale, uneingeschränkte Aktivität wie vor der Erkrankung (90 - 100 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9622-7",
           "display": "Fully active, able to carry on all pre-disease performance without restriction"
         } ]
@@ -595,7 +734,7 @@
       "url": "Observation/ee9229bfb55adfac28d31404e6774949fe5f9e3e9f3a3a7c6c0e987a1e192d62"
     }
   }, {
-    "fullUrl": "Specimen/b84f470206bc2bced7ec56e0896b2a16bf99abe9141247003b41cbb658a132ef",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Specimen/b84f470206bc2bced7ec56e0896b2a16bf99abe9141247003b41cbb658a132ef",
     "resource": {
       "resourceType": "Specimen",
       "id": "b84f470206bc2bced7ec56e0896b2a16bf99abe9141247003b41cbb658a132ef",
@@ -612,6 +751,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -625,7 +771,7 @@
       "url": "Specimen/b84f470206bc2bced7ec56e0896b2a16bf99abe9141247003b41cbb658a132ef"
     }
   }, {
-    "fullUrl": "Observation/e635685c1dd8eccfb98195fbf658b3880e72664d04be47cedf02aa55d311a7d2",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/e635685c1dd8eccfb98195fbf658b3880e72664d04be47cedf02aa55d311a7d2",
     "resource": {
       "resourceType": "Observation",
       "id": "e635685c1dd8eccfb98195fbf658b3880e72664d04be47cedf02aa55d311a7d2",
@@ -647,12 +793,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -660,6 +806,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -684,7 +837,7 @@
       "url": "Observation/e635685c1dd8eccfb98195fbf658b3880e72664d04be47cedf02aa55d311a7d2"
     }
   }, {
-    "fullUrl": "Observation/a4f48c0d03fd5a64e824a2212358ffd1c5ce291d1ae5b32acc0006e86fe6c701",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/a4f48c0d03fd5a64e824a2212358ffd1c5ce291d1ae5b32acc0006e86fe6c701",
     "resource": {
       "resourceType": "Observation",
       "id": "a4f48c0d03fd5a64e824a2212358ffd1c5ce291d1ae5b32acc0006e86fe6c701",
@@ -699,7 +852,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "709491003",
           "display": "Enrollment in clinical trial (procedure)"
         } ]
@@ -707,6 +860,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -727,7 +887,7 @@
       "url": "Observation/a4f48c0d03fd5a64e824a2212358ffd1c5ce291d1ae5b32acc0006e86fe6c701"
     }
   }, {
-    "fullUrl": "Observation/6d7b06463726948fb1eb187f9846500ea3ac180d0c492ed65f10e46a908431f5",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/6d7b06463726948fb1eb187f9846500ea3ac180d0c492ed65f10e46a908431f5",
     "resource": {
       "resourceType": "Observation",
       "id": "6d7b06463726948fb1eb187f9846500ea3ac180d0c492ed65f10e46a908431f5",
@@ -752,7 +912,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399504009",
           "display": "cT category (observable entity)"
         } ]
@@ -760,6 +920,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -771,13 +938,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "Tis"
+          "code": "Tis",
+          "display": "Tis"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -786,7 +955,7 @@
       "url": "Observation/6d7b06463726948fb1eb187f9846500ea3ac180d0c492ed65f10e46a908431f5"
     }
   }, {
-    "fullUrl": "Observation/bed6250c7d294deb7245a840f29225e468ac63755320f27da2b3807f703c8cbb",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/bed6250c7d294deb7245a840f29225e468ac63755320f27da2b3807f703c8cbb",
     "resource": {
       "resourceType": "Observation",
       "id": "bed6250c7d294deb7245a840f29225e468ac63755320f27da2b3807f703c8cbb",
@@ -811,7 +980,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399534004",
           "display": "cN category (observable entity)"
         } ]
@@ -819,6 +988,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -830,13 +1006,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "N0"
+          "code": "N0",
+          "display": "N0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -845,7 +1023,7 @@
       "url": "Observation/bed6250c7d294deb7245a840f29225e468ac63755320f27da2b3807f703c8cbb"
     }
   }, {
-    "fullUrl": "Observation/5b26379361b8193384eb57cbc44847e4a2248b5611716c3ead11f5fdef815393",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/5b26379361b8193384eb57cbc44847e4a2248b5611716c3ead11f5fdef815393",
     "resource": {
       "resourceType": "Observation",
       "id": "5b26379361b8193384eb57cbc44847e4a2248b5611716c3ead11f5fdef815393",
@@ -870,7 +1048,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399387003",
           "display": "cM category (observable entity)"
         } ]
@@ -878,6 +1056,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -889,13 +1074,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "M0"
+          "code": "M0",
+          "display": "M0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -904,7 +1091,7 @@
       "url": "Observation/5b26379361b8193384eb57cbc44847e4a2248b5611716c3ead11f5fdef815393"
     }
   }, {
-    "fullUrl": "Observation/c38c194d0b638d00470c51d26348360a7e42d6b35dc0523fad7f378f92a9639a",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/c38c194d0b638d00470c51d26348360a7e42d6b35dc0523fad7f378f92a9639a",
     "resource": {
       "resourceType": "Observation",
       "id": "c38c194d0b638d00470c51d26348360a7e42d6b35dc0523fad7f378f92a9639a",
@@ -919,7 +1106,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399537006",
           "display": "Clinical TNM stage grouping"
         } ]
@@ -927,6 +1114,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -945,7 +1139,8 @@
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       },
       "hasMember": [ {
@@ -961,7 +1156,7 @@
       "url": "Observation/c38c194d0b638d00470c51d26348360a7e42d6b35dc0523fad7f378f92a9639a"
     }
   }, {
-    "fullUrl": "Observation/d684f7abdc9379d5691c78df1f94f49dc55b749d38ededec40ba5a0cdccf097e",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/d684f7abdc9379d5691c78df1f94f49dc55b749d38ededec40ba5a0cdccf097e",
     "resource": {
       "resourceType": "Observation",
       "id": "d684f7abdc9379d5691c78df1f94f49dc55b749d38ededec40ba5a0cdccf097e",
@@ -986,7 +1181,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384625004",
           "display": "pT category (observable entity)"
         } ]
@@ -994,6 +1189,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -1005,13 +1207,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "Tis"
+          "code": "Tis",
+          "display": "Tis"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -1020,7 +1224,7 @@
       "url": "Observation/d684f7abdc9379d5691c78df1f94f49dc55b749d38ededec40ba5a0cdccf097e"
     }
   }, {
-    "fullUrl": "Observation/e182e9a0e83d1279eee8ab48b7d93b2b6ea53a9ee1f7b29b6fc29c188da4c1bc",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/e182e9a0e83d1279eee8ab48b7d93b2b6ea53a9ee1f7b29b6fc29c188da4c1bc",
     "resource": {
       "resourceType": "Observation",
       "id": "e182e9a0e83d1279eee8ab48b7d93b2b6ea53a9ee1f7b29b6fc29c188da4c1bc",
@@ -1045,7 +1249,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399534004",
           "display": "cN category (observable entity)"
         } ]
@@ -1053,6 +1257,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -1064,13 +1275,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "N0"
+          "code": "N0",
+          "display": "N0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -1079,7 +1292,7 @@
       "url": "Observation/e182e9a0e83d1279eee8ab48b7d93b2b6ea53a9ee1f7b29b6fc29c188da4c1bc"
     }
   }, {
-    "fullUrl": "Observation/59e23324dfe626ea52a4ef53ac7aa90a4a784a38e834e2e3315501425cc7f9bc",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/59e23324dfe626ea52a4ef53ac7aa90a4a784a38e834e2e3315501425cc7f9bc",
     "resource": {
       "resourceType": "Observation",
       "id": "59e23324dfe626ea52a4ef53ac7aa90a4a784a38e834e2e3315501425cc7f9bc",
@@ -1104,7 +1317,7 @@
         } ],
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399387003",
           "display": "cM category (observable entity)"
         } ]
@@ -1112,6 +1325,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -1123,13 +1343,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "M0"
+          "code": "M0",
+          "display": "M0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -1138,7 +1360,7 @@
       "url": "Observation/59e23324dfe626ea52a4ef53ac7aa90a4a784a38e834e2e3315501425cc7f9bc"
     }
   }, {
-    "fullUrl": "Observation/6c3549429c4757ea9158550e7a97bcf2873eee5baff07ddb603d4de7398e82d2",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/6c3549429c4757ea9158550e7a97bcf2873eee5baff07ddb603d4de7398e82d2",
     "resource": {
       "resourceType": "Observation",
       "id": "6c3549429c4757ea9158550e7a97bcf2873eee5baff07ddb603d4de7398e82d2",
@@ -1153,7 +1375,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "399588009",
           "display": "Pathologic TNM stage grouping"
         } ]
@@ -1161,6 +1383,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }
@@ -1179,7 +1408,8 @@
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       },
       "hasMember": [ {
@@ -1195,79 +1425,7 @@
       "url": "Observation/6c3549429c4757ea9158550e7a97bcf2873eee5baff07ddb603d4de7398e82d2"
     }
   }, {
-    "fullUrl": "List/d1c7f88bae7347ce3687489f726bb619b240436ae19c7c5189a8d57de8b4c5c8",
-    "resource": {
-      "resourceType": "List",
-      "id": "d1c7f88bae7347ce3687489f726bb619b240436ae19c7c5189a8d57de8b4c5c8",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "19-195"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "19"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/ee9229bfb55adfac28d31404e6774949fe5f9e3e9f3a3a7c6c0e987a1e192d62"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/e635685c1dd8eccfb98195fbf658b3880e72664d04be47cedf02aa55d311a7d2"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/a4f48c0d03fd5a64e824a2212358ffd1c5ce291d1ae5b32acc0006e86fe6c701"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/6d7b06463726948fb1eb187f9846500ea3ac180d0c492ed65f10e46a908431f5"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/bed6250c7d294deb7245a840f29225e468ac63755320f27da2b3807f703c8cbb"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/5b26379361b8193384eb57cbc44847e4a2248b5611716c3ead11f5fdef815393"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/c38c194d0b638d00470c51d26348360a7e42d6b35dc0523fad7f378f92a9639a"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/d684f7abdc9379d5691c78df1f94f49dc55b749d38ededec40ba5a0cdccf097e"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/e182e9a0e83d1279eee8ab48b7d93b2b6ea53a9ee1f7b29b6fc29c188da4c1bc"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/59e23324dfe626ea52a4ef53ac7aa90a4a784a38e834e2e3315501425cc7f9bc"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/6c3549429c4757ea9158550e7a97bcf2873eee5baff07ddb603d4de7398e82d2"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/d1c7f88bae7347ce3687489f726bb619b240436ae19c7c5189a8d57de8b4c5c8"
-    }
-  }, {
-    "fullUrl": "Condition/2c354fb45e5691c7a6f7e33efdac34a8f29d80c93fc21339191d8fdf7b53b17e",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/2c354fb45e5691c7a6f7e33efdac34a8f29d80c93fc21339191d8fdf7b53b17e",
     "resource": {
       "resourceType": "Condition",
       "id": "2c354fb45e5691c7a6f7e33efdac34a8f29d80c93fc21339191d8fdf7b53b17e",
@@ -1285,9 +1443,9 @@
       "category": [ {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "394593009",
-          "display": "Medical oncology (qualifier value)"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "55342001",
+          "display": "Neoplastic disease"
         } ]
       } ],
       "code": {
@@ -1301,6 +1459,13 @@
       "subject": {
         "reference": "Patient/43d8d22e39e073fbb83f221071d60fe92e947d234ada77f7401d0eb4d230a849",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "19"
         }

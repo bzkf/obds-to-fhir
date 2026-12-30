@@ -1,5 +1,0 @@
-fhir:
-  mappings:
-    modul:
-      prostata:
-        enabled: true

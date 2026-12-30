@@ -19,12 +19,14 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
-      "code": "85347-3"
+      "version": "2.83",
+      "code": "85347-3",
+      "display": "Sentinel lymph nodes examined [#] in Cancer specimen by Light microscopy"
     }, {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-      "code": "444411008"
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
+      "code": "444411008",
+      "display": "Number of sentinel lymph nodes examined by microscopy in excised tissue specimen (observable entity)"
     } ]
   },
   "subject": {

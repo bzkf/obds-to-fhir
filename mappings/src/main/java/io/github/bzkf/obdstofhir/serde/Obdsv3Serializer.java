@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import de.basisdatensatz.obds.v3.DiagnoseTyp.MengeFruehereTumorerkrankung.FruehereTumorerkrankung;
 import de.basisdatensatz.obds.v3.OBDS;
+import io.github.bzkf.obds2toobds3.PlainDateModule;
 import io.github.bzkf.obdstofhir.model.ObdsOrAdt;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlElement;
@@ -51,6 +52,7 @@ public class Obdsv3Serializer extends ValueSerializer<ObdsOrAdt>
           // <Adresse/>
           .disable(XmlWriteFeature.WRITE_NULLS_AS_XSI_NIL)
           .addMixIn(FruehereTumorerkrankung.class, FruehereTumorerkrankungMixIn.class)
+          .addModule(new PlainDateModule())
           .changeDefaultPropertyInclusion(
               incl -> incl.withValueInclusion(JsonInclude.Include.NON_EMPTY))
           .build();

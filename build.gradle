@@ -12,7 +12,7 @@ plugins {
 }
 
 group = 'io.github.bzkf'
-version = '3.10.11'
+version = '4.0.0-beta.2'
 
 java {
     toolchain {
@@ -32,7 +32,6 @@ repositories {
 
 ext {
     set('springCloudVersion', '2025.1.4')
-    set('hapiVersion', '8.12.1')
 }
 
 dependencies {
@@ -78,10 +77,6 @@ dependencyManagement {
 
 tasks.named('test') {
     useJUnitPlatform()
-    // WORKAROUND:
-    // the snapshots were approved in this time zone; some mapped values (e.g. identifiers
-    // derived from converted oBDS v2 dates) depend on the JVM default time zone.
-    systemProperty 'user.timezone', 'Europe/Berlin'
 }
 
 jacoco {

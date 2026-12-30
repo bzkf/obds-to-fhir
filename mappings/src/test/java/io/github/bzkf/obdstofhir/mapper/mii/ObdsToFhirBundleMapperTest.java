@@ -7,17 +7,25 @@ import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.util.BundleUtil;
 import com.github.difflib.text.DiffRowGenerator;
 import com.spun.util.introspection.Caller;
+import de.basisdatensatz.obds.v3.MengeWeitereKlassifikationTyp;
 import de.basisdatensatz.obds.v3.OBDS;
+import de.basisdatensatz.obds.v3.OBDS.MengePatient.Patient.MengeMeldung.Meldung;
+import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.ProfileTestConfig;
 import io.github.bzkf.obdstofhir.serde.Obdsv3Deserializer;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.StringJoiner;
 import org.approvaltests.Approvals;
 import org.approvaltests.scrubbers.Scrubbers;
+import org.hl7.fhir.r4.model.AdverseEvent;
+import org.hl7.fhir.r4.model.Condition;
+import org.hl7.fhir.r4.model.Observation;
 import org.hl7.fhir.r4.model.Patient;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -26,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.test.context.TestPropertySource;
 
 @SpringBootTest(classes = {ObdsToFhirBundleMapperTestConfig.class, ProfileTestConfig.class})
 @EnableConfigurationProperties
@@ -36,6 +45,34 @@ class ObdsToFhirBundleMapperTest extends MapperTest {
   @BeforeAll
   static void beforeAll(@Autowired ObdsToFhirBundleMapper bundleMapper) {
     sut = bundleMapper;
+  }
+
+  @Test
+  void map_withSameIdForStAndSyst_shouldKeepTheNebenwirkungenOfBoth() throws IOException {
+    final var resource = this.getClass().getClassLoader().getResource("obds3/Testpatient_1.xml");
+    final var obds = xmlMapper().readValue(resource.openStream(), OBDS.class);
+    var meldungen = obds.getMengePatient().getPatient().getFirst().getMengeMeldung().getMeldung();
+    var syst =
+        meldungen.stream()
+            .map(Meldung::getSYST)
+            .filter(s -> s != null && s.getNebenwirkungen() != null)
+            .findFirst()
+            .orElseThrow();
+    var st =
+        meldungen.stream().map(Meldung::getST).filter(Objects::nonNull).findFirst().orElseThrow();
+    st.setNebenwirkungen(syst.getNebenwirkungen());
+    meldungen.removeIf(m -> m.getSYST() != syst && m.getST() != st);
+    syst.setSYSTID("1");
+    st.setSTID("1");
+
+    var adverseEvents =
+        BundleUtil.toListOfResourcesOfType(
+            FhirContext.forR4(), sut.map(obds).getFirst().bundle(), AdverseEvent.class);
+
+    assertThat(adverseEvents)
+        .extracting(a -> a.getSuspectEntityFirstRep().getInstance().getReference())
+        .doesNotHaveDuplicates()
+        .hasSize(2);
   }
 
   @ParameterizedTest
@@ -143,6 +180,69 @@ class ObdsToFhirBundleMapperTest extends MapperTest {
     final var resource = this.getClass().getClassLoader().getResource("obds3/" + sourceFile);
     assertThat(resource).isNotNull();
     return xmlMapper().readValue(resource.openStream(), OBDS.class);
+  }
+
+  @Test
+  void map_withWeitereKlassifikationInOp_shouldCreateObservation() throws IOException {
+    final var obds = readObds("Testpatient_1.xml");
+    var opMeldung =
+        obds.getMengePatient().getPatient().getFirst().getMengeMeldung().getMeldung().stream()
+            .filter(m -> m.getOP() != null)
+            .findFirst()
+            .orElseThrow();
+    var klassifikation = new MengeWeitereKlassifikationTyp.WeitereKlassifikation();
+    klassifikation.setName("Test-Klassifikation");
+    klassifikation.setStadium("IIa");
+    var menge = new MengeWeitereKlassifikationTyp();
+    menge.getWeitereKlassifikation().add(klassifikation);
+    opMeldung.getOP().setMengeWeitereKlassifikation(menge);
+
+    var observations =
+        sut.map(obds).getFirst().bundle().getEntry().stream()
+            .map(e -> e.getResource())
+            .filter(Observation.class::isInstance)
+            .map(Observation.class::cast)
+            .filter(
+                o -> o.getMeta().hasProfile(Onkologie.Profiles.miiPrOnkoWeitereKlassifikationen()))
+            .toList();
+
+    assertThat(observations).hasSize(1);
+    assertThat(observations.getFirst().getCode().getText()).isEqualTo("Test-Klassifikation");
+    assertThat(observations.getFirst().getValueCodeableConcept().getText()).isEqualTo("IIa");
+    assertThat(observations.getFirst().getFocusFirstRep().getReference()).startsWith("Condition/");
+  }
+
+  @Test
+  void map_withMeldungAfterPathologie_shouldKeepThePathologieDataOnTheCondition()
+      throws IOException {
+    final var obds = readObds("Testpatient_Patho.xml");
+    var meldungen = obds.getMengePatient().getPatient().getFirst().getMengeMeldung().getMeldung();
+    var pathologieMeldung =
+        meldungen.stream().filter(m -> m.getPathologie() != null).findFirst().orElseThrow();
+
+    // only creates the Condition of the same tumor from its Tumorzuordnung, like a Verlauf would
+    var laterMeldung = new Meldung();
+    laterMeldung.setMeldungID("later");
+    laterMeldung.setTumorzuordnung(pathologieMeldung.getTumorzuordnung());
+    meldungen.add(laterMeldung);
+
+    var condition =
+        sut.map(obds).getFirst().bundle().getEntry().stream()
+            .map(e -> e.getResource())
+            .filter(Condition.class::isInstance)
+            .map(Condition.class::cast)
+            .filter(c ->
+                c.getIdentifierFirstRep()
+                    .getValue()
+                    .endsWith(pathologieMeldung.getTumorzuordnung().getTumorID()))
+            .findFirst()
+            .orElseThrow();
+
+    assertThat(condition.getCode().getText())
+        .isEqualTo(pathologieMeldung.getPathologie().getPrimaertumorDiagnosetext());
+    assertThat(condition.getBodySiteFirstRep().getText())
+        .isEqualTo(pathologieMeldung.getPathologie().getPrimaertumorTopographieFreitext());
+    assertThat(condition.hasVerificationStatus()).isTrue();
   }
 
   @Test
@@ -343,6 +443,23 @@ class ObdsToFhirBundleMapperTest extends MapperTest {
                 .forFile()
                 .withExtension(".fhir.json"));
       }
+    }
+  }
+
+  @Nested
+  @TestPropertySource(properties = "fhir.mappings.full-url-base=")
+  class WithoutFullUrlBase {
+    @Autowired private ObdsToFhirBundleMapper sut;
+
+    @Test
+    void map_shouldUseRelativeFullUrls() throws IOException {
+      final var resource =
+          this.getClass().getClassLoader().getResource("obds3/Testpatient_leer.xml");
+      final var obds = xmlMapper().readValue(resource.openStream(), OBDS.class);
+
+      assertThat(sut.map(obds).getFirst().bundle().getEntry())
+          .isNotEmpty()
+          .allSatisfy(e -> assertThat(e.getFullUrl()).isEqualTo(e.getRequest().getUrl()));
     }
   }
 }

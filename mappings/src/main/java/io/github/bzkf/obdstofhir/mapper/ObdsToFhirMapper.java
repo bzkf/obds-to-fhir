@@ -5,13 +5,19 @@ import com.github.slugify.Slugify;
 import de.basisdatensatz.obds.v3.DatumTagOderMonatGenauTyp;
 import de.basisdatensatz.obds.v3.DatumTagOderMonatGenauTypSchaetzOptional;
 import de.basisdatensatz.obds.v3.DatumTagOderMonatOderJahrOderNichtGenauTyp;
-import de.basisdatensatz.obds.v3.TumorICDTyp;
+import de.basisdatensatz.obds.v3.HistologieTyp;
+import de.basisdatensatz.obds.v3.MorphologieICDO4Typ;
+import de.basisdatensatz.obds.v3.MorphologieICDOTyp;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import io.github.dizuker.tofhir.IdUtils;
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import javax.xml.datatype.DatatypeConstants;
 import javax.xml.datatype.XMLGregorianCalendar;
 import org.apache.commons.lang3.Validate;
 import org.hl7.fhir.r4.model.*;
@@ -23,6 +29,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.StringUtils;
 
 public abstract class ObdsToFhirMapper {
+  private static final String OPS_KATEGORIE_VERSION = "2026";
+
   protected final FhirProperties fhirProperties;
 
   protected static final Slugify slugifier =
@@ -53,12 +61,9 @@ public abstract class ObdsToFhirMapper {
    *
    * @param category the category to code, e.g. {@link ObservationCategory#LABORATORY}
    */
-  protected CodeableConcept observationCategory(ObservationCategory category) {
+  protected static CodeableConcept observationCategory(ObservationCategory category) {
     return new CodeableConcept(
-        new Coding(
-            fhirProperties.getSystems().getObservationCategory(),
-            category.toCode(),
-            category.getDisplay()));
+        new Coding(category.getSystem(), category.toCode(), category.getDisplay()));
   }
 
   /**
@@ -110,23 +115,37 @@ public abstract class ObdsToFhirMapper {
     return absentDateTime;
   }
 
+  /** A SNOMED CT coding in the configured edition and version. */
+  protected Coding snomed(@NonNull String code, @Nullable String display) {
+    return fhirProperties.getCodings().snomed().setCode(code).setDisplay(display);
+  }
+
+  /**
+   * An OPS coding for a category of therapies, which the mapper derives itself, so there is no OPS
+   * version in the oBDS message. Defaults to {@link #OPS_KATEGORIE_VERSION} if none is configured.
+   */
+  protected Coding opsKategorie(@NonNull String code, @NonNull String display) {
+    return opsKategorie().setCode(code).setDisplay(display);
+  }
+
+  /** Like {@link #opsKategorie(String, String)}, but without a code, e.g. if it is absent. */
+  protected Coding opsKategorie() {
+    var coding = fhirProperties.getCodings().ops();
+    return coding.hasVersion() ? coding : coding.setVersion(OPS_KATEGORIE_VERSION);
+  }
+
+  /** A LOINC coding in the configured version. */
+  protected Coding loinc(@NonNull String code, @Nullable String display) {
+    return fhirProperties.getCodings().loinc().setCode(code).setDisplay(display);
+  }
+
   /** A Quantity whose unit is also its UCUM code. */
   protected Quantity ucumQuantity(@NonNull BigDecimal value, @NonNull String unit) {
     return new Quantity()
         .setValue(value)
         .setUnit(unit)
-        .setSystem(fhirProperties.getSystems().getUcum())
+        .setSystem(fhirProperties.getSystems().ucum())
         .setCode(unit);
-  }
-
-  /**
-   * {@code Observation.dataAbsentReason} takes a coding, while the to-fhir {@link DataAbsentReason}
-   * helpers only build the extension.
-   */
-  protected static CodeableConcept dataAbsentReason(
-      org.hl7.fhir.r4.model.codesystems.DataAbsentReason reason) {
-    return new CodeableConcept(
-        new Coding(reason.getSystem(), reason.toCode(), reason.getDisplay()));
   }
 
   /**
@@ -184,18 +203,18 @@ public abstract class ObdsToFhirMapper {
   }
 
   /**
-   * Maps a tumor ICD to the codings used by the primary and previous-tumor profiles. WHO retains
-   * its own coding alongside the required, explicitly absent GM slice. An unset or unparsable
-   * catalog retains the existing GM fallback policy. Text and profile-specific requirements remain
-   * the caller's responsibility.
+   * Maps an ICD code to the codings used by the primary tumor, previous tumor and OP complication
+   * profiles, the first one is always the GM one. WHO retains its own coding alongside the
+   * explicitly absent GM coding. An unset or unparsable catalog retains the existing GM fallback
+   * policy. Text and profile-specific requirements remain the caller's responsibility.
    */
-  protected List<Coding> mapTumorIcdToCodings(
-      TumorICDTyp tumorIcd, String fieldName, Logger mapperLog) {
-    var versionYear = extractIcdVersionYear(tumorIcd.getVersion(), fieldName, mapperLog);
-    var catalog = extractIcdCatalog(tumorIcd.getVersion()).orElse(Icd10Catalog.GM);
-    var gm = new Coding().setSystem(fhirProperties.getSystems().getIcd10gm());
+  protected List<Coding> mapIcdToCodings(
+      String code, String version, String fieldName, Logger mapperLog) {
+    var versionYear = extractIcdVersionYear(version, fieldName, mapperLog);
+    var catalog = extractIcdCatalog(version).orElse(Icd10Catalog.GM);
+    var gm = fhirProperties.getCodings().icd10gm();
     if (catalog == Icd10Catalog.GM) {
-      gm.setCode(tumorIcd.getCode());
+      gm.setCode(code);
       gm.setVersionElement(versionYear);
     } else {
       gm.getCodeElement().addExtension(DataAbsentReason.notApplicable());
@@ -209,10 +228,88 @@ public abstract class ObdsToFhirMapper {
       codings.add(
           new Coding()
               .setSystem(fhirProperties.getSystems().getIcd10who())
-              .setCode(tumorIcd.getCode())
+              .setCode(code)
               .setVersionElement(versionYear));
     }
     return codings;
+  }
+
+  /**
+   * Maps an ICD code to a concept with the codings of {@link #mapIcdToCodings}. No system can be
+   * asserted for {@code Sonstige}, so its code is kept as free text.
+   */
+  protected CodeableConcept mapIcdToConcept(
+      String code, String version, String fieldName, Logger mapperLog) {
+    var concept =
+        new CodeableConcept().setCoding(mapIcdToCodings(code, version, fieldName, mapperLog));
+    if (extractIcdCatalog(version).orElse(Icd10Catalog.GM) == Icd10Catalog.OTHER) {
+      concept.setText(code);
+    }
+    return concept;
+  }
+
+  /**
+   * The edition of the ICD-O-3 CodeSystem for an oBDS ICD-O version. The Onkologie module names the
+   * editions by year, as the MII terminology server does.
+   *
+   * @return empty if the version is unset or no edition, i.e. {@code bb} for codes from the WHO
+   *     Blue Books
+   */
+  private static Optional<String> icdo3Edition(@Nullable String obdsVersion) {
+    return switch (obdsVersion) {
+      case "31" -> Optional.of("2003");
+      case "32" -> Optional.of("2014");
+      case "33" -> Optional.of("2019");
+      case null, default -> Optional.empty();
+    };
+  }
+
+  /**
+   * Maps an oBDS topography or morphology to an ICD-O-3 coding. The profiles require the version,
+   * so it has a data-absent-reason if the oBDS version doesn't name an edition.
+   */
+  protected Coding icdo3Coding(@NonNull String code, @Nullable String obdsVersion) {
+    var coding =
+        new Coding().setSystem(fhirProperties.getSystems().getIcdo3Morphologie()).setCode(code);
+
+    var edition = icdo3Edition(obdsVersion);
+    if (edition.isPresent()) {
+      return coding.setVersion(edition.get());
+    }
+
+    log.warn("ICD-O version '{}' is not an ICD-O-3 edition. Setting data absent.", obdsVersion);
+    var absentVersion = new StringType();
+    absentVersion.addExtension(
+        StringUtils.hasText(obdsVersion)
+            ? DataAbsentReason.notApplicable()
+            : DataAbsentReason.unknown());
+    return coding.setVersionElement(absentVersion);
+  }
+
+  /**
+   * The ICD-O-3 morphologies with distinct codes, in their original order. If a code is given in
+   * multiple versions, the one of the latest edition is used.
+   */
+  protected static Collection<MorphologieICDOTyp> distinctMorphologien(
+      @NonNull HistologieTyp histologie) {
+    histologie.getMorphologieICDO4().forEach(ObdsToFhirMapper::warnAboutIcdo4);
+
+    return histologie.getMorphologieICDO().stream()
+        .collect(
+            Collectors.toMap(
+                MorphologieICDOTyp::getCode,
+                Function.identity(),
+                BinaryOperator.maxBy(
+                    Comparator.comparing(m -> icdo3Edition(m.getVersion()).orElse(""))),
+                LinkedHashMap::new))
+        .values();
+  }
+
+  /** The Onkologie module has no profile or ValueSet for the ICD-O-4 of oBDS 3.1.0 yet. */
+  protected static void warnAboutIcdo4(@NonNull MorphologieICDO4Typ morphologie) {
+    log.warn(
+        "ICD-O-4 morphology {} is not mapped, the Onkologie module only supports ICD-O-3.",
+        morphologie.getCode());
   }
 
   public static Optional<DateType> convertObdsDatumToDateType(
@@ -225,9 +322,20 @@ public abstract class ObdsToFhirMapper {
       return Optional.empty();
     }
 
-    var dateType = new DateType(dateTimeType.get().getValue());
-    dateType.setPrecision(dateTimeType.get().getPrecision());
+    // go through the string representation to avoid a time zone dependent Date round trip
+    var dateType = new DateType(dateTimeType.get().getValueAsString());
     return Optional.of(dateType);
+  }
+
+  /**
+   * Creates a DateTimeType from the calendar date (year, month, day) of the given value. oBDS dates
+   * are plain calendar dates, converting them through an instant would make the result depend on
+   * the JVM's default time zone.
+   */
+  private static DateTimeType toDateTimeType(XMLGregorianCalendar calendar) {
+    var month = calendar.getMonth() == DatatypeConstants.FIELD_UNDEFINED ? 1 : calendar.getMonth();
+    var day = calendar.getDay() == DatatypeConstants.FIELD_UNDEFINED ? 1 : calendar.getDay();
+    return new DateTimeType(String.format("%04d-%02d-%02d", calendar.getYear(), month, day));
   }
 
   public static Optional<DateTimeType> convertObdsDatumToDateTimeType(
@@ -236,7 +344,7 @@ public abstract class ObdsToFhirMapper {
       return Optional.empty();
     }
 
-    var date = new DateTimeType(obdsDatum.getValue().toGregorianCalendar().getTime());
+    var date = toDateTimeType(obdsDatum.getValue());
 
     // see the code for obdsDatum.getDatumsgenauigkeit(), the default value is 'E'
     // (exakt)
@@ -262,7 +370,7 @@ public abstract class ObdsToFhirMapper {
       return Optional.empty();
     }
 
-    var date = new DateTimeType(obdsDatum.getValue().toGregorianCalendar().getTime());
+    var date = toDateTimeType(obdsDatum.getValue());
 
     if (obdsDatum.getDatumsgenauigkeit() == null) {
       log.warn("Datumsgenauigkeit is unset. Assuming 'Day' precision.");
@@ -292,7 +400,7 @@ public abstract class ObdsToFhirMapper {
       return Optional.empty();
     }
 
-    var date = new DateTimeType(obdsDatum.getValue().toGregorianCalendar().getTime());
+    var date = toDateTimeType(obdsDatum.getValue());
 
     if (obdsDatum.getDatumsgenauigkeit() == null) {
       log.warn("Datumsgenauigkeit is unset. Assuming 'Day' precision.");
@@ -331,7 +439,7 @@ public abstract class ObdsToFhirMapper {
     if (null == obdsDatum) {
       return Optional.empty();
     }
-    var date = new DateTimeType(obdsDatum.toGregorianCalendar().getTime());
+    var date = toDateTimeType(obdsDatum);
     date.setPrecision(TemporalPrecisionEnum.DAY);
     return Optional.of(date);
   }

@@ -57,11 +57,7 @@ public class ResidualstatusMapper extends ObdsToFhirMapper {
     // See: https://loinc.org/84892-9/
     var code =
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("84892-9")
-                .setDisplay("Residual tumor classification [Type] in Cancer specimen"));
+            loinc("84892-9", "Residual tumor classification [Type] in Cancer specimen"));
     observation.setCode(code);
 
     // Status - always final

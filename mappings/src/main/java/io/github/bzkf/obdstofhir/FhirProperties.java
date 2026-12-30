@@ -1,39 +1,27 @@
 package io.github.bzkf.obdstofhir;
 
 import lombok.Data;
-import org.hl7.fhir.r4.model.Coding;
+import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @ConfigurationProperties(prefix = "fhir")
 @Data
-public class FhirProperties {
+@EqualsAndHashCode(callSuper = false)
+public class FhirProperties extends io.github.dizuker.tofhir.config.ToFhirProperties {
   private FhirExtensions extensions;
-  private FhirSystems systems;
-  private Codings codings;
+  private FhirSystems systems = new FhirSystems();
 
-  public static record Codings(Coding loinc, Coding snomed, Coding ops, Coding atc) {
-    @Override
-    public Coding loinc() {
-      // return a fresh copy, otherwise the original instance will be modified
-      return loinc.copy();
-    }
+  // the system URLs to-fhir knows are inherited, only the application-specific ones are added
+  @Override
+  public FhirSystems systems() {
+    return systems;
+  }
 
-    @Override
-    public Coding snomed() {
-      return snomed.copy();
-    }
-
-    @Override
-    public Coding ops() {
-      return ops.copy();
-    }
-
-    @Override
-    public Coding atc() {
-      return atc.copy();
-    }
+  // the codings and their versions default to the ones from to-fhir
+  public Codings getCodings() {
+    return codings();
   }
 
   @Data
@@ -42,6 +30,8 @@ public class FhirProperties {
     private String itemWeight;
     private String conditionOccurredFollowing;
     private String procedureMethod;
+    private String genderAmtlichDe;
+    private String seitenlokalisation;
   }
 
   @Data
@@ -69,11 +59,6 @@ public class FhirProperties {
     private String tnmPnKategorieObservationId;
     private String tnmSKategorieObservationId;
     private String tnmVKategorieObservationId;
-    private String tnmASymbolObservationId;
-    private String tnmMSymbolObservationId;
-    private String tnmRSymbolObservationId;
-    private String tnmYSymbolObservationId;
-    private String erstdiagnoseEvidenzListId;
     private String verlaufshistologieObservationId;
     private String strahlentherapieProcedureId;
     private String strahlentherapieBestrahlungProcedureId;
@@ -117,23 +102,15 @@ public class FhirProperties {
   }
 
   @Data
-  public static class FhirSystems {
+  @EqualsAndHashCode(callSuper = false)
+  public static class FhirSystems extends Systems {
     private FhirIdentifierSystems identifiers;
 
     private String diagnosticServiceSection;
-    private String v3DataOperation;
-    private String v3ParticipationType;
-    private String provenanceParticipantType;
-    private String identifierType;
-    private String v3ObservationValue;
     private String icdo3Morphologie;
-    private String icd10gm;
     private String icd10who;
-    private String ops;
-    private String ucum;
-    private String conditionVerStatus;
-    private String atcBfarm;
-    private String observationCategory;
-    private String meddra;
+    private String genderAmtlichDe;
+    private String seitenlokalisation;
+    private String radelement;
   }
 }

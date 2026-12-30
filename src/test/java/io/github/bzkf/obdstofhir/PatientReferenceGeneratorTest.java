@@ -177,7 +177,6 @@ class PatientReferenceGeneratorTest {
 
     var systems = new FhirProperties.FhirSystems();
     systems.setIdentifiers(identifiers);
-    systems.setIdentifierType("http://example.org/identifier-type");
 
     var properties = new FhirProperties();
     properties.setSystems(systems);

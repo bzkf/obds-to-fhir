@@ -1,0 +1,14 @@
+{
+  "resourceType": "Medication",
+  "id": "08966dc5337be88fdaa7f584f6cc20690fe609562d8a0cd3c45aecaca3dcd5a9",
+  "meta": {
+    "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+  },
+  "identifier": [ {
+    "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+    "value": "Bezeichnung-Taxotere"
+  } ],
+  "code": {
+    "text": "Taxotere"
+  }
+}

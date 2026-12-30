@@ -2,6 +2,7 @@ package io.github.bzkf.obdstofhir.mapper.mii;
 
 import de.basisdatensatz.obds.v3.NebenwirkungTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
+import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie.CodeSystems.MiiCsOnkoNebenwirkungCtcaeVersion;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
@@ -9,10 +10,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.hl7.fhir.r4.model.*;
+import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class NebenwirkungMapper extends ObdsToFhirMapper {
+
+  private static final Logger LOG = LoggerFactory.getLogger(NebenwirkungMapper.class);
 
   public NebenwirkungMapper(FhirProperties fhirProperties) {
     super(fhirProperties);
@@ -61,12 +67,15 @@ public class NebenwirkungMapper extends ObdsToFhirMapper {
         } else {
           code.addCoding(
               new Coding()
-                  .setSystem(fhirProperties.getSystems().getMeddra())
+                  .setSystem(Onkologie.CodeSystems.meddra())
                   .setCode(nb.getArt().getMedDRACode())
-                  .setDisplay(nb.getArt().getBezeichnung())
-                  .setVersion(nb.getVersion()));
+                  .setDisplay(nb.getArt().getBezeichnung()));
         }
         adverseEvent.setEvent(code);
+
+        var ctcaeVersion = mapCtcaeVersion(nb.getVersion());
+        adverseEvent.addExtension(
+            Onkologie.Extensions.miiExOnkoNebenwirkungCtcaeVersion(ctcaeVersion));
 
         // seriousness
         var seriousness =
@@ -80,6 +89,21 @@ public class NebenwirkungMapper extends ObdsToFhirMapper {
       }
     }
     return adverseEvents;
+  }
+
+  /**
+   * Versions the CodeSystem doesn't have are mapped to Sonstige: 6.0, which is new in oBDS 3.1.0,
+   * but also missing or non-conformant ones, so that they don't prevent the report from being
+   * mapped.
+   */
+  private static MiiCsOnkoNebenwirkungCtcaeVersion mapCtcaeVersion(@Nullable String version) {
+    return MiiCsOnkoNebenwirkungCtcaeVersion.fromValue(version)
+        .orElseGet(() -> {
+          LOG.warn(
+              "CTCAE version '{}' is not supported by the Onkologie module, using Sonstige.",
+              version);
+          return MiiCsOnkoNebenwirkungCtcaeVersion.SONSTIGE;
+        });
   }
 
   private AdverseEvent createAdverseEventMax2(

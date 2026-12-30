@@ -1,17 +1,19 @@
 package io.github.bzkf.obdstofhir.mapper.mii;
 
-import ca.uhn.fhir.model.api.TemporalPrecisionEnum;
 import de.basisdatensatz.obds.v3.OBDS;
 import de.basisdatensatz.obds.v3.OBDS.MengePatient.Patient.MengeMeldung.Meldung;
 import de.basisdatensatz.obds.v3.PatientenStammdatenMelderTyp;
 import de.medizininformatikinitiative.kerndatensatz.base.Base;
+import hl7.terminology.r4.Terminology.CodeSystems.IdentifierType;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import io.github.dizuker.tofhir.IdUtils;
+import java.time.LocalDate;
 import java.util.*;
 import org.hl7.fhir.instance.model.api.IIdType;
 import org.hl7.fhir.r4.model.*;
+import org.hl7.fhir.r4.model.codesystems.V3ObservationValue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -58,19 +60,12 @@ public class PatientMapper extends ObdsToFhirMapper {
       throw new IllegalArgumentException("Patient ID is unset.");
     }
 
-    // TODO: this could be placed inside the application.yaml as well
-    // and mapped to the fhir props
-    var mrTypeConcept = new CodeableConcept();
+    var mrTypeConcept = new CodeableConcept(IdentifierType.MR.coding());
     mrTypeConcept
         .addCoding()
-        .setSystem(fhirProperties.getSystems().getIdentifierType())
-        .setCode("MR")
-        .setDisplay("Medical record number");
-    mrTypeConcept
-        .addCoding()
-        .setSystem(fhirProperties.getSystems().getV3ObservationValue())
-        .setCode("PSEUDED")
-        .setDisplay("pseudonymized");
+        .setSystem(V3ObservationValue.PSEUDED.getSystem())
+        .setCode(V3ObservationValue.PSEUDED.toCode())
+        .setDisplay(V3ObservationValue.PSEUDED.getDisplay());
 
     var identifier =
         new Identifier()
@@ -81,8 +76,16 @@ public class PatientMapper extends ObdsToFhirMapper {
     patient.addIdentifier(identifier);
     patient.setId(resolvePatientId(identifier));
 
-    patient.setGender(
-        genderMap.getOrDefault(obdsPatient.getPatientenStammdaten().getGeschlecht(), null));
+    var geschlecht = obdsPatient.getPatientenStammdaten().getGeschlecht();
+    patient.setGender(genderMap.getOrDefault(geschlecht, null));
+
+    // D and X are both `other`, the extension tells them apart and is required for `other`
+    // (mii-pat-1)
+    if (geschlecht == PatientenStammdatenMelderTyp.Geschlecht.D) {
+      addGenderAmtlich(patient, "D", "divers");
+    } else if (geschlecht == PatientenStammdatenMelderTyp.Geschlecht.X) {
+      addGenderAmtlich(patient, "X", "unbestimmt");
+    }
 
     convertObdsDatumToDateType(obdsPatient.getPatientenStammdaten().getGeburtsdatum())
         .ifPresent(patient::setBirthDateElement);
@@ -103,7 +106,11 @@ public class PatientMapper extends ObdsToFhirMapper {
       var latestReports =
           deathReports.stream()
               .filter(m -> m.getTod().getSterbedatum() != null)
-              .sorted(Comparator.comparing(m -> m.getTod().getSterbedatum().toGregorianCalendar()))
+              .sorted(
+                  Comparator.comparing(m -> {
+                    var d = m.getTod().getSterbedatum();
+                    return LocalDate.of(d.getYear(), d.getMonth(), d.getDay());
+                  }))
               .toList();
 
       if (latestReports.isEmpty()) {
@@ -112,9 +119,7 @@ public class PatientMapper extends ObdsToFhirMapper {
       } else {
         var latestReport = latestReports.getLast();
         var deceased =
-            new DateTimeType(
-                latestReport.getTod().getSterbedatum().toGregorianCalendar().getTime());
-        deceased.setPrecision(TemporalPrecisionEnum.DAY);
+            convertObdsDatumToDateTimeType(latestReport.getTod().getSterbedatum()).orElseThrow();
         patient.setDeceased(deceased);
       }
     }
@@ -143,6 +148,14 @@ public class PatientMapper extends ObdsToFhirMapper {
     }
 
     return patient;
+  }
+
+  private void addGenderAmtlich(Patient patient, String code, String display) {
+    patient
+        .getGenderElement()
+        .addExtension(
+            fhirProperties.getExtensions().getGenderAmtlichDe(),
+            new Coding(fhirProperties.getSystems().getGenderAmtlichDe(), code, display));
   }
 
   private IIdType resolvePatientId(Identifier identifier) {

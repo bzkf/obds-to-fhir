@@ -1,6 +1,6 @@
 {
   "resourceType": "Provenance",
-  "id": "c7b8805b546f86f4da15c67f257f0aa7f0541392aabb8e2551d2908dc48dbb91",
+  "id": "eddb3ad0f32bff223c5f33236087e917f4f85250691e5ae305da38b39d26f81c",
   "target": [ {
     "reference": "Condition/528cbfb627eff7b031c902f2a97d149f5640d57a28f705fadba22462aae7c408"
   }, {
@@ -32,8 +32,6 @@
   }, {
     "reference": "Observation/a167e575c9183085b43542906e958521c4027fc4081c1e97ff337cea5e6325e1"
   }, {
-    "reference": "Observation/3054e3bfededc43b8099f2e54ca7e6d1bdfd9af27ccfb3fd1a0f19a2ba004326"
-  }, {
     "reference": "Observation/6a2ec4f1d61f831735f3d757573b9f939d4d827fb0e8e812463a56e8cc6692d6"
   }, {
     "reference": "Observation/48c3102ffe53478e905d80634aa2cf4fb530ae4e4df88b46cbaeeb3e3dacaa3c"
@@ -41,8 +39,6 @@
     "reference": "Observation/e46460e9590d1cb3eeff75bb53194656e4db2d58083b3a83e8eea4d93b0938d8"
   }, {
     "reference": "Observation/3e0a4439e8d3c536787c6a70808286c1b9552090899b40ab5ec2e185ad2534d9"
-  }, {
-    "reference": "Observation/102d2433cb08e910ab246a5665d79c1da70938e18cb61fb4d989af1ae782d69b"
   }, {
     "reference": "Observation/5554f6a616206a279c1809d1ca25da7bc946e33bf6fa0461566caa6518e16aa5"
   }, {
@@ -63,8 +59,6 @@
     "reference": "Observation/c774b53d4180c566e0ad6e1e7263c7ed1ca0a222bdf8154c5f2fd94c8ba7664d"
   }, {
     "reference": "Observation/e1fdfcf868d607dc2c91e6e90271fc96551940a215fd388949d49e7358cdb78a"
-  }, {
-    "reference": "List/483f7b24cb55c6ac1fb6e384e77182e488eab7ee9c8b7c9200350db806a0b0bb"
   }, {
     "reference": "Condition/be5fdbc94b5c77d0860fba2cea1fc7dee6ec503e9d8ae7939583b42b6392b071"
   }, {
@@ -97,7 +91,7 @@
     "who": {
       "identifier": {
         "system": "https://bzkf.github.io/obds-to-fhir/identifiers/obds-to-fhir-device-id",
-        "value": "obds-to-fhir-0.0.0-test"
+        "value": "obds-to-fhir-v0.0.0-test"
       },
       "display": "oBDS-to-FHIR v0.0.0-test"
     }

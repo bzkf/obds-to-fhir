@@ -1,28 +1,14 @@
 {
-  "resourceType": "MedicationStatement",
-  "id": "0e54842639e16230f1958e2423c89d83b139baab997acd2dbd73f680b4e5da43",
+  "resourceType": "Medication",
+  "id": "dd269d66aabb653ca78ca79b2970eec60d5eb53c8f23c6760c8bb5e9c88587b4",
   "meta": {
-    "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation" ]
+    "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
   },
   "identifier": [ {
-    "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-statement-id",
-    "value": "any-101_IN-2-L01FF05"
+    "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
+    "value": "Bezeichnung-Revumenib"
   } ],
-  "partOf": [ {
-    "reference": "Procedure/any"
-  } ],
-  "status": "completed",
-  "medicationReference": {
-    "reference": "Medication/868a0a51e68b81f39fd1394246c5e7629a48c91d723c45d5874503fe6db17fbe"
-  },
-  "subject": {
-    "reference": "Patient/any"
-  },
-  "effectivePeriod": {
-    "start": "2023-06",
-    "end": "2023-10-15"
-  },
-  "reasonReference": [ {
-    "reference": "Condition/any"
-  } ]
+  "code": {
+    "text": "Revumenib"
+  }
 }

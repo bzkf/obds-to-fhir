@@ -1,7 +1,6 @@
 package io.github.bzkf.obdstofhir.mapper.mii;
 
 import de.basisdatensatz.obds.v3.HistologieTyp;
-import de.basisdatensatz.obds.v3.MorphologieICDOTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
@@ -38,13 +37,7 @@ public class VerlaufshistologieObservationMapper extends ObdsToFhirMapper {
 
     var observations = new ArrayList<Observation>();
 
-    var distinctCodes =
-        histologie.getMorphologieICDO().stream()
-            .map(MorphologieICDOTyp::getCode)
-            .distinct()
-            .toList();
-
-    for (var morphologieCode : distinctCodes) {
+    for (var morphologie : distinctMorphologien(histologie)) {
       var observation = new Observation();
 
       // Meta
@@ -63,19 +56,13 @@ public class VerlaufshistologieObservationMapper extends ObdsToFhirMapper {
       setIdentifierAndId(
           observation,
           fhirProperties.getSystems().getIdentifiers().getVerlaufshistologieObservationId(),
-          identifierValue + "-ICDO3-" + morphologieCode);
+          identifierValue + "-ICDO3-" + morphologie.getCode());
 
       // Status
       observation.setStatus(Observation.ObservationStatus.FINAL);
 
       // Code
-      var code =
-          new CodeableConcept(
-              fhirProperties
-                  .getCodings()
-                  .loinc()
-                  .setCode("59847-4")
-                  .setDisplay("Histology and Behavior ICD-O-3 Cancer"));
+      var code = new CodeableConcept(loinc("59847-4", "Histology and Behavior ICD-O-3 Cancer"));
       observation.setCode(code);
 
       // subject
@@ -91,11 +78,7 @@ public class VerlaufshistologieObservationMapper extends ObdsToFhirMapper {
       // specimen
       observation.setSpecimen(specimen);
 
-      var coding =
-          new Coding()
-              .setSystem(fhirProperties.getSystems().getIcdo3Morphologie())
-              // no version: the oBDS ICD-O version is not a version of the ICD-O-3 CodeSystem
-              .setCode(morphologieCode);
+      var coding = icdo3Coding(morphologie.getCode(), morphologie.getVersion());
       var value = new CodeableConcept(coding).setText(histologie.getMorphologieFreitext());
       observation.setValue(value);
 

@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "81176-0",
       "display": "Distance of tumor from circumferential resection margin [Length] in Specimen by Macroscopy"
     } ]

@@ -5,8 +5,10 @@ import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie.CodeSystems.MiiCsOnkoTnmUicc;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.ReferenceUtils;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -23,9 +25,14 @@ public class TNMMapper extends ObdsToFhirMapper {
 
   private static final Logger LOG = LoggerFactory.getLogger(TNMMapper.class);
 
-  // suffixes = {"i-", "i+", "sn"};
+  // suffixes = {"i-", "i+", "mol-", "mol+", "sn"};
   private static final Pattern SUFFIX_PATTERN =
-      Pattern.compile("\\(?(\\Qi-\\E|\\Qi+\\E|\\Qsn\\E)\\)?");
+      Pattern.compile("\\(?(\\Qi-\\E|\\Qi+\\E|\\Qmol-\\E|\\Qmol+\\E|\\Qsn\\E)\\)?");
+
+  /** The m-Symbol: {@code m} or the number of tumors, and/or {@code is}, e.g. {@code 3,is}. */
+  private static final Pattern M_SYMBOL_PATTERN =
+      Pattern.compile(
+          "^(?:(?<multiple>m)|(?<anzahl>[2-9]|[1-9]\\d{1,2}))?(?:(?:^|,)(?<inSitu>is))?$");
 
   public enum TnmType {
     CLINICAL,
@@ -40,7 +47,19 @@ public class TNMMapper extends ObdsToFhirMapper {
       String profile,
       String identifierSystem,
       Supplier<CodeableConcept> code,
-      Supplier<CodeableConcept> value) {}
+      Supplier<CodeableConcept> value,
+      Consumer<Observation> customizer) {
+
+    private TnmMember(
+        @Nullable String source,
+        String identifierSuffix,
+        String profile,
+        String identifierSystem,
+        Supplier<CodeableConcept> code,
+        Supplier<CodeableConcept> value) {
+      this(source, identifierSuffix, profile, identifierSystem, code, value, observation -> {});
+    }
+  }
 
   protected TNMMapper(FhirProperties fhirProperties) {
     super(fhirProperties);
@@ -82,7 +101,8 @@ public class TNMMapper extends ObdsToFhirMapper {
         createObservations(tnm, idBase, patientReference, primaryConditionReference);
     var observationList = new ArrayList<>(memberObservations);
 
-    var memberObservationReferences = createObservationReferences(memberObservations);
+    var memberObservationReferences =
+        memberObservations.stream().map(ReferenceUtils::createReferenceTo).toList();
 
     var groupingObservation =
         createTNMGroupingObservation(
@@ -99,6 +119,20 @@ public class TNMMapper extends ObdsToFhirMapper {
 
   private List<Observation> createObservations(
       TNMTyp tnmTyp, String idBase, Reference patient, Reference primaryConditionReference) {
+    var hasPraefix =
+        tnmTyp.getYSymbol() != null || tnmTyp.getRSymbol() != null || tnmTyp.getASymbol() != null;
+    if (hasPraefix && tnmTyp.getT() == null && tnmTyp.getN() == null && tnmTyp.getM() == null) {
+      LOG.warn(
+          "TNM y-, r- or a-Symbol is set, but there is no T, N or M category to attach it to. "
+              + "The prefix is not mapped.");
+    }
+
+    if (tnmTyp.getMSymbol() != null && tnmTyp.getT() == null) {
+      LOG.warn(
+          "TNM m-Symbol is set, but there is no T category to attach it to. "
+              + "The m-Symbol is not mapped.");
+    }
+
     var identifiers = fhirProperties.getSystems().getIdentifiers();
 
     var members =
@@ -109,48 +143,37 @@ public class TNMMapper extends ObdsToFhirMapper {
                 Onkologie.Profiles.miiPrOnkoTnmTKategorie(),
                 identifiers.getTnmTKategorieObservationId(),
                 () -> createTKategorieCode(praefixOrDefault(tnmTyp.getCPUPraefixT())),
-                () -> getCodeableConceptTnmUicc("T" + tnmTyp.getT())),
+                () -> getCodeableConceptTnmUicc("T" + tnmTyp.getT()),
+                observation -> {
+                  addPraefixModifierExtensions(observation, tnmTyp);
+                  addMSymbolComponents(observation, tnmTyp.getMSymbol());
+                }),
             new TnmMember(
                 tnmTyp.getN(),
                 "-N",
                 Onkologie.Profiles.miiPrOnkoTnmNKategorie(),
                 identifiers.getTnmNKategorieObservationId(),
                 () -> createNKategorieCode(praefixOrDefault(tnmTyp.getCPUPraefixN())),
-                () -> createValueWithItcSnSuffixExtension("N" + tnmTyp.getN())),
+                () -> createValueWithItcSnSuffixExtension("N" + tnmTyp.getN()),
+                observation -> addPraefixModifierExtensions(observation, tnmTyp)),
             new TnmMember(
                 tnmTyp.getM(),
                 "-M",
                 Onkologie.Profiles.miiPrOnkoTnmMKategorie(),
                 identifiers.getTnmMKategorieObservationId(),
                 () -> createMKategorieCode(praefixOrDefault(tnmTyp.getCPUPraefixM())),
-                () -> createValueWithItcSnSuffixExtension("M" + tnmTyp.getM())),
-            new TnmMember(
-                tnmTyp.getASymbol(),
-                "-a",
-                Onkologie.Profiles.miiPrOnkoTnmASymbol(),
-                identifiers.getTnmASymbolObservationId(),
-                () -> getCodeableConceptLoinc("101660-9", "Cancer staging during autopsy"),
-                () ->
-                    getCodeableConceptSnomed(
-                        "421426001", "Tumor staging descriptor a (tumor staging)")),
-            new TnmMember(
-                tnmTyp.getMSymbol(),
-                "-m",
-                Onkologie.Profiles.miiPrOnkoTnmMSymbol(),
-                identifiers.getTnmMSymbolObservationId(),
-                () ->
-                    getCodeableConceptLoinc(
-                        "42030-7", "Multiple tumors reported as single primary Cancer"),
-                () -> getCodeableConceptTnmUicc(tnmTyp.getMSymbol())),
+                () -> createValueWithItcSnSuffixExtension("M" + tnmTyp.getM()),
+                observation -> addPraefixModifierExtensions(observation, tnmTyp)),
             new TnmMember(
                 tnmTyp.getL(),
                 "-L",
                 Onkologie.Profiles.miiPrOnkoTnmLKategorie(),
                 identifiers.getTnmLKategorieObservationId(),
                 () ->
-                    getCodeableConceptSnomed(
-                        "395715009",
-                        "Status of lymphatic (small vessel) invasion by tumor (observable entity)"),
+                    new CodeableConcept(
+                        snomed(
+                            "395715009",
+                            "Status of lymphatic (small vessel) invasion by tumor (observable entity)")),
                 () -> getCodeableConceptTnmUicc(tnmTyp.getL())),
             new TnmMember(
                 tnmTyp.getPn(),
@@ -158,27 +181,19 @@ public class TNMMapper extends ObdsToFhirMapper {
                 Onkologie.Profiles.miiPrOnkoTnmPnKategorie(),
                 identifiers.getTnmPnKategorieObservationId(),
                 () ->
-                    getCodeableConceptSnomed(
-                        "371513001",
-                        "Presence of direct invasion by primary malignant neoplasm to nerve (observable entity)"),
+                    new CodeableConcept(
+                        snomed(
+                            "371513001",
+                            "Presence of direct invasion by primary malignant neoplasm to nerve (observable entity)")),
                 () -> getCodeableConceptTnmUicc(tnmTyp.getPn())),
-            new TnmMember(
-                tnmTyp.getRSymbol(),
-                "-r",
-                Onkologie.Profiles.miiPrOnkoTnmRSymbol(),
-                identifiers.getTnmRSymbolObservationId(),
-                () -> getCodeableConceptLoinc("101659-1", "Cancer staging after tumor recurrence"),
-                () ->
-                    getCodeableConceptSnomed(
-                        "421188008", "Tumor staging descriptor r (tumor staging)")),
             new TnmMember(
                 tnmTyp.getS(),
                 "-S",
                 Onkologie.Profiles.miiPrOnkoTnmSKategorie(),
                 identifiers.getTnmSKategorieObservationId(),
                 () ->
-                    getCodeableConceptSnomed(
-                        "399424006", "Serum tumor marker category (observable entity)"),
+                    new CodeableConcept(
+                        snomed("399424006", "Serum tumor marker category (observable entity)")),
                 () -> getCodeableConceptTnmUicc(tnmTyp.getS())),
             new TnmMember(
                 tnmTyp.getV(),
@@ -186,21 +201,11 @@ public class TNMMapper extends ObdsToFhirMapper {
                 Onkologie.Profiles.miiPrOnkoTnmVKategorie(),
                 identifiers.getTnmVKategorieObservationId(),
                 () ->
-                    getCodeableConceptSnomed(
-                        "371493002",
-                        "Status of venous (large vessel) invasion by tumor (observable entity)"),
-                () -> getCodeableConceptTnmUicc(tnmTyp.getV())),
-            new TnmMember(
-                tnmTyp.getYSymbol(),
-                "-y",
-                Onkologie.Profiles.miiPrOnkoTnmYSymbol(),
-                identifiers.getTnmYSymbolObservationId(),
-                () ->
-                    getCodeableConceptLoinc(
-                        "101658-3", "Cancer staging after multimodality therapy"),
-                () ->
-                    getCodeableConceptSnomed(
-                        "421755005", "Tumor staging descriptor y (tumor staging)")));
+                    new CodeableConcept(
+                        snomed(
+                            "371493002",
+                            "Status of venous (large vessel) invasion by tumor (observable entity)")),
+                () -> getCodeableConceptTnmUicc(tnmTyp.getV())));
 
     return members.stream()
         .filter(member -> member.source() != null)
@@ -216,20 +221,75 @@ public class TNMMapper extends ObdsToFhirMapper {
                   primaryConditionReference);
           observation.setCode(member.code().get());
           observation.setValue(member.value().get());
+          member.customizer().accept(observation);
           return observation;
         })
         .toList();
   }
 
-  private List<Reference> createObservationReferences(List<Observation> observations) {
-
-    var observationReferences = new ArrayList<Reference>();
-
-    for (Observation observation : observations) {
-      observationReferences.add(new Reference("Observation/" + observation.getId()));
+  /**
+   * Since KDS Onkologie 2027, the m-Symbol is no longer mapped as a separate symbol observation,
+   * but split into components of the T category: {@code m} is multipleTumoren, a number is
+   * anzahlTumoren and {@code is} is inSituAnteil. An m-Symbol that isn't valid per the oBDS schema
+   * is kept as a note.
+   */
+  private void addMSymbolComponents(Observation tKategorie, @Nullable String mSymbol) {
+    if (mSymbol == null) {
+      return;
     }
 
-    return observationReferences;
+    var matcher = M_SYMBOL_PATTERN.matcher(mSymbol);
+    if (mSymbol.isEmpty() || !matcher.matches()) {
+      LOG.warn("Unable to parse the TNM m-Symbol '{}', keeping it as a note.", mSymbol);
+      tKategorie.addNote().setText("m-Symbol: " + mSymbol);
+      return;
+    }
+
+    if (matcher.group("multiple") != null) {
+      tKategorie
+          .addComponent()
+          .setCode(
+              new CodeableConcept(
+                  loinc("42030-7", "Multiple tumors reported as single primary Cancer")))
+          .setValue(new CodeableConcept(MiiCsOnkoTnmUicc.M.coding()));
+    }
+
+    if (matcher.group("anzahl") != null) {
+      tKategorie
+          .addComponent()
+          .setCode(new CodeableConcept(snomed("443748007", "Number of malignant neoplasm foci")))
+          .setValue(new IntegerType(matcher.group("anzahl")));
+    }
+
+    if (matcher.group("inSitu") != null) {
+      tKategorie
+          .addComponent()
+          .setCode(
+              new CodeableConcept(
+                  Onkologie.CodeSystems.MiiCsOnkoTnmInSituAnteil.IN_SITU_ANTEIL.coding()))
+          .setValue(new CodeableConcept(MiiCsOnkoTnmUicc.IS.coding()));
+    }
+  }
+
+  // since KDS Onkologie 2027, the y-, r- and a-prefixes are no longer mapped as separate symbol
+  // observations, but as modifierExtensions on each T, N and M category since they change the
+  // interpretation of the category value
+  private void addPraefixModifierExtensions(Observation observation, TNMTyp tnmTyp) {
+    if (tnmTyp.getYSymbol() != null) {
+      observation.addModifierExtension(
+          Onkologie.Extensions.miiExOnkoTnmYPraefix(
+              new CodeableConcept(MiiCsOnkoTnmUicc.Y.coding())));
+    }
+    if (tnmTyp.getRSymbol() != null) {
+      observation.addModifierExtension(
+          Onkologie.Extensions.miiExOnkoTnmRPraefix(
+              new CodeableConcept(MiiCsOnkoTnmUicc.R.coding())));
+    }
+    if (tnmTyp.getASymbol() != null) {
+      observation.addModifierExtension(
+          Onkologie.Extensions.miiExOnkoTnmAPraefix(
+              new CodeableConcept(MiiCsOnkoTnmUicc.A.coding())));
+    }
   }
 
   private Observation createTNMBaseResource(
@@ -261,9 +321,9 @@ public class TNMMapper extends ObdsToFhirMapper {
   private CodeableConcept createTKategorieCode(String cpuPraefix) {
     var coding =
         switch (cpuPraefix) {
-          case "c", "u" -> getSnomedCoding("399504009", "cT category (observable entity)");
-          case "p" -> getSnomedCoding("384625004", "pT category (observable entity)");
-          default -> getSnomedCoding("78873005", "T category (observable entity)");
+          case "c", "u" -> snomed("399504009", "cT category (observable entity)");
+          case "p" -> snomed("384625004", "pT category (observable entity)");
+          default -> snomed("78873005", "T category (observable entity)");
         };
     return createKategorieCode(coding, cpuPraefix);
   }
@@ -271,9 +331,9 @@ public class TNMMapper extends ObdsToFhirMapper {
   private CodeableConcept createNKategorieCode(String cpuPraefix) {
     var coding =
         switch (cpuPraefix) {
-          case "c" -> getSnomedCoding("399534004", "cN category (observable entity)");
-          case "p" -> getSnomedCoding("371494008", "pN category (observable entity)");
-          default -> getSnomedCoding("277206009", "N category (observable entity)");
+          case "c", "u" -> snomed("399534004", "cN category (observable entity)");
+          case "p" -> snomed("371494008", "pN category (observable entity)");
+          default -> snomed("277206009", "N category (observable entity)");
         };
     return createKategorieCode(coding, cpuPraefix);
   }
@@ -281,9 +341,9 @@ public class TNMMapper extends ObdsToFhirMapper {
   private CodeableConcept createMKategorieCode(String cpuPraefix) {
     var coding =
         switch (cpuPraefix) {
-          case "c" -> getSnomedCoding("399387003", "cM category (observable entity)");
-          case "p" -> getSnomedCoding("371497001", "pM category (observable entity)");
-          default -> getSnomedCoding("277208005", "M category (observable entity)");
+          case "c", "u" -> snomed("399387003", "cM category (observable entity)");
+          case "p" -> snomed("371497001", "pM category (observable entity)");
+          default -> snomed("277208005", "M category (observable entity)");
         };
     return createKategorieCode(coding, cpuPraefix);
   }
@@ -311,11 +371,7 @@ public class TNMMapper extends ObdsToFhirMapper {
             ? inputValue.substring(0, firstSuffixIndex).trim()
             : inputValue.trim();
 
-    var codeableConcept =
-        new CodeableConcept(
-            new Coding()
-                .setCode(processedValue)
-                .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc()));
+    var codeableConcept = getCodeableConceptTnmUicc(processedValue);
 
     if (extractedSuffixes.contains("sn")) {
       codeableConcept.addExtension(Onkologie.Extensions.miiExOnkoTnmSnSuffix(MiiCsOnkoTnmUicc.SN));
@@ -331,26 +387,31 @@ public class TNMMapper extends ObdsToFhirMapper {
           Onkologie.Extensions.miiExOnkoTnmItcSuffix(MiiCsOnkoTnmUicc.I_NEG));
     }
 
+    if (extractedSuffixes.contains("mol+")) {
+      codeableConcept.addExtension(
+          Onkologie.Extensions.miiExOnkoTnmItcSuffix(MiiCsOnkoTnmUicc.MOL_POS));
+    }
+
+    if (extractedSuffixes.contains("mol-")) {
+      codeableConcept.addExtension(
+          Onkologie.Extensions.miiExOnkoTnmItcSuffix(MiiCsOnkoTnmUicc.MOL_NEG));
+    }
+
     return codeableConcept;
   }
 
-  private Coding getSnomedCoding(String snomedCode, String display) {
-    return fhirProperties.getCodings().snomed().setCode(snomedCode).setDisplay(display);
-  }
-
-  private CodeableConcept getCodeableConceptSnomed(String snomedCode, String display) {
-    return new CodeableConcept(getSnomedCoding(snomedCode, display));
-  }
-
   private CodeableConcept getCodeableConceptTnmUicc(String tnmValue) {
+    var coding =
+        MiiCsOnkoTnmUicc.fromValue(tnmValue)
+            .map(value -> value.coding())
+            .orElseGet(() -> {
+              LOG.warn("Unknown TNM value {}, still using code as-is.", tnmValue);
+              return new Coding()
+                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc())
+                  .setCode(tnmValue);
+            });
 
-    return new CodeableConcept(
-        new Coding().setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc()).setCode(tnmValue));
-  }
-
-  private CodeableConcept getCodeableConceptLoinc(String loincCode, String display) {
-    return new CodeableConcept(
-        fhirProperties.getCodings().loinc().setCode(loincCode).setDisplay(display));
+    return new CodeableConcept(coding);
   }
 
   private Extension getCpPraefixExtension(String cpuPraefixN) {
@@ -380,7 +441,7 @@ public class TNMMapper extends ObdsToFhirMapper {
     observation.setMethod(getObservationMethod(tnm.getVersion()));
 
     if (tnm.getUICCStadium() != null) {
-      observation.setValue(getObservationValueUiccStadium(tnm.getUICCStadium()));
+      observation.setValue(getCodeableConceptTnmUicc(tnm.getUICCStadium()));
     }
 
     observation.setHasMember(memberObservations);
@@ -388,45 +449,31 @@ public class TNMMapper extends ObdsToFhirMapper {
     return observation;
   }
 
-  private CodeableConcept getObservationMethod(String tnmVersion) {
+  private @Nullable CodeableConcept getObservationMethod(@Nullable String tnmVersion) {
+    if (!StringUtils.hasText(tnmVersion)) {
+      return null;
+    }
+
     var method =
-        new Coding().setCode(tnmVersion).setSystem(Onkologie.CodeSystems.miiCsOnkoTnmVersion());
+        Onkologie.CodeSystems.MiiCsOnkoTnmVersion.fromValue(tnmVersion)
+            .map(value -> value.coding())
+            .orElseGet(() -> {
+              LOG.warn("Unknown TNM version {}, still using code as-is.", tnmVersion);
+              return new Coding()
+                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmVersion())
+                  .setCode(tnmVersion);
+            });
 
     return new CodeableConcept(method);
   }
 
   private CodeableConcept getGroupingObservationCode(TnmType observationType) {
-    var groupingObservationCode = fhirProperties.getCodings().snomed();
-
-    switch (observationType) {
-      case CLINICAL:
-        groupingObservationCode.setCode("399537006");
-        groupingObservationCode.setDisplay("Clinical TNM stage grouping");
-        break;
-      case PATHOLOGIC:
-        groupingObservationCode.setCode("399588009");
-        groupingObservationCode.setDisplay("Pathologic TNM stage grouping");
-        break;
-      case GENERIC:
-      default:
-        groupingObservationCode.setCode("399390009");
-        groupingObservationCode.setDisplay("TNM stage grouping");
-        break;
-    }
-    return new CodeableConcept(groupingObservationCode);
-  }
-
-  private CodeableConcept getObservationValueUiccStadium(String uiccStadium) {
     var coding =
-        Onkologie.CodeSystems.MiiCsOnkoTnmUicc.fromValue(uiccStadium)
-            .map(value -> value.coding())
-            .orElseGet(() -> {
-              LOG.warn("Unknown UICC stadium {}, still using code as-is.", uiccStadium);
-              return new Coding()
-                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc())
-                  .setCode(uiccStadium);
-            });
-
+        switch (observationType) {
+          case CLINICAL -> snomed("399537006", "Clinical TNM stage grouping");
+          case PATHOLOGIC -> snomed("399588009", "Pathologic TNM stage grouping");
+          case GENERIC -> snomed("399390009", "TNM stage grouping");
+        };
     return new CodeableConcept(coding);
   }
 }

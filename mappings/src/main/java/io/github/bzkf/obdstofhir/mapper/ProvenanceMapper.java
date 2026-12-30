@@ -12,25 +12,25 @@ import org.hl7.fhir.r4.model.Identifier;
 import org.hl7.fhir.r4.model.Provenance;
 import org.hl7.fhir.r4.model.Provenance.ProvenanceEntityRole;
 import org.hl7.fhir.r4.model.Reference;
+import org.hl7.fhir.r4.model.codesystems.ProvenanceAgentType;
+import org.hl7.fhir.r4.model.codesystems.V3DataOperation;
+import org.hl7.fhir.r4.model.codesystems.V3ParticipationType;
 import org.jspecify.annotations.NonNull;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ProvenanceMapper extends ObdsToFhirMapper {
 
-  @Value("${lib-version}")
-  private String libVersion;
+  private final DeviceMapper deviceMapper;
 
-  public ProvenanceMapper(FhirProperties fhirProperties) {
+  public ProvenanceMapper(FhirProperties fhirProperties, DeviceMapper deviceMapper) {
     super(fhirProperties);
+    this.deviceMapper = deviceMapper;
   }
 
   public Provenance map(@NonNull List<Reference> targets, @NonNull String meldungId) {
-    var deviceIdentifier =
-        new Identifier()
-            .setSystem(fhirProperties.getSystems().getIdentifiers().getObdsToFhirDeviceId())
-            .setValue("obds-to-fhir-" + libVersion);
+    var device = deviceMapper.map();
+    var deviceIdentifier = device.getIdentifierFirstRep();
 
     var provenance = new Provenance();
     var identifier =
@@ -48,25 +48,25 @@ public class ProvenanceMapper extends ObdsToFhirMapper {
     provenance
         .addAgent()
         .setType(
-            new CodeableConcept(
-                new Coding(
-                    fhirProperties.getSystems().getProvenanceParticipantType(),
-                    "assembler",
-                    "Assembler")))
+            concept(
+                ProvenanceAgentType.ASSEMBLER.getSystem(),
+                ProvenanceAgentType.ASSEMBLER.toCode(),
+                ProvenanceAgentType.ASSEMBLER.getDisplay()))
         .addRole(
-            new CodeableConcept(
-                new Coding(
-                    fhirProperties.getSystems().getV3ParticipationType(),
-                    "AUT",
-                    "author (originator)")))
+            concept(
+                V3ParticipationType.AUT.getSystem(),
+                V3ParticipationType.AUT.toCode(),
+                V3ParticipationType.AUT.getDisplay()))
         .setWho(
             new Reference()
                 .setIdentifier(deviceIdentifier)
-                .setDisplay("oBDS-to-FHIR v" + libVersion));
+                .setDisplay("oBDS-to-FHIR v" + device.getVersionFirstRep().getValue()));
 
     provenance.setActivity(
-        new CodeableConcept(
-            new Coding(fhirProperties.getSystems().getV3DataOperation(), "CREATE", "create")));
+        concept(
+            V3DataOperation.CREATE.getSystem(),
+            V3DataOperation.CREATE.toCode(),
+            V3DataOperation.CREATE.getDisplay()));
 
     provenance
         .addEntity()
@@ -78,5 +78,10 @@ public class ProvenanceMapper extends ObdsToFhirMapper {
                         .setSystem(fhirProperties.getSystems().getIdentifiers().getObdsMeldungId())
                         .setValue(meldungId)));
     return provenance;
+  }
+
+  // the generated code system enums share no common interface
+  private static CodeableConcept concept(String system, String code, String display) {
+    return new CodeableConcept(new Coding(system, code, display));
   }
 }

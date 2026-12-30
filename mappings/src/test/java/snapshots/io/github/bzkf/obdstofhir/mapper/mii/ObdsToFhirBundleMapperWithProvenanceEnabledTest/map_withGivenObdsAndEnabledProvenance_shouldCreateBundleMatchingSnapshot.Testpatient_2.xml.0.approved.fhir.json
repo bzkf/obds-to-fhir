@@ -3,7 +3,7 @@
   "id": "b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
   "type": "transaction",
   "entry": [ {
-    "fullUrl": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
     "resource": {
       "resourceType": "Patient",
       "id": "b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
@@ -38,7 +38,7 @@
       "url": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb"
     }
   }, {
-    "fullUrl": "Condition/9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910",
     "resource": {
       "resourceType": "Condition",
       "id": "9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910",
@@ -50,6 +50,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2019",
             "code": "8140/3"
           } ]
         }
@@ -64,13 +65,22 @@
       "verificationStatus": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-          "code": "confirmed"
+          "code": "confirmed",
+          "display": "Confirmed"
         }, {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-primaertumor-diagnosesicherung",
           "code": "7",
           "display": "histologische Untersuchung eines Primärtumors"
         } ]
       },
+      "category": [ {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "55342001",
+          "display": "Neoplastic disease"
+        } ]
+      } ],
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
@@ -82,6 +92,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2019",
           "code": "C61.9"
         } ],
         "text": "Prostata"
@@ -95,6 +106,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -102,7 +120,39 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/6384c15ef79a9610a5b9f6f4b53e68292d378e87cc0454c2b30d77809e5d9641"
+          "reference": "Observation/e058ce128aad62443a3b697b4ab50088b836ab2ee177fa3373c106280f1b5ec1"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/2efecd10d0ac511f9fd26a7016c3b2a993b35d605beecfc7f3b6533275245d6c"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/6a9ee34931c937d75900aa3b0f87bebcb59f9c8ac6717bdaabdb2172bf9256c3"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/b9b8006cd73cb0b84ea50b4e60faa82fa8ccef62005871e7b0bb8ff7ff8cd976"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/e5147adda228938a8e5edb98cab4fe7a1d8217c0fcaeb94e1cca66a1af11e555"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/0983f8dcd0aeed08ef4d49c7f867ea67efd66fdc0fca6dd90bd1043c179af558"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/aac6be138b783837fc0d8e83102a7560fe3252f325ce472a17f038c4d83b92cc"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e"
         } ]
       } ]
     },
@@ -111,7 +161,7 @@
       "url": "Condition/9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910"
     }
   }, {
-    "fullUrl": "Procedure/f7faa1c740ac0fbd9d487b10fe41ca8b625c319adc35d6a36c0b79c12a76e417",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/f7faa1c740ac0fbd9d487b10fe41ca8b625c319adc35d6a36c0b79c12a76e417",
     "resource": {
       "resourceType": "Procedure",
       "id": "f7faa1c740ac0fbd9d487b10fe41ca8b625c319adc35d6a36c0b79c12a76e417",
@@ -136,7 +186,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure (procedure)"
         } ]
@@ -144,6 +194,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -158,14 +215,21 @@
           "code": "R0",
           "display": "Kein Residualtumor"
         } ]
-      }
+      },
+      "complication": [ {
+        "coding": [ {
+          "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-operation-komplikation",
+          "code": "N",
+          "display": "nein"
+        } ]
+      } ]
     },
     "request": {
       "method": "PUT",
       "url": "Procedure/f7faa1c740ac0fbd9d487b10fe41ca8b625c319adc35d6a36c0b79c12a76e417"
     }
   }, {
-    "fullUrl": "Procedure/067bfc7458c9021869fe9907a7615a9b4da8b916a7172127b65ac15262eb341c",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/067bfc7458c9021869fe9907a7615a9b4da8b916a7172127b65ac15262eb341c",
     "resource": {
       "resourceType": "Procedure",
       "id": "067bfc7458c9021869fe9907a7615a9b4da8b916a7172127b65ac15262eb341c",
@@ -193,7 +257,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "387713003",
           "display": "Surgical procedure"
         } ]
@@ -208,6 +272,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -222,14 +293,21 @@
           "code": "R0",
           "display": "Kein Residualtumor"
         } ]
-      }
+      },
+      "complication": [ {
+        "coding": [ {
+          "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-operation-komplikation",
+          "code": "N",
+          "display": "nein"
+        } ]
+      } ]
     },
     "request": {
       "method": "PUT",
       "url": "Procedure/067bfc7458c9021869fe9907a7615a9b4da8b916a7172127b65ac15262eb341c"
     }
   }, {
-    "fullUrl": "Observation/490d7aa1400ec9cb226a135fc7580a254e670c6f530d1b8ec125e84d1f6cf151",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/490d7aa1400ec9cb226a135fc7580a254e670c6f530d1b8ec125e84d1f6cf151",
     "resource": {
       "resourceType": "Observation",
       "id": "490d7aa1400ec9cb226a135fc7580a254e670c6f530d1b8ec125e84d1f6cf151",
@@ -244,7 +322,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "84892-9",
           "display": "Residual tumor classification [Type] in Cancer specimen"
         } ]
@@ -252,6 +330,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -273,7 +358,7 @@
       "url": "Observation/490d7aa1400ec9cb226a135fc7580a254e670c6f530d1b8ec125e84d1f6cf151"
     }
   }, {
-    "fullUrl": "Observation/63e8b9c511a43b7ff87a34a3887cc681983b6dea0c74f145a44f896711bc783b",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/63e8b9c511a43b7ff87a34a3887cc681983b6dea0c74f145a44f896711bc783b",
     "resource": {
       "resourceType": "Observation",
       "id": "63e8b9c511a43b7ff87a34a3887cc681983b6dea0c74f145a44f896711bc783b",
@@ -295,7 +380,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "789279006",
           "display": "Clavien-Dindo classification grade (observable entity)"
         } ]
@@ -303,6 +388,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -326,16 +418,16 @@
       "url": "Observation/63e8b9c511a43b7ff87a34a3887cc681983b6dea0c74f145a44f896711bc783b"
     }
   }, {
-    "fullUrl": "Observation/7004c31b2464bda20c24b27837e80496a990c2ed7a3ba47bfe925df860989c4d",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/6765b15accd91cb8f2a3986ac7d861b683b5c5a29160c445185793bcbf62f40d",
     "resource": {
       "resourceType": "Observation",
-      "id": "7004c31b2464bda20c24b27837e80496a990c2ed7a3ba47bfe925df860989c4d",
+      "id": "6765b15accd91cb8f2a3986ac7d861b683b5c5a29160c445185793bcbf62f40d",
       "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-grade-group" ]
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-score-gesamt" ]
       },
       "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-patterns-observation-id",
-        "value": "11_1_OP_1-modul-prostata-gleason-grade-group"
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-score-observation-id",
+        "value": "11_1_OP_1-modul-prostata-gleason-score-gesamt"
       } ],
       "status": "final",
       "category": [ {
@@ -348,14 +440,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "1812491000004107",
-          "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "372278000",
+          "display": "Gleason score (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "35266-6",
+          "display": "Gleason score in Specimen Qualitative"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -371,15 +475,16 @@
             "valueDecimal": 8
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "1279717008"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "33013007",
+          "display": "Gleason grade score 8 out of 10 (finding)"
         } ],
         "text": "4+4"
       },
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -392,10 +497,88 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Observation/7004c31b2464bda20c24b27837e80496a990c2ed7a3ba47bfe925df860989c4d"
+      "url": "Observation/6765b15accd91cb8f2a3986ac7d861b683b5c5a29160c445185793bcbf62f40d"
     }
   }, {
-    "fullUrl": "Observation/995c37036f2fcd1a0069ec072a463067c28c9ba083984d62e2368290de5e7b98",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/db0821753450220d34b7e6ffa30ad3aba4bbd0356857d8b265f5a4fc89a5b366",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "db0821753450220d34b7e6ffa30ad3aba4bbd0356857d8b265f5a4fc89a5b366",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-grade-group" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-score-observation-id",
+        "value": "11_1_OP_1-modul-prostata-gleason-grade-group"
+      } ],
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "1812491000004107",
+          "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "94734-1",
+          "display": "Prostate cancer grade group [Score] in Prostate tumor Qualitative"
+        } ]
+      },
+      "subject": {
+        "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
+        "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
+          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
+          "value": "11"
+        }
+      },
+      "focus": [ {
+        "reference": "Condition/9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910"
+      } ],
+      "effectiveDateTime": "2021-09-09",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "1279717008",
+          "display": "International Society of Urological Pathology grade group 4 (Gleason score 4 + 4 = 8) (qualifier value)"
+        } ],
+        "text": "4+4"
+      },
+      "method": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "65801008",
+          "display": "Excision (procedure)"
+        } ]
+      },
+      "derivedFrom": [ {
+        "reference": "Observation/995c37036f2fcd1a0069ec072a463067c28c9ba083984d62e2368290de5e7b98"
+      }, {
+        "reference": "Observation/b983a685f38a9d19aecb2013a1b6619d70c353b304df37ddadcc1d30fa793ea8"
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Observation/db0821753450220d34b7e6ffa30ad3aba4bbd0356857d8b265f5a4fc89a5b366"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/995c37036f2fcd1a0069ec072a463067c28c9ba083984d62e2368290de5e7b98",
     "resource": {
       "resourceType": "Observation",
       "id": "995c37036f2fcd1a0069ec072a463067c28c9ba083984d62e2368290de5e7b98",
@@ -417,14 +600,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384994009",
           "display": "Primary Gleason pattern (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "44641-9",
+          "display": "Gleason pattern.primary in Prostate tumor"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -440,7 +635,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -448,7 +643,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -459,7 +654,7 @@
       "url": "Observation/995c37036f2fcd1a0069ec072a463067c28c9ba083984d62e2368290de5e7b98"
     }
   }, {
-    "fullUrl": "Observation/b983a685f38a9d19aecb2013a1b6619d70c353b304df37ddadcc1d30fa793ea8",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/b983a685f38a9d19aecb2013a1b6619d70c353b304df37ddadcc1d30fa793ea8",
     "resource": {
       "resourceType": "Observation",
       "id": "b983a685f38a9d19aecb2013a1b6619d70c353b304df37ddadcc1d30fa793ea8",
@@ -481,14 +676,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384995005",
           "display": "Secondary Gleason pattern (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "44642-7",
+          "display": "Gleason pattern.secondary in Prostate tumor"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -504,7 +711,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -512,7 +719,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "65801008",
           "display": "Excision (procedure)"
         } ]
@@ -523,7 +730,7 @@
       "url": "Observation/b983a685f38a9d19aecb2013a1b6619d70c353b304df37ddadcc1d30fa793ea8"
     }
   }, {
-    "fullUrl": "Procedure/c67a22480caccbb4d0bdaf182914e0df6b8e5aa27e4f4f736178fa6dda44d061",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/c67a22480caccbb4d0bdaf182914e0df6b8e5aa27e4f4f736178fa6dda44d061",
     "resource": {
       "resourceType": "Procedure",
       "id": "c67a22480caccbb4d0bdaf182914e0df6b8e5aa27e4f4f736178fa6dda44d061",
@@ -557,7 +764,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "18629005",
           "display": "Administration of drug or medicament (procedure)"
         } ]
@@ -577,6 +784,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -593,7 +807,7 @@
       "url": "Procedure/c67a22480caccbb4d0bdaf182914e0df6b8e5aa27e4f4f736178fa6dda44d061"
     }
   }, {
-    "fullUrl": "MedicationStatement/fa9bc978ae6f7dcd47200c3e19383c55164d509fc14206ce84603b5682d052db",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/MedicationStatement/fa9bc978ae6f7dcd47200c3e19383c55164d509fc14206ce84603b5682d052db",
     "resource": {
       "resourceType": "MedicationStatement",
       "id": "fa9bc978ae6f7dcd47200c3e19383c55164d509fc14206ce84603b5682d052db",
@@ -615,6 +829,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -631,7 +852,7 @@
       "url": "MedicationStatement/fa9bc978ae6f7dcd47200c3e19383c55164d509fc14206ce84603b5682d052db"
     }
   }, {
-    "fullUrl": "Medication/dd88dcab2cd66c28691f4444db4a801fbf7abce423cc8cf8fff980cd9be41eed",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Medication/dd88dcab2cd66c28691f4444db4a801fbf7abce423cc8cf8fff980cd9be41eed",
     "resource": {
       "resourceType": "Medication",
       "id": "dd88dcab2cd66c28691f4444db4a801fbf7abce423cc8cf8fff980cd9be41eed",
@@ -645,38 +866,19 @@
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/atc",
-          "_version": {
-            "extension": [ {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "unknown"
-            } ]
-          },
+          "version": "2026",
           "code": "L02BB03",
           "userSelected": false
         } ],
         "text": "Bicalutamid"
-      },
-      "ingredient": [ {
-        "itemCodeableConcept": {
-          "coding": [ {
-            "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-            "_code": {
-              "extension": [ {
-                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-                "valueCode": "not-applicable"
-              } ]
-            }
-          } ]
-        }
-      } ]
+      }
     },
     "request": {
       "method": "PUT",
       "url": "Medication/dd88dcab2cd66c28691f4444db4a801fbf7abce423cc8cf8fff980cd9be41eed"
     }
   }, {
-    "fullUrl": "AdverseEvent/a8145ea75a1a24ec05e87c2c996e497aacf9ccb05e84a7498634b27c78b815b5",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/a8145ea75a1a24ec05e87c2c996e497aacf9ccb05e84a7498634b27c78b815b5",
     "resource": {
       "resourceType": "AdverseEvent",
       "id": "a8145ea75a1a24ec05e87c2c996e497aacf9ccb05e84a7498634b27c78b815b5",
@@ -697,6 +899,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -719,7 +928,7 @@
       "url": "AdverseEvent/a8145ea75a1a24ec05e87c2c996e497aacf9ccb05e84a7498634b27c78b815b5"
     }
   }, {
-    "fullUrl": "Procedure/ecdf6893954d92d42dd2fae68b7a7d7d0c057b97cd28aee26d840928c26171a0",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/ecdf6893954d92d42dd2fae68b7a7d7d0c057b97cd28aee26d840928c26171a0",
     "resource": {
       "resourceType": "Procedure",
       "id": "ecdf6893954d92d42dd2fae68b7a7d7d0c057b97cd28aee26d840928c26171a0",
@@ -753,7 +962,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1287742003",
           "display": "Radiotherapy (procedure)"
         } ]
@@ -769,6 +978,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -785,7 +1001,7 @@
       "url": "Procedure/ecdf6893954d92d42dd2fae68b7a7d7d0c057b97cd28aee26d840928c26171a0"
     }
   }, {
-    "fullUrl": "Procedure/c4bf6e9a288103d8de363a3390ad93d102e09999cdf72ea113ee9b40dd7935ac",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Procedure/c4bf6e9a288103d8de363a3390ad93d102e09999cdf72ea113ee9b40dd7935ac",
     "resource": {
       "resourceType": "Procedure",
       "id": "c4bf6e9a288103d8de363a3390ad93d102e09999cdf72ea113ee9b40dd7935ac",
@@ -821,7 +1037,7 @@
       "category": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1287742003",
           "display": "Radiotherapy (procedure)"
         } ]
@@ -837,6 +1053,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -874,16 +1097,16 @@
       "url": "Procedure/c4bf6e9a288103d8de363a3390ad93d102e09999cdf72ea113ee9b40dd7935ac"
     }
   }, {
-    "fullUrl": "AdverseEvent/4de62624d712099b4bcc1a70f58269fa672f494c4a01d06dc1a5e05ad9c10f9c",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/b5913059b7a6e71179e4476650e209ea44a1cd4559ca60da42d184983c510ef8",
     "resource": {
       "resourceType": "AdverseEvent",
-      "id": "4de62624d712099b4bcc1a70f58269fa672f494c4a01d06dc1a5e05ad9c10f9c",
+      "id": "b5913059b7a6e71179e4476650e209ea44a1cd4559ca60da42d184983c510ef8",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event" ]
       },
       "identifier": {
         "system": "https://bzkf.github.io/obds-to-fhir/identifiers/nebenwirkung-adverse-event-id",
-        "value": "mii-pr-onko-nebenwirkung-11_1_Strahlen-1-Grad-maximal-2-unbekannt"
+        "value": "mii-pr-onko-nebenwirkung-strahlentherapie-11_1_Strahlen-1-Grad-maximal-2-unbekannt"
       },
       "actuality": "actual",
       "event": {
@@ -895,6 +1118,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -914,10 +1144,10 @@
     },
     "request": {
       "method": "PUT",
-      "url": "AdverseEvent/4de62624d712099b4bcc1a70f58269fa672f494c4a01d06dc1a5e05ad9c10f9c"
+      "url": "AdverseEvent/b5913059b7a6e71179e4476650e209ea44a1cd4559ca60da42d184983c510ef8"
     }
   }, {
-    "fullUrl": "Condition/25b51cb24c996e4f33e49aaeff58ecda1cf832ee83a01e90c6b795702a10dbac",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Condition/25b51cb24c996e4f33e49aaeff58ecda1cf832ee83a01e90c6b795702a10dbac",
     "resource": {
       "resourceType": "Condition",
       "id": "25b51cb24c996e4f33e49aaeff58ecda1cf832ee83a01e90c6b795702a10dbac",
@@ -929,6 +1159,7 @@
         "valueCodeableConcept": {
           "coding": [ {
             "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "version": "2014",
             "code": "9823/3"
           } ],
           "text": "Chronisch lymphatische Leukämie"
@@ -944,13 +1175,22 @@
       "verificationStatus": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-          "code": "confirmed"
+          "code": "confirmed",
+          "display": "Confirmed"
         }, {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-primaertumor-diagnosesicherung",
           "code": "7",
           "display": "histologische Untersuchung eines Primärtumors"
         } ]
       },
+      "category": [ {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "55342001",
+          "display": "Neoplastic disease"
+        } ]
+      } ],
       "code": {
         "coding": [ {
           "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
@@ -962,6 +1202,7 @@
       "bodySite": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "version": "2014",
           "code": "C42.1"
         } ],
         "text": "Knochenmark"
@@ -975,6 +1216,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -982,7 +1230,15 @@
       "recordedDate": "2024-02-16",
       "evidence": [ {
         "detail": [ {
-          "reference": "List/68f894434b99e7de5b5769c52326baf79d0e07ab4ff8e7912e25a3689cffdb7d"
+          "reference": "Observation/5347c26c0cc167b6526753f3b3ae1c5ab7c4378461f6af6bc1f4d51c13ca2243"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0"
+        } ]
+      }, {
+        "detail": [ {
+          "reference": "Observation/a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d"
         } ]
       } ]
     },
@@ -991,7 +1247,7 @@
       "url": "Condition/25b51cb24c996e4f33e49aaeff58ecda1cf832ee83a01e90c6b795702a10dbac"
     }
   }, {
-    "fullUrl": "Observation/41e4021a0227ac924c1b1575f0359e7cb4672332e08d2cf6525decb1519a1cdc",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/41e4021a0227ac924c1b1575f0359e7cb4672332e08d2cf6525decb1519a1cdc",
     "resource": {
       "resourceType": "Observation",
       "id": "41e4021a0227ac924c1b1575f0359e7cb4672332e08d2cf6525decb1519a1cdc",
@@ -1006,7 +1262,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "396432002",
           "display": "Status of regression of tumor (observable entity)"
         } ]
@@ -1014,6 +1270,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1035,7 +1298,7 @@
       "url": "Observation/41e4021a0227ac924c1b1575f0359e7cb4672332e08d2cf6525decb1519a1cdc"
     }
   }, {
-    "fullUrl": "Observation/c791988cc651bdc32dec4fa206d3cc3176eee42aa825ab695257d86a9d8ae8d6",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/c791988cc651bdc32dec4fa206d3cc3176eee42aa825ab695257d86a9d8ae8d6",
     "resource": {
       "resourceType": "Observation",
       "id": "c791988cc651bdc32dec4fa206d3cc3176eee42aa825ab695257d86a9d8ae8d6",
@@ -1057,12 +1320,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -1070,6 +1333,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1085,7 +1355,7 @@
           "display": "Normale, uneingeschränkte Aktivität wie vor der Erkrankung (90 - 100 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9622-7",
           "display": "Fully active, able to carry on all pre-disease performance without restriction"
         } ]
@@ -1096,7 +1366,7 @@
       "url": "Observation/c791988cc651bdc32dec4fa206d3cc3176eee42aa825ab695257d86a9d8ae8d6"
     }
   }, {
-    "fullUrl": "Observation/b7fdb4ce115c4a01fcdb2fb817a6af7551f2db41e8bd0089efdcf27cee93b314",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/b7fdb4ce115c4a01fcdb2fb817a6af7551f2db41e8bd0089efdcf27cee93b314",
     "resource": {
       "resourceType": "Observation",
       "id": "b7fdb4ce115c4a01fcdb2fb817a6af7551f2db41e8bd0089efdcf27cee93b314",
@@ -1111,7 +1381,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "396432002",
           "display": "Status of regression of tumor (observable entity)"
         } ]
@@ -1119,6 +1389,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1138,7 +1415,7 @@
         "code": {
           "coding": [ {
             "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+            "version": "http://snomed.info/sct/11000274103/version/20261115",
             "code": "445200009",
             "display": "Status of residual neoplasm (observable entity)"
           } ]
@@ -1154,7 +1431,7 @@
         "code": {
           "coding": [ {
             "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+            "version": "http://snomed.info/sct/11000274103/version/20261115",
             "code": "399656008",
             "display": "Presence of metastatic neoplasm in regional lymph node (observable entity)"
           } ]
@@ -1170,7 +1447,7 @@
         "code": {
           "coding": [ {
             "system": "http://snomed.info/sct",
-            "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+            "version": "http://snomed.info/sct/11000274103/version/20261115",
             "code": "399608002",
             "display": "Status of distant metastasis (observable entity)"
           } ]
@@ -1189,7 +1466,7 @@
       "url": "Observation/b7fdb4ce115c4a01fcdb2fb817a6af7551f2db41e8bd0089efdcf27cee93b314"
     }
   }, {
-    "fullUrl": "Observation/b025f75c3b12ce095ccce95e1512174ca609d8cb2eac70487d315bc39aab4420",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/b025f75c3b12ce095ccce95e1512174ca609d8cb2eac70487d315bc39aab4420",
     "resource": {
       "resourceType": "Observation",
       "id": "b025f75c3b12ce095ccce95e1512174ca609d8cb2eac70487d315bc39aab4420",
@@ -1211,12 +1488,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -1224,6 +1501,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1239,7 +1523,7 @@
           "display": "Einschränkung bei körperlicher Anstrengung, aber gehfähig; leichte körperliche Arbeit bzw. Arbeit im Sitzen (z. B. leichte Hausarbeit oder Büroarbeit) möglich (70 - 80 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9623-5",
           "display": "Restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g., light house work, office work"
         } ]
@@ -1250,7 +1534,7 @@
       "url": "Observation/b025f75c3b12ce095ccce95e1512174ca609d8cb2eac70487d315bc39aab4420"
     }
   }, {
-    "fullUrl": "Observation/0594ec7b243d70f739a2d82d184ceeb6670f04452f262fe84c7b988e5f483499",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/0594ec7b243d70f739a2d82d184ceeb6670f04452f262fe84c7b988e5f483499",
     "resource": {
       "resourceType": "Observation",
       "id": "0594ec7b243d70f739a2d82d184ceeb6670f04452f262fe84c7b988e5f483499",
@@ -1272,7 +1556,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "2857-1",
           "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
         } ]
@@ -1280,6 +1564,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1300,7 +1591,7 @@
       "url": "Observation/0594ec7b243d70f739a2d82d184ceeb6670f04452f262fe84c7b988e5f483499"
     }
   }, {
-    "fullUrl": "Observation/e38e3341e9aac81eda1be837fe2310daf09d7072d3c8acdf73fea0668075d7c9",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/e38e3341e9aac81eda1be837fe2310daf09d7072d3c8acdf73fea0668075d7c9",
     "resource": {
       "resourceType": "Observation",
       "id": "e38e3341e9aac81eda1be837fe2310daf09d7072d3c8acdf73fea0668075d7c9",
@@ -1322,7 +1613,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44652-6",
           "display": "Total number of cores in Tissue core"
         } ]
@@ -1330,6 +1621,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1345,7 +1643,7 @@
       "url": "Observation/e38e3341e9aac81eda1be837fe2310daf09d7072d3c8acdf73fea0668075d7c9"
     }
   }, {
-    "fullUrl": "Observation/f3ae52bbc008d8ad896f176983a7349de70e3ab9b89c3340d4c30d615e793732",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/f3ae52bbc008d8ad896f176983a7349de70e3ab9b89c3340d4c30d615e793732",
     "resource": {
       "resourceType": "Observation",
       "id": "f3ae52bbc008d8ad896f176983a7349de70e3ab9b89c3340d4c30d615e793732",
@@ -1367,7 +1665,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44651-8",
           "display": "Tissue cores.positive.carcinoma in Tissue core"
         } ]
@@ -1375,6 +1673,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1390,7 +1695,7 @@
       "url": "Observation/f3ae52bbc008d8ad896f176983a7349de70e3ab9b89c3340d4c30d615e793732"
     }
   }, {
-    "fullUrl": "Observation/c0ebe767a627cd676ee250cbe2b2b9be7af8b4b4c07d486ba6917390c3942c09",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/c0ebe767a627cd676ee250cbe2b2b9be7af8b4b4c07d486ba6917390c3942c09",
     "resource": {
       "resourceType": "Observation",
       "id": "c0ebe767a627cd676ee250cbe2b2b9be7af8b4b4c07d486ba6917390c3942c09",
@@ -1412,7 +1717,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44654-2",
           "display": "Tissue involved by tumor in Prostate tumor"
         } ]
@@ -1420,6 +1725,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1445,16 +1757,16 @@
       "url": "Observation/c0ebe767a627cd676ee250cbe2b2b9be7af8b4b4c07d486ba6917390c3942c09"
     }
   }, {
-    "fullUrl": "Observation/e897eb848f80c21ed8da89f308cffbb82d9f37aee6eb11f7a3108a91682b6995",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/482e7d12a05f191a68e7dbc9b82c0f0ddeaaa3c36721e459ec05783b724d3d1a",
     "resource": {
       "resourceType": "Observation",
-      "id": "e897eb848f80c21ed8da89f308cffbb82d9f37aee6eb11f7a3108a91682b6995",
+      "id": "482e7d12a05f191a68e7dbc9b82c0f0ddeaaa3c36721e459ec05783b724d3d1a",
       "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-grade-group" ]
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-score-gesamt" ]
       },
       "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-patterns-observation-id",
-        "value": "11_1_VE_1-modul-prostata-gleason-grade-group"
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-score-observation-id",
+        "value": "11_1_VE_1-modul-prostata-gleason-score-gesamt"
       } ],
       "status": "final",
       "category": [ {
@@ -1467,14 +1779,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "1812491000004107",
-          "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "372278000",
+          "display": "Gleason score (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "35266-6",
+          "display": "Gleason score in Specimen Qualitative"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1490,15 +1814,16 @@
             "valueDecimal": 7
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "1279714001"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "57403001",
+          "display": "Gleason grade score 7 out of 10 (finding)"
         } ],
         "text": "3+4"
       },
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -1511,10 +1836,88 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Observation/e897eb848f80c21ed8da89f308cffbb82d9f37aee6eb11f7a3108a91682b6995"
+      "url": "Observation/482e7d12a05f191a68e7dbc9b82c0f0ddeaaa3c36721e459ec05783b724d3d1a"
     }
   }, {
-    "fullUrl": "Observation/1b807e520eb2dccc06756e581563d326698774f25cc2de8b9bfdd2b50fcf30db",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/5c73b030890b1a75191faf92e34789ab9263262605c82afb2114860ecc0bcf26",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "5c73b030890b1a75191faf92e34789ab9263262605c82afb2114860ecc0bcf26",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-grade-group" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-score-observation-id",
+        "value": "11_1_VE_1-modul-prostata-gleason-grade-group"
+      } ],
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "1812491000004107",
+          "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "94734-1",
+          "display": "Prostate cancer grade group [Score] in Prostate tumor Qualitative"
+        } ]
+      },
+      "subject": {
+        "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
+        "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
+          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
+          "value": "11"
+        }
+      },
+      "focus": [ {
+        "reference": "Condition/9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910"
+      } ],
+      "effectiveDateTime": "2022-01-20",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "1279714001",
+          "display": "International Society of Urological Pathology grade group 2 (Gleason score 3 + 4 = 7) (qualifier value)"
+        } ],
+        "text": "3+4"
+      },
+      "method": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "86273004",
+          "display": "Biopsy (procedure)"
+        } ]
+      },
+      "derivedFrom": [ {
+        "reference": "Observation/1b807e520eb2dccc06756e581563d326698774f25cc2de8b9bfdd2b50fcf30db"
+      }, {
+        "reference": "Observation/5172ed43cf0a3687ec38a98377c5240d7ba118258a49c0e0b5fdb090f7354fb9"
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Observation/5c73b030890b1a75191faf92e34789ab9263262605c82afb2114860ecc0bcf26"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/1b807e520eb2dccc06756e581563d326698774f25cc2de8b9bfdd2b50fcf30db",
     "resource": {
       "resourceType": "Observation",
       "id": "1b807e520eb2dccc06756e581563d326698774f25cc2de8b9bfdd2b50fcf30db",
@@ -1536,14 +1939,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384994009",
           "display": "Primary Gleason pattern (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "44641-9",
+          "display": "Gleason pattern.primary in Prostate tumor"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1559,7 +1974,7 @@
             "valueDecimal": 3
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369772003",
           "display": "Gleason Pattern 3 (finding)"
         } ]
@@ -1567,7 +1982,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -1578,7 +1993,7 @@
       "url": "Observation/1b807e520eb2dccc06756e581563d326698774f25cc2de8b9bfdd2b50fcf30db"
     }
   }, {
-    "fullUrl": "Observation/5172ed43cf0a3687ec38a98377c5240d7ba118258a49c0e0b5fdb090f7354fb9",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/5172ed43cf0a3687ec38a98377c5240d7ba118258a49c0e0b5fdb090f7354fb9",
     "resource": {
       "resourceType": "Observation",
       "id": "5172ed43cf0a3687ec38a98377c5240d7ba118258a49c0e0b5fdb090f7354fb9",
@@ -1600,14 +2015,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384995005",
           "display": "Secondary Gleason pattern (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "44642-7",
+          "display": "Gleason pattern.secondary in Prostate tumor"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1623,7 +2050,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -1631,7 +2058,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -1642,7 +2069,7 @@
       "url": "Observation/5172ed43cf0a3687ec38a98377c5240d7ba118258a49c0e0b5fdb090f7354fb9"
     }
   }, {
-    "fullUrl": "Observation/e058ce128aad62443a3b697b4ab50088b836ab2ee177fa3373c106280f1b5ec1",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/e058ce128aad62443a3b697b4ab50088b836ab2ee177fa3373c106280f1b5ec1",
     "resource": {
       "resourceType": "Observation",
       "id": "e058ce128aad62443a3b697b4ab50088b836ab2ee177fa3373c106280f1b5ec1",
@@ -1664,12 +2091,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -1677,6 +2104,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1692,7 +2126,7 @@
           "display": "Einschränkung bei körperlicher Anstrengung, aber gehfähig; leichte körperliche Arbeit bzw. Arbeit im Sitzen (z. B. leichte Hausarbeit oder Büroarbeit) möglich (70 - 80 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9623-5",
           "display": "Restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g., light house work, office work"
         } ]
@@ -1703,7 +2137,7 @@
       "url": "Observation/e058ce128aad62443a3b697b4ab50088b836ab2ee177fa3373c106280f1b5ec1"
     }
   }, {
-    "fullUrl": "Observation/2efecd10d0ac511f9fd26a7016c3b2a993b35d605beecfc7f3b6533275245d6c",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/2efecd10d0ac511f9fd26a7016c3b2a993b35d605beecfc7f3b6533275245d6c",
     "resource": {
       "resourceType": "Observation",
       "id": "2efecd10d0ac511f9fd26a7016c3b2a993b35d605beecfc7f3b6533275245d6c",
@@ -1725,7 +2159,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "2857-1",
           "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
         } ]
@@ -1733,6 +2167,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1753,7 +2194,7 @@
       "url": "Observation/2efecd10d0ac511f9fd26a7016c3b2a993b35d605beecfc7f3b6533275245d6c"
     }
   }, {
-    "fullUrl": "Observation/6a9ee34931c937d75900aa3b0f87bebcb59f9c8ac6717bdaabdb2172bf9256c3",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/6a9ee34931c937d75900aa3b0f87bebcb59f9c8ac6717bdaabdb2172bf9256c3",
     "resource": {
       "resourceType": "Observation",
       "id": "6a9ee34931c937d75900aa3b0f87bebcb59f9c8ac6717bdaabdb2172bf9256c3",
@@ -1775,7 +2216,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44652-6",
           "display": "Total number of cores in Tissue core"
         } ]
@@ -1783,6 +2224,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1798,7 +2246,7 @@
       "url": "Observation/6a9ee34931c937d75900aa3b0f87bebcb59f9c8ac6717bdaabdb2172bf9256c3"
     }
   }, {
-    "fullUrl": "Observation/b9b8006cd73cb0b84ea50b4e60faa82fa8ccef62005871e7b0bb8ff7ff8cd976",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/b9b8006cd73cb0b84ea50b4e60faa82fa8ccef62005871e7b0bb8ff7ff8cd976",
     "resource": {
       "resourceType": "Observation",
       "id": "b9b8006cd73cb0b84ea50b4e60faa82fa8ccef62005871e7b0bb8ff7ff8cd976",
@@ -1820,7 +2268,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44651-8",
           "display": "Tissue cores.positive.carcinoma in Tissue core"
         } ]
@@ -1828,6 +2276,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1843,7 +2298,7 @@
       "url": "Observation/b9b8006cd73cb0b84ea50b4e60faa82fa8ccef62005871e7b0bb8ff7ff8cd976"
     }
   }, {
-    "fullUrl": "Observation/e5147adda228938a8e5edb98cab4fe7a1d8217c0fcaeb94e1cca66a1af11e555",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/e5147adda228938a8e5edb98cab4fe7a1d8217c0fcaeb94e1cca66a1af11e555",
     "resource": {
       "resourceType": "Observation",
       "id": "e5147adda228938a8e5edb98cab4fe7a1d8217c0fcaeb94e1cca66a1af11e555",
@@ -1865,7 +2320,7 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "44654-2",
           "display": "Tissue involved by tumor in Prostate tumor"
         } ]
@@ -1873,6 +2328,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1893,16 +2355,16 @@
       "url": "Observation/e5147adda228938a8e5edb98cab4fe7a1d8217c0fcaeb94e1cca66a1af11e555"
     }
   }, {
-    "fullUrl": "Observation/1478a0f20f39d4f74b12c52d2b235ff677cf9e844688423b8579142604838953",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/0983f8dcd0aeed08ef4d49c7f867ea67efd66fdc0fca6dd90bd1043c179af558",
     "resource": {
       "resourceType": "Observation",
-      "id": "1478a0f20f39d4f74b12c52d2b235ff677cf9e844688423b8579142604838953",
+      "id": "0983f8dcd0aeed08ef4d49c7f867ea67efd66fdc0fca6dd90bd1043c179af558",
       "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-grade-group" ]
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-score-gesamt" ]
       },
       "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-patterns-observation-id",
-        "value": "11_1_DI_1-modul-prostata-gleason-grade-group"
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-score-observation-id",
+        "value": "11_1_DI_1-modul-prostata-gleason-score-gesamt"
       } ],
       "status": "final",
       "category": [ {
@@ -1915,14 +2377,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "1812491000004107",
-          "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "372278000",
+          "display": "Gleason score (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "35266-6",
+          "display": "Gleason score in Specimen Qualitative"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -1938,15 +2412,16 @@
             "valueDecimal": 7
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-          "code": "1279714001"
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "57403001",
+          "display": "Gleason grade score 7 out of 10 (finding)"
         } ],
         "text": "3+4"
       },
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -1959,10 +2434,88 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Observation/1478a0f20f39d4f74b12c52d2b235ff677cf9e844688423b8579142604838953"
+      "url": "Observation/0983f8dcd0aeed08ef4d49c7f867ea67efd66fdc0fca6dd90bd1043c179af558"
     }
   }, {
-    "fullUrl": "Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/aac6be138b783837fc0d8e83102a7560fe3252f325ce472a17f038c4d83b92cc",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "aac6be138b783837fc0d8e83102a7560fe3252f325ce472a17f038c4d83b92cc",
+      "meta": {
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-prostate-gleason-grade-group" ]
+      },
+      "identifier": [ {
+        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/prostata-gleason-score-observation-id",
+        "value": "11_1_DI_1-modul-prostata-gleason-grade-group"
+      } ],
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "1812491000004107",
+          "display": "Histologic grade of primary malignant neoplasm of prostate by International Society of Urological Pathology technique (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "94734-1",
+          "display": "Prostate cancer grade group [Score] in Prostate tumor Qualitative"
+        } ]
+      },
+      "subject": {
+        "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
+        "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
+          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
+          "value": "11"
+        }
+      },
+      "focus": [ {
+        "reference": "Condition/9500c9bdcd923c6cdbaf5045ddc3411d23197ab5988bf148dd38174a66cd2910"
+      } ],
+      "effectiveDateTime": "2021-07-08",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "1279714001",
+          "display": "International Society of Urological Pathology grade group 2 (Gleason score 3 + 4 = 7) (qualifier value)"
+        } ],
+        "text": "3+4"
+      },
+      "method": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
+          "code": "86273004",
+          "display": "Biopsy (procedure)"
+        } ]
+      },
+      "derivedFrom": [ {
+        "reference": "Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e"
+      }, {
+        "reference": "Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e"
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Observation/aac6be138b783837fc0d8e83102a7560fe3252f325ce472a17f038c4d83b92cc"
+    }
+  }, {
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e",
     "resource": {
       "resourceType": "Observation",
       "id": "eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e",
@@ -1984,14 +2537,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384994009",
           "display": "Primary Gleason pattern (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "44641-9",
+          "display": "Gleason pattern.primary in Prostate tumor"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -2007,7 +2572,7 @@
             "valueDecimal": 3
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369772003",
           "display": "Gleason Pattern 3 (finding)"
         } ]
@@ -2015,7 +2580,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -2026,7 +2591,7 @@
       "url": "Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e"
     }
   }, {
-    "fullUrl": "Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e",
     "resource": {
       "resourceType": "Observation",
       "id": "099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e",
@@ -2048,14 +2613,26 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "384995005",
           "display": "Secondary Gleason pattern (observable entity)"
+        }, {
+          "system": "http://loinc.org",
+          "version": "2.83",
+          "code": "44642-7",
+          "display": "Gleason pattern.secondary in Prostate tumor"
         } ]
       },
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -2071,7 +2648,7 @@
             "valueDecimal": 4
           } ],
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "369773008",
           "display": "Gleason Pattern 4 (finding)"
         } ]
@@ -2079,7 +2656,7 @@
       "method": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "86273004",
           "display": "Biopsy (procedure)"
         } ]
@@ -2090,67 +2667,7 @@
       "url": "Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e"
     }
   }, {
-    "fullUrl": "List/6384c15ef79a9610a5b9f6f4b53e68292d378e87cc0454c2b30d77809e5d9641",
-    "resource": {
-      "resourceType": "List",
-      "id": "6384c15ef79a9610a5b9f6f4b53e68292d378e87cc0454c2b30d77809e5d9641",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "11-111"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "11"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/e058ce128aad62443a3b697b4ab50088b836ab2ee177fa3373c106280f1b5ec1"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/2efecd10d0ac511f9fd26a7016c3b2a993b35d605beecfc7f3b6533275245d6c"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/6a9ee34931c937d75900aa3b0f87bebcb59f9c8ac6717bdaabdb2172bf9256c3"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/b9b8006cd73cb0b84ea50b4e60faa82fa8ccef62005871e7b0bb8ff7ff8cd976"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/e5147adda228938a8e5edb98cab4fe7a1d8217c0fcaeb94e1cca66a1af11e555"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/1478a0f20f39d4f74b12c52d2b235ff677cf9e844688423b8579142604838953"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/eb85d012d7fa736a914df5804a38e9201542b9a8deeb05c2b682ca667925237e"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/099af5dfcdbb707d7ca9e34916474d84015f735b29bc3eff49dc1449251b6b9e"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/6384c15ef79a9610a5b9f6f4b53e68292d378e87cc0454c2b30d77809e5d9641"
-    }
-  }, {
-    "fullUrl": "Observation/5347c26c0cc167b6526753f3b3ae1c5ab7c4378461f6af6bc1f4d51c13ca2243",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/5347c26c0cc167b6526753f3b3ae1c5ab7c4378461f6af6bc1f4d51c13ca2243",
     "resource": {
       "resourceType": "Observation",
       "id": "5347c26c0cc167b6526753f3b3ae1c5ab7c4378461f6af6bc1f4d51c13ca2243",
@@ -2172,12 +2689,12 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "423740007",
           "display": "Eastern Cooperative Oncology Group performance status (observable entity)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "89262-0",
           "display": "ECOG Performance Status [Interpretation]"
         } ]
@@ -2185,6 +2702,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -2200,7 +2724,7 @@
           "display": "Normale, uneingeschränkte Aktivität wie vor der Erkrankung (90 - 100 % nach Karnofsky)"
         }, {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "LA9622-7",
           "display": "Fully active, able to carry on all pre-disease performance without restriction"
         } ]
@@ -2211,7 +2735,7 @@
       "url": "Observation/5347c26c0cc167b6526753f3b3ae1c5ab7c4378461f6af6bc1f4d51c13ca2243"
     }
   }, {
-    "fullUrl": "Specimen/7014fc447b03edddbc257c5b944b73f047fccd12c57bb5993098c3809c291775",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Specimen/7014fc447b03edddbc257c5b944b73f047fccd12c57bb5993098c3809c291775",
     "resource": {
       "resourceType": "Specimen",
       "id": "7014fc447b03edddbc257c5b944b73f047fccd12c57bb5993098c3809c291775",
@@ -2228,6 +2752,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -2241,7 +2772,7 @@
       "url": "Specimen/7014fc447b03edddbc257c5b944b73f047fccd12c57bb5993098c3809c291775"
     }
   }, {
-    "fullUrl": "Observation/e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0",
     "resource": {
       "resourceType": "Observation",
       "id": "e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0",
@@ -2263,12 +2794,12 @@
       "code": {
         "coding": [ {
           "system": "http://loinc.org",
-          "version": "2.82",
+          "version": "2.83",
           "code": "33732-9",
           "display": "Histology grade [Identifier] in Cancer specimen"
         }, {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "371469007",
           "display": "Histologic grade of neoplasm (observable entity)"
         } ]
@@ -2276,6 +2807,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -2300,7 +2838,7 @@
       "url": "Observation/e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0"
     }
   }, {
-    "fullUrl": "Observation/a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/Observation/a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d",
     "resource": {
       "resourceType": "Observation",
       "id": "a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d",
@@ -2315,7 +2853,7 @@
       "code": {
         "coding": [ {
           "system": "http://snomed.info/sct",
-          "version": "http://snomed.info/sct/900000000000207008/version/20250701",
+          "version": "http://snomed.info/sct/11000274103/version/20261115",
           "code": "1149099005",
           "display": "Binet staging classification for chronic lymphocytic leukemia (tumor staging)"
         } ],
@@ -2324,6 +2862,13 @@
       "subject": {
         "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "11"
         }
@@ -2345,46 +2890,6 @@
     "request": {
       "method": "PUT",
       "url": "Observation/a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d"
-    }
-  }, {
-    "fullUrl": "List/68f894434b99e7de5b5769c52326baf79d0e07ab4ff8e7912e25a3689cffdb7d",
-    "resource": {
-      "resourceType": "List",
-      "id": "68f894434b99e7de5b5769c52326baf79d0e07ab4ff8e7912e25a3689cffdb7d",
-      "meta": {
-        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-liste-evidenz-erstdiagnose" ]
-      },
-      "identifier": [ {
-        "system": "https://bzkf.github.io/obds-to-fhir/identifiers/erstdiagnose-evidenz-list-id",
-        "value": "11-112"
-      } ],
-      "status": "current",
-      "mode": "snapshot",
-      "title": "Liste der Evidenz zum Erstdiagnosezeitpunkt",
-      "subject": {
-        "reference": "Patient/b7590139fce130878d3cc126a6eb694647f845c7825798f5fa9d6f2c03e42bcb",
-        "identifier": {
-          "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
-          "value": "11"
-        }
-      },
-      "entry": [ {
-        "item": {
-          "reference": "Observation/5347c26c0cc167b6526753f3b3ae1c5ab7c4378461f6af6bc1f4d51c13ca2243"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/e59101cb6b87710419efc824e3ebf7a1aaad7709114581f942bbb723bc62d0a0"
-        }
-      }, {
-        "item": {
-          "reference": "Observation/a5583d4db1b37928171c8508c6b815d7af3192565770d220a936576f3482203d"
-        }
-      } ]
-    },
-    "request": {
-      "method": "PUT",
-      "url": "List/68f894434b99e7de5b5769c52326baf79d0e07ab4ff8e7912e25a3689cffdb7d"
     }
   } ]
 }

@@ -1,33 +1,28 @@
 {
-  "resourceType": "Medication",
-  "id": "868a0a51e68b81f39fd1394246c5e7629a48c91d723c45d5874503fe6db17fbe",
+  "resourceType": "MedicationStatement",
+  "id": "0e54842639e16230f1958e2423c89d83b139baab997acd2dbd73f680b4e5da43",
   "meta": {
-    "profile": [ "https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/Medication" ]
+    "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation" ]
   },
   "identifier": [ {
-    "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-id",
-    "value": "L01FF05"
+    "system": "https://bzkf.github.io/obds-to-fhir/identifiers/systemische-therapie-medication-statement-id",
+    "value": "any-101_IN-2-L01FF05"
   } ],
-  "code": {
-    "coding": [ {
-      "system": "http://fhir.de/CodeSystem/bfarm/atc",
-      "version": "2020",
-      "code": "L01FF05",
-      "userSelected": true
-    } ]
+  "partOf": [ {
+    "reference": "Procedure/any"
+  } ],
+  "status": "completed",
+  "medicationReference": {
+    "reference": "Medication/868a0a51e68b81f39fd1394246c5e7629a48c91d723c45d5874503fe6db17fbe"
   },
-  "ingredient": [ {
-    "itemCodeableConcept": {
-      "coding": [ {
-        "system": "http://snomed.info/sct",
-        "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-        "_code": {
-          "extension": [ {
-            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-            "valueCode": "not-applicable"
-          } ]
-        }
-      } ]
-    }
+  "subject": {
+    "reference": "Patient/any"
+  },
+  "effectivePeriod": {
+    "start": "2023-06",
+    "end": "2023-10-15"
+  },
+  "reasonReference": [ {
+    "reference": "Condition/any"
   } ]
 }

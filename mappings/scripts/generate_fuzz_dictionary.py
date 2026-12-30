@@ -2,7 +2,7 @@
 
 The XSD ships in the io.github.bzkf:obds2-to-obds3 jar under schema/. Usage:
 
-    unzip -p obds2-to-obds3-*.jar schema/oBDS_v3.0.4.xsd > oBDS.xsd
+    unzip -p obds2-to-obds3-*.jar schema/oBDS_v3.1.0.xsd > oBDS.xsd
     python3 generate_fuzz_dictionary.py oBDS.xsd > \
       ../src/test/resources/io/github/bzkf/obdstofhir/mapper/mii/obds.dict
 """

@@ -1,6 +1,7 @@
 package io.github.bzkf.obdstofhir.mapper.mii;
 
 import io.github.bzkf.obdstofhir.FhirProperties;
+import io.github.bzkf.obdstofhir.LibraryVersionTestConfig;
 import io.github.bzkf.obdstofhir.SubstanzToAtcMapper;
 import io.github.bzkf.obdstofhir.WeitereKlassifikationCodingMapper;
 import io.github.bzkf.obdstofhir.mapper.DeviceMapper;
@@ -43,7 +44,6 @@ import org.springframework.context.annotation.Import;
   ModulMammaMapper.class,
   ModulMalignesMelanomMapper.class,
   WeitereKlassifikationMapper.class,
-  ErstdiagnoseEvidenzListMapper.class,
   NebenwirkungMapper.class,
   SubstanzToAtcMapper.class,
   WeitereKlassifikationCodingMapper.class,
@@ -51,5 +51,6 @@ import org.springframework.context.annotation.Import;
   ProvenanceMapper.class,
   VitalStatusMapper.class,
   DeviceMapper.class,
+  LibraryVersionTestConfig.class,
 })
 class ObdsToFhirBundleMapperTestConfig {}

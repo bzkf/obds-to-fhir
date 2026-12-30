@@ -5,11 +5,11 @@ import de.basisdatensatz.obds.v3.ModulMammaTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.hl7.fhir.r4.model.*;
-import org.hl7.fhir.r4.model.codesystems.DataAbsentReason;
 import org.hl7.fhir.r4.model.codesystems.ObservationCategory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -31,10 +31,10 @@ import org.springframework.stereotype.Service;
  * Observations reference the same primary Condition and are told apart by their identifier suffix
  * and {@code code.text} instead.
  *
- * <p>Unlike {@link ModulProstataMapper}, the reference date is passed as an already converted
- * {@link DateTimeType}: the Pathologie section only offers {@code Tumor_Histologiedatum}, which may
- * be month- or year-precise, and {@code MII_PR_Onko_Tumorgroesse} requires {@code
- * effectiveDateTime}. Callers convert with {@link #convertObdsDatumToDateTimeType}.
+ * <p>The reference date is passed as an already converted {@link DateTimeType}: the Pathologie
+ * section only offers {@code Tumor_Histologiedatum}, which may be month- or year-precise, and
+ * {@code MII_PR_Onko_Tumorgroesse} requires {@code effectiveDateTime}. Callers convert with {@link
+ * #convertObdsDatumToDateTimeType}.
  */
 @Service
 public class ModulMammaMapper extends ObdsToFhirMapper {
@@ -128,33 +128,13 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
             effective);
 
     observation.setCode(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("161712005")
-                .setDisplay("Menopause, function (observable entity)")));
+        new CodeableConcept(snomed("161712005", "Menopause, function (observable entity)")));
 
     var value =
         switch (menopausenstatus) {
-          case "1" ->
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode("22636003")
-                  .setDisplay("Premenopausal state (finding)");
-          case "3" ->
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode("76498008")
-                  .setDisplay("Postmenopausal state (finding)");
-          case "U" ->
-              fhirProperties
-                  .getCodings()
-                  .snomed()
-                  .setCode("261665006")
-                  .setDisplay("Unknown (qualifier value)");
+          case "1" -> snomed("22636003", "Premenopausal state (finding)");
+          case "3" -> snomed("76498008", "Postmenopausal state (finding)");
+          case "U" -> snomed("261665006", "Unknown (qualifier value)");
           default ->
               throw new IllegalArgumentException(
                   "Unknown Praetherapeutischer_Menopausenstatus: " + menopausenstatus);
@@ -183,11 +163,7 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
             effective);
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("40556-3")
-                .setDisplay("Estrogen receptor Ag [Presence] in Tissue by Immune stain")));
+            loinc("40556-3", "Estrogen receptor Ag [Presence] in Tissue by Immune stain")));
 
     observation.addCategory(observationCategory(ObservationCategory.LABORATORY));
     setRezeptorstatus(observation, status);
@@ -214,13 +190,10 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
             effective);
     observation.setCode(
         new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("85339-0")
-                .setDisplay(
-                    "Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune"
-                        + " stain")));
+            loinc(
+                "85339-0",
+                "Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune"
+                    + " stain")));
 
     observation.addCategory(observationCategory(ObservationCategory.LABORATORY));
     setRezeptorstatus(observation, status);
@@ -235,9 +208,9 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
       @NonNull Observation observation, @NonNull HormonrezeptorTyp status) {
     var coding =
         switch (status) {
-          case P -> fhirProperties.getCodings().loinc().setCode("LA6576-8").setDisplay("Positive");
-          case N -> fhirProperties.getCodings().loinc().setCode("LA6577-6").setDisplay("Negative");
-          case U -> fhirProperties.getCodings().loinc().setCode("LA4489-6").setDisplay("Unknown");
+          case P -> loinc("LA6576-8", "Positive");
+          case N -> loinc("LA6577-6", "Negative");
+          case U -> loinc("LA4489-6", "Unknown");
         };
     observation.setValue(new CodeableConcept(coding));
   }
@@ -258,15 +231,8 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
             effective);
     observation.addCategory(observationCategory(ObservationCategory.LABORATORY));
 
-    // the display is pinned by the profile's patternCoding (2026.0.3); LOINC itself and the
-    // 2027 IG say "HER2 Ag [Interpretation] in Tissue", change it together with the package bump
     observation.setCode(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .loinc()
-                .setCode("48676-1")
-                .setDisplay("HER2 [Interpretation] in Tissue")));
+        new CodeableConcept(loinc("48676-1", "HER2 Ag [Interpretation] in Tissue")));
 
     // the DefinitionOBDS slice uses the oBDS-specific code system with the same P/N/U codes
     var coding =
@@ -307,18 +273,13 @@ public class ModulMammaMapper extends ObdsToFhirMapper {
 
     observation.setCode(
         new CodeableConcept()
-            .addCoding(
-                fhirProperties.getCodings().loinc().setCode("21889-1").setDisplay("Size Tumor"))
-            .addCoding(
-                fhirProperties
-                    .getCodings()
-                    .snomed()
-                    .setCode("371479009")
-                    .setDisplay("Tumor size, largest dimension (observable entity)"))
+            .addCoding(loinc("21889-1", "Size Tumor"))
+            .addCoding(snomed("371479009", "Tumor size, largest dimension (observable entity)"))
             .setText(codeText));
 
     if ("U".equals(rawValue)) {
-      observation.setDataAbsentReason(dataAbsentReason(DataAbsentReason.UNKNOWN));
+      observation.setDataAbsentReason(
+          DataAbsentReason.codeableConcept(Enumerations.DataAbsentReason.UNKNOWN));
       return observation;
     }
 

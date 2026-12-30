@@ -15,7 +15,7 @@ plugins {
 }
 
 group = 'io.github.bzkf'
-version = '3.10.11'
+version = '4.0.0-beta.2'
 
 dependencyManagement {
   imports {
@@ -29,6 +29,16 @@ java {
     }
     withJavadocJar()
     withSourcesJar()
+}
+
+// the Device and Provenance resources report the library's version from the manifest
+tasks.named('jar') {
+    manifest {
+        attributes(
+            'Implementation-Title': 'obds-to-fhir',
+            'Implementation-Version': project.version
+        )
+    }
 }
 
 repositories {
@@ -55,14 +65,15 @@ dependencies {
     implementation 'org.springframework.kafka:spring-kafka'
     implementation 'io.github.java-diff-utils:java-diff-utils:4.18'
     implementation 'com.github.slugify:slugify:4.0.1'
+    implementation 'org.apache.commons:commons-lang3'
 
     // the lib also includes the oBDS model classes
-    api 'io.github.bzkf:obds2-to-obds3:0.1.24'
-    api 'ca.uhn.hapi.fhir:hapi-fhir-structures-r4:9.0.0'
-    api 'io.github.diz-uker:to-fhir:0.2.21'
+    api 'io.github.bzkf:obds2-to-obds3:0.1.26'
+    api "ca.uhn.hapi.fhir:hapi-fhir-structures-r4:${hapiVersion}"
+    api 'io.github.diz-uker:to-fhir-starter:0.3.0'
     // api so the modules depending on this one (e.g. the root app's tests) can use the same
     // version of the profile/CodeSystem constants
-    api 'io.github.diz-uker:fhir-ig-constants:0.2.21'
+    api 'io.github.diz-uker:fhir-ig-constants:0.3.0'
     api 'org.slf4j:slf4j-api:2.0.20'
     api 'org.apache.commons:commons-csv:1.14.1'
 

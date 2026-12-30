@@ -3,7 +3,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/bzkf/obds-to-fhir/badge)](https://scorecard.dev/viewer/?uri=github.com/bzkf/obds-to-fhir)
 [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
 
-This project maps [oBDS XML reports](https://www.basisdatensatz.de/basisdatensatz) to FHIR® resources conforming to the [Medizininformatik Initiative - Modul Onkologie](https://simplifier.net/guide/mii-ig-onkologie-de-v2026?version=current) profiles.
+This project maps [oBDS XML reports](https://www.basisdatensatz.de/basisdatensatz) to FHIR® resources conforming to the [Medizininformatik Initiative - Modul Onkologie](https://medizininformatik-initiative.github.io/kerndatensatzmodul-onkologie/2027.0.0/) profiles.
 
 ## Getting Started
 
@@ -84,6 +84,18 @@ There's also some more details on the setup at <https://github.com/bzkf/onco-ana
 
 See [package.json](package.json) for a list of used packages and their versions.
 
+### Deviations from the implementation guide
+
+The generated resources conform to the profiles, but in some places they are used differently than the implementation
+guide describes:
+
+- **Gleason Score Gesamt:** the IG uses `mii-pr-onko-prostate-gleason-score-gesamt` only for reports that document
+  the total Gleason score without the primary and secondary pattern or an ISUP grade group. This job creates it
+  whenever the total score is known, from `ScoreErgebnis` or as the sum of both patterns, in addition to the
+  `mii-pr-onko-prostate-gleason-grade-group` and `mii-pr-onko-prostate-gleason-patterns` Observations. This way every
+  report has its total score in one place: as the SNOMED code of `valueCodeableConcept` and as a number in the
+  coding's `itemWeight` extension. If `ScoreErgebnis` contradicts the patterns, the total is the sum of the patterns.
+
 ## De-Identification
 
 The generated FHIR resources contain identifying information directly taken from the source oBDS data.
@@ -162,6 +174,9 @@ If several `Meldungen` create a resource with the same ID, the one processed las
 `Meldeanlass` take precedence over its age, so an older `Meldung` can still replace a newer one: `Diagnose` Meldungen
 are processed last, and a `behandlungsende` is processed after a `behandlungsbeginn`.
 
+Without a `Diagnose` Meldung, the topography, `Diagnosesicherung` and diagnosis text of the Condition come from the
+tumor's `Pathologie` Meldung that is processed last, even if another `Meldung` is processed after it.
+
 ## Development
 
 ### Development Stack
@@ -217,7 +232,7 @@ Prerequisites:
 All released container images are signed using [cosign](https://github.com/sigstore/cosign) and SLSA Level 3 provenance is available for verification.
 
 ```sh
-IMAGE=ghcr.io/bzkf/obds-to-fhir:v3.10.11
+IMAGE=ghcr.io/bzkf/obds-to-fhir:v4.0.0-beta.2
 DIGEST=$(crane digest "${IMAGE}")
 IMAGE_DIGEST_PINNED="ghcr.io/bzkf/obds-to-fhir@${DIGEST}"
 IMAGE_TAG="${IMAGE#*:}"

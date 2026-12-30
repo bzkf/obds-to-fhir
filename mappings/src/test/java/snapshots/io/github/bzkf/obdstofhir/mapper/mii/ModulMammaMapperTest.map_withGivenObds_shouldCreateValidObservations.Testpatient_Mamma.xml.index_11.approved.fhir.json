@@ -19,7 +19,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "40556-3",
       "display": "Estrogen receptor Ag [Presence] in Tissue by Immune stain"
     } ]
@@ -34,7 +34,7 @@
   "valueCodeableConcept": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "LA6577-6",
       "display": "Negative"
     } ]

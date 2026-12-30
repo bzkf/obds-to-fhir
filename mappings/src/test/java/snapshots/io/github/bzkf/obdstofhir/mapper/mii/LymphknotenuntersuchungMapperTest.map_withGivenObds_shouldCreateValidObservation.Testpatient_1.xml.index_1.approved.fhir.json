@@ -19,12 +19,14 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
-      "code": "21894-1"
+      "version": "2.83",
+      "code": "21894-1",
+      "display": "Regional lymph nodes examined [#] Specimen"
     }, {
       "system": "http://snomed.info/sct",
-      "version": "http://snomed.info/sct/900000000000207008/version/20250701",
-      "code": "444025001"
+      "version": "http://snomed.info/sct/11000274103/version/20261115",
+      "code": "444025001",
+      "display": "Number of lymph nodes examined by microscopy in excised specimen (observable entity)"
     } ]
   },
   "subject": {

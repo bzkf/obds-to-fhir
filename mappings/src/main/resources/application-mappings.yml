@@ -1,25 +1,11 @@
-# @ignored
-lib-version: 3.10.11
-
 fhir:
-  codings:
-    loinc:
-      system: "${fhir.systems.loinc}"
-      version: "2.82"
-    snomed:
-      system: "${fhir.systems.snomed}"
-      version: "http://snomed.info/sct/900000000000207008/version/20250701"
-    ops:
-      system: "${fhir.systems.ops}"
-      version: "2026"
-    atc:
-      system: "${fhir.systems.atcBfarm}"
-      version: "2025"
   extensions:
     condition-asserted-date: "http://hl7.org/fhir/StructureDefinition/condition-assertedDate"
     condition-occurred-following: "http://hl7.org/fhir/StructureDefinition/condition-occurredFollowing"
     item-weight: "http://hl7.org/fhir/StructureDefinition/itemWeight"
     procedure-method: "http://hl7.org/fhir/StructureDefinition/procedure-method"
+    gender-amtlich-de: "http://fhir.de/StructureDefinition/gender-amtlich-de"
+    seitenlokalisation: "http://fhir.de/StructureDefinition/seitenlokalisation"
   systems:
     identifiers:
       base-url: "https://bzkf.github.io/obds-to-fhir/identifiers"
@@ -55,13 +41,8 @@ fhir:
       tnm-pn-kategorie-observation-id: "${fhir.systems.identifiers.base-url}/tnm-pn-kategorie-observation-id"
       tnm-s-kategorie-observation-id: "${fhir.systems.identifiers.base-url}/tnm-s-kategorie-observation-id"
       tnm-v-kategorie-observation-id: "${fhir.systems.identifiers.base-url}/tnm-v-kategorie-observation-id"
-      tnm-a-symbol-observation-id: "${fhir.systems.identifiers.base-url}/tnm-a-symbol-observation-id"
-      tnm-m-symbol-observation-id: "${fhir.systems.identifiers.base-url}/tnm-m-symbol-observation-id"
-      tnm-r-symbol-observation-id: "${fhir.systems.identifiers.base-url}/tnm-r-symbol-observation-id"
-      tnm-y-symbol-observation-id: "${fhir.systems.identifiers.base-url}/tnm-y-symbol-observation-id"
       tumorkonferenz-care-plan-id: "${fhir.systems.identifiers.base-url}/tumorkonferenz-care-plan-id"
       weitere-klassifikation-observation-id: "${fhir.systems.identifiers.base-url}/weitere-klassifikation-observation-id"
-      erstdiagnose-evidenz-list-id: "${fhir.systems.identifiers.base-url}/erstdiagnose-evidenz-list-id"
       fruehere-tumorerkrankung-condition-id: "${fhir.systems.identifiers.base-url}/fruehere-tumorerkrankung-condition-id"
       prostata-psa-observation-id: "${fhir.systems.identifiers.base-url}/prostata-psa-observation-id"
       prostata-anzahl-stanzen-observation-id: "${fhir.systems.identifiers.base-url}/prostata-anzahl-stanzen-observation-id"
@@ -91,25 +72,14 @@ fhir:
       obds-to-fhir-device-id: "${fhir.systems.identifiers.base-url}/obds-to-fhir-device-id"
       operation-procedure-id: "${fhir.systems.identifiers.base-url}/operation-procedure-id"
 
-    # external systems
-    v3-data-operation: "http://terminology.hl7.org/CodeSystem/v3-DataOperation"
-    provenance-participant-type: "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
-    v3-participation-type: "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
-    v3-observation-value: "http://terminology.hl7.org/CodeSystem/v3-ObservationValue"
-    identifier-type: "http://terminology.hl7.org/CodeSystem/v2-0203"
+    # external systems that neither to-fhir, fhir-ig-constants, nor HAPI FHIR define
     diagnostic-service-section: "http://terminology.hl7.org/CodeSystem/v2-0074"
-    loinc: "http://loinc.org"
     icdo3Morphologie: "http://terminology.hl7.org/CodeSystem/icd-o-3"
 
-    icd10gm: "http://fhir.de/CodeSystem/bfarm/icd-10-gm"
     icd10who: "http://hl7.org/fhir/sid/icd-10"
-    snomed: "http://snomed.info/sct"
-    ops: "http://fhir.de/CodeSystem/bfarm/ops"
-    ucum: "http://unitsofmeasure.org"
-    condition-ver-status: "http://terminology.hl7.org/CodeSystem/condition-ver-status"
-    atcBfarm: "http://fhir.de/CodeSystem/bfarm/atc"
-    observation-category: "http://terminology.hl7.org/CodeSystem/observation-category"
-    meddra: "https://www.meddra.org"
+    gender-amtlich-de: "http://fhir.de/CodeSystem/gender-amtlich-de"
+    seitenlokalisation: "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION"
+    radelement: "https://radelement.org"
 
   mappings:
     meta:
@@ -118,6 +88,8 @@ fhir:
     ## -- regex to apply to the `Patient_ID` before setting it to `Patient.identifier.value`. Must contain one capture group.
     # Use, e.g. `^0*([1-9]\d*)$` to match any numeric value, ignoring any prefixed 0s.
     patient-id-regex: "^(.*)$"
+    # -- Base URL prepended to each Bundle.entry.fullUrl, e.g. `Patient/xyz` becomes `<full-url-base>Patient/xyz`.
+    full-url-base: "https://bzkf.github.io/obds-to-fhir/fhir/"
     create-patient-resources:
       # -- Whether Patient resources should be created. Useful to disable if you already create FHIR resources
       # from a different source.
@@ -133,9 +105,12 @@ fhir:
       # The CSV file needs to have two headings: `Substanzbezeichnung;ATC-Code`, all columns must be seperated by `;`.
       # The job always ships with the mappings from <https://plattform65c.atlassian.net/wiki/spaces/UMK/pages/15532506/Substanzen>,
       # if the extra file contains duplicate mappings to the default ones, the ones from this file take precedence.
+      # The optional column `atc_version` sets the ATC version of the code. If it is missing or empty, `fhir.codings.atc.version` is used. If that is unset too, the version is marked as unknown.
+      # If a mapping is added for a Substanz that was previously processed without an ATC code, reprocessing it updates the MedicationStatement to reference the new Medication. The old Medication, which only has the Bezeichnung as text, is not deleted and remains unreferenced.
       extra-mappings-file-path: ""
     weitere-klassifikationen:
       # -- ⚠️ Experimental! Path to a CSV file containing additional Weitere Klassifikationen -> SNOMED code mappings.
-      # The CSV file needs to have these columns: `name;stadium;snomed_code;snomed_display;value_snomed_code;value_snomed_display`, all columns must be seperated by `;`.
+      # The CSV file needs to have these columns: `name;stadium;code_system;code_version;code_code;code_display;value_system;value_version;value_code;value_display`, all columns must be seperated by `;`.
+      # If `code_version` or `value_version` is empty for a SNOMED CT code, `fhir.codings.snomed.version` is used.
       # if the extra file contains duplicate mappings to the default ones, the ones from this file take precedence.
       extra-mappings-file-path: ""

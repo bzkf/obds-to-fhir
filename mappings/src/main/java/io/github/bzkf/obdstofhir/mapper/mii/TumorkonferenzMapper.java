@@ -9,20 +9,35 @@ import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
 import java.util.ArrayList;
 import org.hl7.fhir.r4.model.*;
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 @Service
 public class TumorkonferenzMapper extends ObdsToFhirMapper {
+
+  private static final Logger LOG = LoggerFactory.getLogger(TumorkonferenzMapper.class);
 
   public TumorkonferenzMapper(FhirProperties fhirProperties) {
     super(fhirProperties);
   }
 
   public CarePlan map(
-      @NonNull TumorkonferenzTyp tk, @NonNull Reference patient, Reference primaerDiagnose) {
+      @NonNull TumorkonferenzTyp tk,
+      @NonNull Reference patient,
+      Reference primaerDiagnose,
+      @NonNull String meldungsId) {
 
     verifyReference(patient, ResourceType.Patient);
     verifyReference(primaerDiagnose, ResourceType.Condition);
+
+    var identifierValue = tk.getTumorkonferenzID();
+    if (!StringUtils.hasText(identifierValue)) {
+      LOG.debug(
+          "Tumorkonferenz_ID is unset. Defaulting to Meldung_ID as the identifier for the CarePlan.");
+      identifierValue = meldungsId;
+    }
 
     CarePlan carePlan = new CarePlan();
     // Meta
@@ -30,7 +45,7 @@ public class TumorkonferenzMapper extends ObdsToFhirMapper {
     setIdentifierAndId(
         carePlan,
         fhirProperties.getSystems().getIdentifiers().getTumorkonferenzCarePlanId(),
-        "Tumorkonferenz-" + tk.getTumorkonferenzID());
+        "Tumorkonferenz-" + identifierValue);
     // Status
     if (tk.getMeldeanlass().equals(TumorkonferenzTyp.Meldeanlass.BEHANDLUNGSENDE)) {
       carePlan.setStatus(CarePlan.CarePlanStatus.COMPLETED);
@@ -47,15 +62,21 @@ public class TumorkonferenzMapper extends ObdsToFhirMapper {
       category.addCoding(
           Onkologie.CodeSystems.MiiCsOnkoTherapieplanungTyp.fromValueOrThrow(tk.getTyp()).coding());
     } else {
-      category.addExtension(DataAbsentReason.unknown());
+      // the profile requires a coding with a system and code
+      category
+          .addCoding()
+          .setSystem(Onkologie.CodeSystems.miiCsOnkoTherapieplanungTyp())
+          .getCodeElement()
+          .addExtension(DataAbsentReason.unknown());
     }
 
     carePlan.addCategory(category);
 
     // subject
     carePlan.setSubject(patient);
-    // created
-    convertObdsDatumToDateTimeType(tk.getDatum()).ifPresent(carePlan::setCreatedElement);
+    // created is 1..1, but a completely estimated date (precision V) has no value
+    carePlan.setCreatedElement(
+        convertObdsDatumToDateTimeType(tk.getDatum()).orElseGet(ObdsToFhirMapper::absentDateTime));
     // addresses
     ArrayList<Reference> adresse = new ArrayList<>();
     adresse.add(primaerDiagnose);

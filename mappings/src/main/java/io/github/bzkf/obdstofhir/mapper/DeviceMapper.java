@@ -8,17 +8,16 @@ import org.hl7.fhir.r4.model.Device;
 import org.hl7.fhir.r4.model.Device.DeviceNameType;
 import org.hl7.fhir.r4.model.Device.FHIRDeviceStatus;
 import org.hl7.fhir.r4.model.Identifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DeviceMapper extends ObdsToFhirMapper {
 
-  @Value("${lib-version}")
-  private String libVersion;
+  private final String libVersion;
 
-  public DeviceMapper(FhirProperties fhirProperties) {
+  public DeviceMapper(FhirProperties fhirProperties, LibraryVersion libraryVersion) {
     super(fhirProperties);
+    this.libVersion = libraryVersion.value();
   }
 
   public Device map() {
@@ -33,12 +32,7 @@ public class DeviceMapper extends ObdsToFhirMapper {
     device.setManufacturer("https://github.com/bzkf/");
     device.addDeviceName().setName("oBDS-to-FHIR").setType(DeviceNameType.USERFRIENDLYNAME);
     device.setType(
-        new CodeableConcept(
-            fhirProperties
-                .getCodings()
-                .snomed()
-                .setCode("706689003")
-                .setDisplay("Application program software (physical object)")));
+        new CodeableConcept(snomed("706689003", "Application program software (physical object)")));
 
     device.addVersion().setValue(libVersion);
     device

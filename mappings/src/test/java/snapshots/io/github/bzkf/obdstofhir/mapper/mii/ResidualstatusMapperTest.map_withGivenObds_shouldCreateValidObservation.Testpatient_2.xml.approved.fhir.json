@@ -12,7 +12,7 @@
   "code": {
     "coding": [ {
       "system": "http://loinc.org",
-      "version": "2.82",
+      "version": "2.83",
       "code": "84892-9",
       "display": "Residual tumor classification [Type] in Cancer specimen"
     } ]

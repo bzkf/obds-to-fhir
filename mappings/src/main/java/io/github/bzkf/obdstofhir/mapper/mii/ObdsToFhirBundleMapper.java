@@ -24,15 +24,19 @@ import de.basisdatensatz.obds.v3.TumorkonferenzTyp;
 import de.basisdatensatz.obds.v3.VerlaufTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
+import io.github.bzkf.obdstofhir.PatientIdExtractor;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.bzkf.obdstofhir.mapper.ProvenanceMapper;
 import io.github.bzkf.obdstofhir.mapper.mii.TNMMapper.TnmType;
 import io.github.bzkf.obdstofhir.model.PatientLookupResult;
 import io.github.dizuker.tofhir.ReferenceUtils;
+import io.github.dizuker.tofhir.TransactionBuilder;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -41,8 +45,6 @@ import java.util.function.Function;
 import java.util.regex.Pattern;
 import javax.xml.datatype.XMLGregorianCalendar;
 import org.hl7.fhir.r4.model.Bundle;
-import org.hl7.fhir.r4.model.Bundle.BundleType;
-import org.hl7.fhir.r4.model.Bundle.HTTPVerb;
 import org.hl7.fhir.r4.model.Condition;
 import org.hl7.fhir.r4.model.DateTimeType;
 import org.hl7.fhir.r4.model.DiagnosticReport;
@@ -58,6 +60,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 @Service
 public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
@@ -90,7 +93,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
   private final ModulMammaMapper modulMammaMapper;
   private final ModulMalignesMelanomMapper modulMalignesMelanomMapper;
   private final WeitereKlassifikationMapper weitereKlassifikationMapper;
-  private final ErstdiagnoseEvidenzListMapper erstdiagnoseEvidenzListMapper;
   private final NebenwirkungMapper nebenwirkungMapper;
   private final FruehereTumorerkrankungenMapper fruehereTumorErkrankungenMapper;
   private final ProvenanceMapper provenanceMapper;
@@ -112,6 +114,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
   @Value("${fhir.mappings.patient-id-regex}")
   private Pattern patientIdRegex;
+
+  @Value("${fhir.mappings.full-url-base}")
+  private String fullUrlBase;
 
   private final Function<OBDS.MengePatient.Patient, PatientLookupResult> patientReferenceGenerator;
 
@@ -142,7 +147,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       ModulMammaMapper modulMammaMapper,
       ModulMalignesMelanomMapper modulMalignesMelanomMapper,
       WeitereKlassifikationMapper weitereKlassifikationMapper,
-      ErstdiagnoseEvidenzListMapper erstdiagnoseEvidenzListMapper,
       NebenwirkungMapper nebenwirkungMapper,
       FruehereTumorerkrankungenMapper fruehereTumorErkrankungenMapper,
       ProvenanceMapper provenanceMapper,
@@ -174,7 +178,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     this.modulMammaMapper = modulMammaMapper;
     this.modulMalignesMelanomMapper = modulMalignesMelanomMapper;
     this.weitereKlassifikationMapper = weitereKlassifikationMapper;
-    this.erstdiagnoseEvidenzListMapper = erstdiagnoseEvidenzListMapper;
     this.nebenwirkungMapper = nebenwirkungMapper;
     this.fruehereTumorErkrankungenMapper = fruehereTumorErkrankungenMapper;
     this.provenanceMapper = provenanceMapper;
@@ -213,30 +216,16 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     var results = new ArrayList<BundleMapperResult>();
 
     for (var obdsPatient : obds.getMengePatient().getPatient()) {
-      var bundle = new Bundle();
-      bundle.setType(BundleType.TRANSACTION);
+      // keyed by the URL. Overwriting a resource keeps its position in the bundle.
+      var bundleResources = new LinkedHashMap<String, Resource>();
       var bundleProvenances = new ArrayList<Provenance>();
 
       // looked up here, because the regex below changes the Patient_ID they were collected by
       var allMeldungenOfPatient = meldungenByPatientId.get(obdsPatient.getPatientID());
 
-      if (!patientIdRegex.pattern().isBlank()) {
-        var matcher = patientIdRegex.matcher(obdsPatient.getPatientID().trim());
-        if (matcher.matches()) {
-          var patientId = matcher.group(1);
-          LOG.debug(
-              "Patient_ID {} matched {} as {}",
-              obdsPatient.getPatientID(),
-              patientIdRegex,
-              patientId);
-          // mutating the obdsPatient is probably not ideal
-          obdsPatient.setPatientID(patientId);
-        } else {
-          LOG.debug("Patient_ID {} failed to match {}", obdsPatient.getPatientID(), patientIdRegex);
-          throw new IllegalArgumentException(
-              String.format("Regex %s failed to match the Patient_ID", patientIdRegex));
-        }
-      }
+      // mutating the obdsPatient is probably not ideal
+      obdsPatient.setPatientID(
+          PatientIdExtractor.extract(patientIdRegex, obdsPatient.getPatientID()));
 
       var meldungen = obdsPatient.getMengeMeldung().getMeldung();
 
@@ -265,9 +254,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
       var patientReference = patientLookupResult.reference();
 
-      if (skipPatientIfItDoesNotAlreadyExist
-          && !patientLookupResult.existsOnServer()
-          && !patientReference.hasReference()) {
+      if (skipPatientIfItDoesNotAlreadyExist && patientLookupResult.isUnresolved()) {
         LOG.warn(
             "Patient does not exist on server and skipPatientIfItDoesNotAlreadyExist is true, skipping this patient");
         LOG.debug("Skipped Patient_ID: {}", obdsPatient.getPatientID());
@@ -297,11 +284,11 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
           patientReference.setReference("Patient/" + patient.getId());
         }
 
-        addToBundle(bundle, patient);
+        addResource(bundleResources, patient);
         patientAddedToBundle = true;
       }
 
-      bundle.setId(patient.getId());
+      var latestPathologieByTumor = latestPathologieByTumor(meldungen);
 
       var isFirstMeldung = true;
       for (var meldung : meldungen) {
@@ -315,7 +302,11 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
         // is known
         var condition =
             conditionMapper.map(
-                meldung, patientReference, obds.getMeldedatum(), obdsPatient.getPatientID());
+                meldung,
+                patientReference,
+                obds.getMeldedatum(),
+                obdsPatient.getPatientID(),
+                latestPathologieByTumor.get(meldung.getTumorzuordnung().getTumorID()));
         resourcesMappedFromMeldung.add(condition);
 
         var primaryConditionReference = ReferenceUtils.createReferenceTo(condition);
@@ -324,13 +315,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
         if (meldung.getDiagnose() != null) {
           var resources =
-              mapDiagnose(
-                  meldung.getDiagnose(),
-                  meldung,
-                  obdsPatient.getPatientID(),
-                  condition,
-                  obds.getMeldedatum(),
-                  context);
+              mapDiagnose(meldung.getDiagnose(), meldung, condition, obds.getMeldedatum(), context);
           resourcesMappedFromMeldung.addAll(resources);
         }
 
@@ -375,11 +360,17 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
         if (meldung.getTumorkonferenz() != null) {
           var tumorkonferenz = meldung.getTumorkonferenz();
           var carePlan =
-              tumorkonferenzMapper.map(tumorkonferenz, patientReference, primaryConditionReference);
+              tumorkonferenzMapper.map(
+                  tumorkonferenz,
+                  patientReference,
+                  primaryConditionReference,
+                  meldung.getMeldungID());
           resourcesMappedFromMeldung.add(carePlan);
         }
 
-        addToBundle(bundle, resourcesMappedFromMeldung);
+        for (var resource : resourcesMappedFromMeldung) {
+          addResource(bundleResources, resource);
+        }
 
         if (this.createProvenanceResources) {
           // the items in resourcesMappedFromMeldung are processed in the same order that
@@ -398,12 +389,29 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
         isFirstMeldung = false;
       }
 
-      results.add(new BundleMapperResult(bundle, List.copyOf(bundleProvenances)));
+      results.add(
+          new BundleMapperResult(
+              buildBundle(patient.getId(), bundleResources.values()),
+              List.copyOf(bundleProvenances)));
       // only remove our own keys, the caller may have set others, e.g. the file name
       MDC.remove("meldungId");
       MDC.remove("tumorId");
     }
     return results;
+  }
+
+  /**
+   * Every Meldung creates the Condition of its tumor and the one processed last wins, so a Meldung
+   * after a Pathologie would otherwise drop what only the Pathologie knows about the tumor.
+   */
+  private static Map<String, PathologieTyp> latestPathologieByTumor(List<Meldung> meldungen) {
+    var latest = new HashMap<String, PathologieTyp>();
+    for (var meldung : meldungen) {
+      if (meldung.getPathologie() != null) {
+        latest.put(meldung.getTumorzuordnung().getTumorID(), meldung.getPathologie());
+      }
+    }
+    return latest;
   }
 
   private static List<Meldung> sortMeldungen(List<Meldung> meldungen) {
@@ -442,7 +450,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     // Meldungen are ordered in a way such that the Meldungen with the Diagnose
     // element present are always the last ones in the list, thus overriding
     // any incomplete resources that were constructed from just the Tumorzuordung
-    // Overriding happens based on the Resource ID in `addToBundle`.
+    // Overriding happens based on the Resource ID in `addResource`.
     // this pushes meldungen where the getDiagnose() != null to the end
     // Note: it's important to have this Diagnose sorting at the very end of this
     // method,
@@ -540,7 +548,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
             allgemein, context.patient(), context.condition(), context.meldungId()));
   }
 
-  /** Maps the WeitereKlassifikation resources shared by Diagnose, Verlauf and Pathologie. */
+  /** Maps the WeitereKlassifikation resources shared by Diagnose, Verlauf, OP and Pathologie. */
   private void mapWeitereKlassifikationen(
       @Nullable MengeWeitereKlassifikationTyp menge,
       MeldungContext context,
@@ -627,7 +635,8 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
               context.patient(),
               context.condition(),
               effective,
-              op));
+              op,
+              specimen));
     }
 
     if (modules.darm() != null) {
@@ -666,7 +675,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
   private List<Resource> mapDiagnose(
       DiagnoseTyp diagnose,
       Meldung meldung,
-      String patientId,
       Condition primaryCondition,
       XMLGregorianCalendar meldedatum,
       MeldungContext context) {
@@ -715,28 +723,13 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
     mapWeitereKlassifikationen(diagnose.getMengeWeitereKlassifikation(), context, mappedResources);
 
-    var evidenzReferenceList =
-        mappedResources.stream()
-            .filter(r -> r instanceof Observation || r instanceof DiagnosticReport)
-            .map(ReferenceUtils::createReferenceTo)
-            .toList();
-
-    var evidenzListe =
-        erstdiagnoseEvidenzListMapper.map(
-            patientId,
-            meldung.getTumorzuordnung().getTumorID(),
-            context.patient(),
-            evidenzReferenceList);
-
     // It's not ideal to modify the Condition resource after it's creation in the
     // mapper.
-    primaryCondition.addEvidence().addDetail(ReferenceUtils.createReferenceTo(evidenzListe));
+    mappedResources.stream()
+        .filter(r -> r instanceof Observation || r instanceof DiagnosticReport)
+        .map(ReferenceUtils::createReferenceTo)
+        .forEach(reference -> primaryCondition.addEvidence().addDetail(reference));
 
-    mappedResources.add(evidenzListe);
-
-    // we map these after the evidenz list since it may only contain
-    // Observation/DiagnosticReport
-    // resources.
     if (diagnose.getMengeFruehereTumorerkrankung() != null) {
       var fruehereTumorErkrankungen =
           fruehereTumorErkrankungenMapper.map(
@@ -825,9 +818,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
               syst, context.patient(), procedureReference, context.condition());
       for (var mapResults : results) {
         mappedResources.add(mapResults.medicationStatement());
-        if (mapResults.medication().isPresent()) {
-          mappedResources.add(mapResults.medication().get());
-        }
+        mappedResources.add(mapResults.medication());
       }
     }
 
@@ -867,7 +858,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
                 st.getNebenwirkungen(),
                 context.patient(),
                 ReferenceUtils.createReferenceTo(primaryProcedure.get()),
-                st.getSTID()));
+                // the AdverseEvents of ST and SYST share an identifier system, so without the
+                // prefix, those of an ST and a SYST with the same ID would overwrite each other
+                "strahlentherapie-" + st.getSTID()));
       } else {
         LOG.error("Unable to find the primary ST procedure");
       }
@@ -907,6 +900,8 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
         context,
         mappedResources);
 
+    mapWeitereKlassifikationen(op.getMengeWeitereKlassifikation(), context, mappedResources);
+
     return mappedResources;
   }
 
@@ -933,15 +928,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
         context,
         mappedResources);
 
-    if (pathologie.getModulProstata() != null) {
-      mappedResources.addAll(
-          modulProstataMapper.map(
-              pathologie.getModulProstata(),
-              context.meldungId(),
-              context.patient(),
-              context.condition()));
-    }
-
     // the Pathologie section has no date of its own; the histology date is the closest
     var effective =
         Optional.ofNullable(pathologie.getHistologie())
@@ -950,7 +936,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
     mapModules(
         new Modules(
-            null,
+            pathologie.getModulProstata(),
             pathologie.getModulDarm(),
             pathologie.getModulMamma(),
             pathologie.getModulMalignesMelanom()),
@@ -973,14 +959,17 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
     return mappedResources;
   }
 
-  private Bundle addToBundle(Bundle bundle, List<? extends Resource> resources) {
-    for (var resource : resources) {
-      addToBundle(bundle, resource);
+  private Bundle buildBundle(String id, Collection<Resource> resources) {
+    var builder = new TransactionBuilder().withId(id).addEntries(resources);
+    // the builder would turn an empty base into a leading slash
+    if (StringUtils.hasText(fullUrlBase)) {
+      builder.withFullUrlBase(fullUrlBase);
     }
-    return bundle;
+    return builder.build();
   }
 
-  private Bundle addToBundle(Bundle bundle, Resource resource) {
+  /** Adds the resource. If there already is one with the same URL, it's replaced. */
+  private void addResource(Map<String, Resource> resources, Resource resource) {
     // add meta.source to all bundle entries if metaSource is not empty
     // XXX: we moved this here so the meta.source is always set before the diff is
     // ran.
@@ -990,22 +979,14 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       resource.getMeta().setSource(metaSource);
     }
 
-    var url = String.format("%s/%s", resource.getResourceType(), resource.getIdBase());
-    // if a resource entry already exists, it will be replaced.
+    var url = ReferenceUtils.createReferenceTo(resource).getReference();
+    // if a resource already exists, it will be replaced.
     // this should only be necessary for the Condition resource,
     // which can be created from the TumorzuordnungTyp present in all kinds of
     // Meldungen.
-    var duplicateEntries =
-        bundle.getEntry().stream().filter(entry -> entry.getFullUrl().equals(url)).toList();
+    var existingResource = resources.put(url, resource);
 
-    if (duplicateEntries.size() > 1) {
-      throw new IllegalStateException(
-          "More than one duplicate entry found in bundle matching URL: " + url);
-    }
-
-    if (!duplicateEntries.isEmpty()) {
-      var duplicateEntry = duplicateEntries.getFirst();
-      var existingResource = duplicateEntry.getResource();
+    if (existingResource != null) {
       if (existingResource.getResourceType() == ResourceType.Condition) {
         LOG.debug(
             "Overwriting duplicate entry in bundle with URL {} and profile {}. "
@@ -1053,17 +1034,6 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
               resource.getMeta().getProfile().stream().map(p -> p.getValue()).toList());
         }
       }
-
-      duplicateEntry.setResource(resource);
-    } else {
-      bundle
-          .addEntry()
-          .setFullUrl(url)
-          .setResource(resource)
-          .getRequest()
-          .setMethod(HTTPVerb.PUT)
-          .setUrl(url);
     }
-    return bundle;
   }
 }

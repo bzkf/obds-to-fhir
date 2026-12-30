@@ -16,32 +16,46 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
 
 env:
-  # ProvenanceMapperTest:
-  # error: Instance failed constraint ref-1 "SHALL have a contained resource if a local reference is provided"
-  # error: Instance failed constraint ref-1 "SHALL have a contained resource if a local reference is provided"
-  # seems like a false positive since the sample at <http://hl7.org/fhir/R4B/provenance-example-biocompute-object.json.html>
-  # does the same.
-  # ModulMalignesMelanomMapperTest:
-  # error: Instance failed constraint mii-onko-melanom-sicherheitsabstand-1 "Entweder muss valueQuantity oder dataAbsentReason vorhanden sein"
-  # the invariant's expression is `valueQuantity.exists() or dataAbsentReason.exists()`, but FHIRPath labels a
-  # choice element by its name without the [x] suffix (<https://hl7.org/fhir/R4/fhirpath.html>, "Polymorphism in
-  # FHIR"), so every Observation that carries a measured margin fails it and only the dataAbsentReason case passes.
-  # Remove once the IG corrects the expression, see
-  # <https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/issues/341>.
+  # The package cache of Firely Terminal. The location used by the Java validator can't be changed, it
+  # always uses /root/.fhir/packages, as do the packages shipped with the image. Use the same one for
+  # all of them, so each package is only downloaded once.
+  FHIR_PACKAGE_CACHE: /root/.fhir/packages
+  # the same for the records validator, which otherwise uses $HOME/.fhir/packages
+  FHIR_PACKAGE_CACHE_PATH: /root/.fhir/packages
+
+  # the records validator action installs the latest version from npm by default
+  # renovate: datasource=npm depName=@records-fhir/validator
+  RECORDS_VALIDATOR_VERSION: 0.17.1
+
+  # ModulProstataMapperTest:
+  # error: Instance count is 2, which is not within the specified cardinality of 1..1 (for slice Diagnose)
+  # error: Instance count is 0, which is not within the specified cardinality of 1..1 (for slice Operation)
+  # mii-pr-onko-prostate-clavien-dindo slices Observation.focus using a resolve()-based
+  # profile discriminator, which requires the referenced Condition/Procedure to actually be
+  # resolvable. These snapshots validate a single extracted Observation outside of any Bundle,
+  # so the reference can never resolve and the validator misclassifies both focus entries into
+  # the first slice. Confirmed as a false positive: the same resource validates cleanly once it
+  # is inside its Bundle with a resolvable (absolute) Bundle.entry.fullUrl, which is what
+  # actually gets validated by the validate-bundles job.
+  #
+  # PatientMapperTest, TumorkonferenzMapperTest:
+  # error: Failed to convert ElementDefinition at Patient.address:Strassenanschrift.country...
+  # error: ... discriminator path 'reference.resolve()' leads to multiple ElementDefinitions
+  # Firely Terminal 5 is unable to load the KDS 2027 Patient and Therapieplan profiles, so these
+  # resources aren't validated here at all. The Java validator in the validate-bundles job supports
+  # the profiles and validates the Patient and CarePlan resources in the bundles.
   MAPPERS_TO_IGNORE_VALIDATION_ERRORS: |
     [
-      "TumorKonferenzMapperTest",
-      "ModulProstataMapperTest",
-      "SystemischeTherapieMedicationStatementMapperTest",
-      "ProvenanceMapperTest",
-      "ModulMalignesMelanomMapperTest"
+      "TumorkonferenzMapperTest",
+      "PatientMapperTest",
+      "ModulProstataMapperTest"
     ]
 
 jobs:
   extract-mapper-names:
     name: extract mapper names
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.1@sha256:77825ffad88656e5c07df8e6b62866f0473cacfed61a25f953d431c5ec47de72
+    container: ghcr.io/miracum/ig-build-tools:v2.6.3@sha256:f1441a9948056d7b7059368942f398a0b1c1886813c1e549d8a5bf31c3c44541
     outputs:
       mapper-names: ${{ steps.extract.outputs.mapper-names }}
     steps:
@@ -65,23 +79,29 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            /github/home/.fhir/packages
+            /root/.fhir/packages
             fhirpkg.lock.json
           key: fhir-packages-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
-      # Firely Terminal 4 exits non-zero on the dependency cycle between hl7.terminology.r4 and
-      # hl7.fhir.uv.extensions.r4 (CircularReference, OutOfRange), even though the packages get
-      # installed. Its exit code is ignored, but the step fails if a direct dependency is missing:
-      # the other jobs only restore the cache, so an incomplete restore must not be saved to it.
+      # package.json includes hl7.fhir.r4.expansions because Firely Terminal 5 resolves unversioned
+      # references to the latest version in scope: the R4 ValueSets would use the R5 CodeSystems from
+      # hl7.fhir.uv.xver-r5.r4, which e.g. lack the MedicationStatement.status "active". The already
+      # expanded ValueSets avoid that lookup.
+      # See <https://github.com/FirelyTeam/firely-validator-api/issues/756>
+      #
+      # Firely Terminal 5 exits non-zero because the BfArM ZTS packages that kerndatensatz.base
+      # depends on aren't in the default registry, even though the others get installed. Its exit
+      # code is ignored, but the step fails if a direct dependency is missing: the other jobs only
+      # restore the cache, so an incomplete restore must not be saved to it.
       - name: Restore FHIR package dependencies
         if: ${{ steps.fhir-package-cache.outputs.cache-hit != 'true' }}
         run: |
           fhir cache location --path
           fhir cache list
-          fhir restore || echo "::warning::fhir restore exited with code $?, checking the installed packages"
           PACKAGES_DIR=$(fhir cache location --path)
+          fhir restore || echo "::warning::fhir restore exited with code $?, checking the installed packages"
           jq -r '.dependencies | to_entries[] | "\(.key)#\(.value)"' package.json | while read -r package; do
             if [ ! -d "$PACKAGES_DIR/$package" ]; then
               echo "::error::FHIR package $package is missing after fhir restore"
@@ -93,7 +113,7 @@ jobs:
   validate-fhir-resource:
     name: validate fhir resources
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.1@sha256:77825ffad88656e5c07df8e6b62866f0473cacfed61a25f953d431c5ec47de72
+    container: ghcr.io/miracum/ig-build-tools:v2.6.3@sha256:f1441a9948056d7b7059368942f398a0b1c1886813c1e549d8a5bf31c3c44541
     needs:
       - extract-mapper-names
     strategy:
@@ -117,14 +137,14 @@ jobs:
       - name: Configure fhir cli
         run: |
           fhir config inflate All
-          fhir config validator Advanced
+          fhir config validate firely
 
       - name: Cache FHIR packages
         id: fhir-package-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            /github/home/.fhir/packages
+            /root/.fhir/packages
             fhirpkg.lock.json
           key: fhir-packages-${{ hashFiles('package.json') }}
           restore-keys: |
@@ -140,12 +160,12 @@ jobs:
           echo "Validating files for mapper: ${MAPPER_NAME}"
           find mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ -maxdepth 1 -type f \
             -name "${MAPPER_NAME}*.fhir.json" -print0 | \
-            xargs -0 -I {} sh -c 'echo "  Validating: {}" && fhir validate --verbose --fail "{}"'
+            xargs -0 -I {} sh -c 'echo "  Validating: {}" && fhir validate --verbose "{}" --fail-on error'
 
   validate-bundles:
     name: validate bundles
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.1@sha256:77825ffad88656e5c07df8e6b62866f0473cacfed61a25f953d431c5ec47de72
+    container: ghcr.io/miracum/ig-build-tools:v2.6.3@sha256:f1441a9948056d7b7059368942f398a0b1c1886813c1e549d8a5bf31c3c44541
     needs:
       - extract-mapper-names
     steps:
@@ -162,44 +182,99 @@ jobs:
       - name: Configure fhir cli
         run: |
           fhir config inflate All
-          fhir config validator Advanced
+          fhir config validate firely
 
-      - name: Cache FHIR packages
+      - name: Restore cached FHIR packages
         id: fhir-package-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            /github/home/.fhir/packages
+            /root/.fhir/packages
             fhirpkg.lock.json
           key: fhir-packages-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
-      # informational only for now, evaluated alongside the .NET (Firely) validator below
-      # before switching over. Does not gate the build yet.
+      # de.medizininformatikinitiative.kerndatensatz.base#2027.0.0 depends on these packages, which
+      # are only published on the BfArM terminology server (ZTS). Unlike Firely Terminal, the Java
+      # validator aborts on unresolvable dependencies, so install them to the package cache.
+      # Requesting the token accepts the BfArM download conditions, see
+      # https://terminologien.bfarm.de. The package contents must not be redistributed: don't add
+      # them to a build artifact or the GitHub Actions cache, which this job therefore only restores.
+      - name: Install FHIR packages from the BfArM ZTS for the Java validator
+        id: zts-packages
+        continue-on-error: true
+        env:
+          ZTS_URL: https://terminologien.bfarm.de
+          ZTS_PACKAGES: >-
+            kbv.all.terminology.allergyintolerance#1.0.0
+            bfarm.terminologien.icdo3#2019.0.0
+        run: |
+          BODY=$(jq -cn --arg packages "$ZTS_PACKAGES" \
+            '{packages: ($packages | split(" ") | map(split("#")[0]))}')
+          TOKEN=$(curl -fsS --retry 3 -X POST -H "Content-Type: application/json" -d "$BODY" \
+            "$ZTS_URL/api/generate-token" | jq -er .token)
+          echo "::add-mask::$TOKEN"
+
+          for package in $ZTS_PACKAGES; do
+            dir="/root/.fhir/packages/$package"
+            curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" -o /tmp/package.tgz \
+              "$ZTS_URL/packages/${package%#*}/${package#*#}"
+            mkdir -p "$dir"
+            tar -xzf /tmp/package.tgz -C "$dir"
+            jq -er '"installed \(.name)#\(.version)"' "$dir/package/package.json"
+          done
+
+      # The findings are informational only for now, evaluated alongside the .NET (Firely) validator
+      # below before switching over, so they don't gate the build yet. The step does fail if the
+      # validator didn't produce a report, i.e. if nothing was validated at all. It's skipped if the
+      # ZTS is unavailable. All ICD-O-3 codes are reported, as is any reference to a resource using
+      # one: the KDS requires the versions 2003, 2014 or 2019, but the code system in the ZTS package
+      # has the version 3.2.
       # validates all bundles in a single validator_cli.jar invocation (one shared FHIR
       # context load instead of one per file) and produces one combined HTML report.
       - name: Validate bundles (Java validator)
-        continue-on-error: true
+        id: java-validator
+        if: ${{ steps.zts-packages.outcome == 'success' }}
         run: |
           # derives the -version/-ig args for the Java validator (validator_cli.jar) directly
           # from package.json, so it stays in sync with whatever packages are declared there.
+          # hl7.fhir.r4.expansions is only needed by Firely Terminal, this validator can't load it as an IG.
           VALIDATOR_ARGS=$(jq -r '
             (["-version", .fhirVersions[0], "-tx", "n/a"]) as $base |
-            ( .dependencies | to_entries | map(select(.key != "hl7.fhir.r4.core")) | map(["-ig", (.key + "#" + .value)]) | add // [] ) as $igs |
+            ( .dependencies | to_entries | map(select(.key | IN("hl7.fhir.r4.core", "hl7.fhir.r4.expansions") | not)) | map(["-ig", (.key + "#" + .value)]) | add // [] ) as $igs |
             ($base + $igs) | join(" ")
           ' package.json)
           echo "Derived validator args: $VALIDATOR_ARGS"
+          EXIT_CODE=0
           # shellcheck disable=SC2086 # VALIDATOR_ARGS must word-split into separate flags
           java -jar /usr/local/bin/validator_cli.jar \
             mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperTest/*.fhir.json \
-            $VALIDATOR_ARGS -html-output=java-validator-bundles-report.html
+            $VALIDATOR_ARGS -html-output=java-validator-bundles-report.html || EXIT_CODE=$?
+
+          if [ ! -s java-validator-bundles-report.html ]; then
+            echo "::error::The Java validator exited with code $EXIT_CODE without producing a report"
+            exit 1
+          fi
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::warning::The Java validator found errors, see the java-validator-bundles-report artifact"
+          fi
 
       - name: Upload Java validator bundle report
+        if: ${{ steps.java-validator.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: java-validator-bundles-report
           path: java-validator-bundles-report.html
+
+      - name: Validate bundles (records validator)
+        uses: medvertical/records-fhir-validator@e7fc92635c1703e72bdde7cec80501bda86f67ef # v0.17.1
+        with:
+          paths: |
+            mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperTest/*.fhir.json
+          fhir-version: R4
+          fail-on: none
+          validator-version: ${{ env.RECORDS_VALIDATOR_VERSION }}
 
       - name: Validate bundles
         continue-on-error: true
@@ -208,4 +283,4 @@ jobs:
           fhir cache list
           find mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperTest/ -type f \
             -name "*.fhir.json" -print0 | \
-            xargs -0 -I {} sh -c 'echo "\n\n\nValidating: {}" && fhir validate --verbose --fail "{}"'
+            xargs -0 -I {} sh -c 'echo "\n\n\nValidating: {}" && fhir validate --verbose "{}" --fail-on error'
