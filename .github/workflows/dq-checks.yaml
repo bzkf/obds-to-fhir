@@ -38,6 +38,7 @@ jobs:
       build-context: dq/
       enable-build-test-layer: false
       enable-upload-test-image: false
+      free-disk-space: false
       image: "ghcr.io/${{ github.repository }}-dq-checks"
 
   run-dq-checks:
