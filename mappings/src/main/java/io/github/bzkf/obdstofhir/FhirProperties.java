@@ -11,7 +11,13 @@ import org.springframework.context.annotation.Configuration;
 @EqualsAndHashCode(callSuper = false)
 public class FhirProperties extends io.github.dizuker.tofhir.config.ToFhirProperties {
   private FhirExtensions extensions;
-  private FhirSystems systems;
+  private FhirSystems systems = new FhirSystems();
+
+  // the system URLs to-fhir knows are inherited, only the application-specific ones are added
+  @Override
+  public FhirSystems systems() {
+    return systems;
+  }
 
   // the codings and their versions default to the ones from to-fhir
   public Codings getCodings() {
@@ -96,23 +102,13 @@ public class FhirProperties extends io.github.dizuker.tofhir.config.ToFhirProper
   }
 
   @Data
-  public static class FhirSystems {
+  @EqualsAndHashCode(callSuper = false)
+  public static class FhirSystems extends Systems {
     private FhirIdentifierSystems identifiers;
 
     private String diagnosticServiceSection;
-    private String v3DataOperation;
-    private String v3ParticipationType;
-    private String provenanceParticipantType;
-    private String identifierType;
-    private String v3ObservationValue;
     private String icdo3Morphologie;
-    private String icd10gm;
     private String icd10who;
-    private String ops;
-    private String ucum;
-    private String conditionVerStatus;
-    private String observationCategory;
-    private String meddra;
     private String genderAmtlichDe;
     private String seitenlokalisation;
     private String radelement;

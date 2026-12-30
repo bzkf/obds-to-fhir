@@ -84,6 +84,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -145,6 +152,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -218,6 +232,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -297,6 +318,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -377,6 +405,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -456,6 +491,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -491,10 +533,10 @@
       "url": "Procedure/10ff7d27d5316c43b790c12089a7cd1c657bebf32a33894f470a0e09350fdef8"
     }
   }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/e528506357bb34cee8abf44c115d2a52b8ddc1bf2cba72f8102b4283cffb3fd3",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/b2c2c1e3d0e091f8f92634c2073322d91583c6ca132e13bd0dfd0ec63deae439",
     "resource": {
       "resourceType": "AdverseEvent",
-      "id": "e528506357bb34cee8abf44c115d2a52b8ddc1bf2cba72f8102b4283cffb3fd3",
+      "id": "b2c2c1e3d0e091f8f92634c2073322d91583c6ca132e13bd0dfd0ec63deae439",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event" ]
       },
@@ -510,7 +552,7 @@
       } ],
       "identifier": {
         "system": "https://bzkf.github.io/obds-to-fhir/identifiers/nebenwirkung-adverse-event-id",
-        "value": "mii-pr-onko-nebenwirkung-45900-0"
+        "value": "mii-pr-onko-nebenwirkung-strahlentherapie-45900-0"
       },
       "actuality": "actual",
       "event": {
@@ -523,6 +565,13 @@
       "subject": {
         "reference": "Patient/6d5d660ab62ed4f79df30257578c3a98eda74f14c6499270e0d2c3c92a5c2dfc",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "1055555999"
         }
@@ -542,7 +591,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "AdverseEvent/e528506357bb34cee8abf44c115d2a52b8ddc1bf2cba72f8102b4283cffb3fd3"
+      "url": "AdverseEvent/b2c2c1e3d0e091f8f92634c2073322d91583c6ca132e13bd0dfd0ec63deae439"
     }
   } ]
 }

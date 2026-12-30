@@ -11,6 +11,7 @@ import ca.uhn.fhir.rest.server.exceptions.InternalErrorException;
 import ca.uhn.fhir.rest.server.exceptions.ResourceNotFoundException;
 import ca.uhn.fhir.rest.server.exceptions.ResourceVersionConflictException;
 import de.basisdatensatz.obds.v3.OBDS;
+import hl7.terminology.r4.Terminology.CodeSystems.IdentifierType;
 import io.github.bzkf.obdstofhir.config.FhirServerConfig;
 import io.github.bzkf.obdstofhir.config.RecordIdDbConfig;
 import io.github.bzkf.obdstofhir.model.PatientLookupResult;
@@ -104,12 +105,7 @@ public class PatientReferenceGenerator {
     this.fhirProperties = fhirProperties;
     this.patientIdPrefix = patientIdPrefix;
 
-    mrnType = new CodeableConcept();
-    mrnType
-        .addCoding()
-        .setSystem(fhirProperties.getSystems().getIdentifierType())
-        .setCode("MR")
-        .setDisplay("Medical record number");
+    mrnType = new CodeableConcept(IdentifierType.MR.coding());
 
     fhirServerConfig.ifPresent(cfg -> {
       var fhirClient = createFhirClient(cfg);

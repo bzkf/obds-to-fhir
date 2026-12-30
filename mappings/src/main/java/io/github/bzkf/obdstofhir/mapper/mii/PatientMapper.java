@@ -4,6 +4,7 @@ import de.basisdatensatz.obds.v3.OBDS;
 import de.basisdatensatz.obds.v3.OBDS.MengePatient.Patient.MengeMeldung.Meldung;
 import de.basisdatensatz.obds.v3.PatientenStammdatenMelderTyp;
 import de.medizininformatikinitiative.kerndatensatz.base.Base;
+import hl7.terminology.r4.Terminology.CodeSystems.IdentifierType;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
@@ -12,6 +13,7 @@ import java.time.LocalDate;
 import java.util.*;
 import org.hl7.fhir.instance.model.api.IIdType;
 import org.hl7.fhir.r4.model.*;
+import org.hl7.fhir.r4.model.codesystems.V3ObservationValue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -58,19 +60,12 @@ public class PatientMapper extends ObdsToFhirMapper {
       throw new IllegalArgumentException("Patient ID is unset.");
     }
 
-    // TODO: this could be placed inside the application.yaml as well
-    // and mapped to the fhir props
-    var mrTypeConcept = new CodeableConcept();
+    var mrTypeConcept = new CodeableConcept(IdentifierType.MR.coding());
     mrTypeConcept
         .addCoding()
-        .setSystem(fhirProperties.getSystems().getIdentifierType())
-        .setCode("MR")
-        .setDisplay("Medical record number");
-    mrTypeConcept
-        .addCoding()
-        .setSystem(fhirProperties.getSystems().getV3ObservationValue())
-        .setCode("PSEUDED")
-        .setDisplay("pseudonymized");
+        .setSystem(V3ObservationValue.PSEUDED.getSystem())
+        .setCode(V3ObservationValue.PSEUDED.toCode())
+        .setDisplay(V3ObservationValue.PSEUDED.getDisplay());
 
     var identifier =
         new Identifier()

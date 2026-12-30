@@ -46,6 +46,7 @@ import org.hl7.fhir.r4.model.Patient;
 import org.hl7.fhir.r4.model.Procedure;
 import org.hl7.fhir.r4.model.ResourceType;
 import org.hl7.fhir.r4.model.Specimen;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -60,6 +61,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.kafka.support.serializer.JacksonJsonSerde;
 import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
+import org.springframework.test.context.TestPropertySource;
 
 @SpringBootTest(
     classes = {
@@ -581,5 +583,78 @@ class Obdsv3ProcessorTest extends MapperTest {
         .as("one Procedure per SYST_ID, the behandlungsende overriding the behandlungsbeginn")
         .hasSize(2)
         .allSatisfy(p -> assertThat(p.getStatus()).isEqualTo(Procedure.ProcedureStatus.COMPLETED));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    // same Meldedatum: the higher export ID is the newer one
+    "1, 2024-06-30, 2, 2024-06-30",
+    "2, 2024-06-30, 3, 2024-06-30",
+    "9, 2024-06-30, 10, 2024-06-30",
+    "15, 2024-06-30, 16, 2024-06-30",
+    "1000, 2024-06-30, 1001, 2024-06-30",
+    // the Meldedatum takes precedence over the export ID
+    "2, 2020-01-01, 1, 2024-06-30",
+    "16, 2020-01-01, 15, 2024-06-30",
+    "17, 2020-01-01, 16, 2024-06-30",
+  })
+  void process_withSameVersionExportedTwice_shouldKeepTheLatestExport(
+      String olderId, String olderMeldedatum, String newerId, String newerMeldedatum)
+      throws IOException, DatatypeConfigurationException {
+    var older = buildTumorkonferenzExport(olderId, olderMeldedatum, "11111", "praeth");
+    var newer = buildTumorkonferenzExport(newerId, newerMeldedatum, "22222", "postop");
+    for (var export : List.of(older, newer)) {
+      var patient = export.getObds().getMengePatient().getPatient().getFirst();
+      patient.getMengeMeldung().getMeldung().getFirst().setMeldungID("same-meldung");
+    }
+
+    // the older one arriving last must not make a difference
+    for (var exports : List.of(List.of(older, newer), List.of(newer, older))) {
+      try (var driver =
+          buildStream(
+              processor.getMeldungExportObdsV3Processor(), INPUT_TOPIC_NAME, OUTPUT_TOPIC_NAME)) {
+        var inputTopic =
+            driver.createInputTopic(
+                INPUT_TOPIC_NAME, new StringSerializer(), new JacksonJsonSerializer<>());
+        var outputTopic =
+            driver.createOutputTopic(
+                OUTPUT_TOPIC_NAME, new StringDeserializer(), new KafkaFhirDeserializer());
+
+        exports.forEach(export -> inputTopic.pipeInput(export.getId(), export));
+
+        var bundle = (Bundle) outputTopic.readValuesToList().getLast();
+        var patient = BundleUtil.toListOfResourcesOfType(ctx, bundle, Patient.class).getFirst();
+        assertThat(patient.getAddressFirstRep().getPostalCode()).isEqualTo("22222");
+      }
+    }
+  }
+
+  @Nested
+  @TestPropertySource(properties = "fhir.mappings.create-provenance-resources.enabled=true")
+  class WithProvenance {
+
+    @Autowired private Obdsv3Processor processor;
+
+    @Test
+    void process_shouldKeyEachProvenanceByItsId() throws IOException {
+      try (var driver =
+          buildStream(
+              processor.getMeldungExportObdsV3Processor(), INPUT_TOPIC_NAME, OUTPUT_TOPIC_NAME)) {
+        var inputTopic =
+            driver.createInputTopic(
+                INPUT_TOPIC_NAME, new StringSerializer(), new JacksonJsonSerializer<>());
+        var provenanceTopic =
+            driver.createOutputTopic(
+                "fhir.obds.provenance", new StringDeserializer(), new KafkaFhirDeserializer());
+
+        pipeInput(inputTopic, "key1", "Testpatient_1.xml", obdsResources, "123", 1);
+
+        var records = provenanceTopic.readKeyValuesToList();
+        assertThat(records)
+            .hasSizeGreaterThan(1)
+            .allSatisfy(r -> assertThat(r.key).isEqualTo(r.value.getIdElement().getIdPart()));
+        assertThat(records).extracting(r -> r.key).doesNotHaveDuplicates();
+      }
+    }
   }
 }

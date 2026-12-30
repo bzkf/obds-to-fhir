@@ -20,11 +20,13 @@
     "coding": [ {
       "system": "http://loinc.org",
       "version": "2.83",
-      "code": "92832-5"
+      "code": "92832-5",
+      "display": "Sentinel lymph nodes with metastasis [#] in Cancer specimen"
     }, {
       "system": "http://snomed.info/sct",
       "version": "http://snomed.info/sct/11000274103/version/20261115",
-      "code": "1264491009"
+      "code": "1264491009",
+      "display": "Number of sentinel lymph nodes containing metastatic neoplasm in excised specimen (observable entity)"
     } ]
   },
   "subject": {

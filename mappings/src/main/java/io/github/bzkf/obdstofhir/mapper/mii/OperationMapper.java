@@ -6,6 +6,7 @@ import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.dizuker.tofhir.FhirExtensions.DataAbsentReason;
+import io.github.dizuker.tofhir.ReferenceUtils;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -112,7 +113,7 @@ public class OperationMapper extends ObdsToFhirMapper {
 
       MDC.remove("opsCode");
 
-      procedure.addPartOf(new Reference("Procedure/" + parentProcedure.getId()));
+      procedure.addPartOf(ReferenceUtils.createReferenceTo(parentProcedure));
       // add procedure to procedure list here
       procedureList.add(procedure);
     }
@@ -171,7 +172,7 @@ public class OperationMapper extends ObdsToFhirMapper {
 
   /** CodingOPS doesn't allow the oBDS side suffix in the code, it belongs in an extension. */
   private Coding createOpsCoding(String opsCode) {
-    var coding = new Coding().setSystem(fhirProperties.getSystems().getOps());
+    var coding = fhirProperties.getCodings().ops();
 
     var matcher = OPS_WITH_SEITENLOKALISATION.matcher(opsCode);
     if (!matcher.matches()) {

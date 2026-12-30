@@ -27,13 +27,15 @@
   "valueCodeableConcept": {
     "coding": [ {
       "system": "https://www.uicc.org/resources/tnm",
-      "code": "VX"
+      "code": "VX",
+      "display": "VX"
     } ]
   },
   "method": {
     "coding": [ {
       "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-      "code": "8"
+      "code": "8",
+      "display": "8. Auflage"
     } ]
   }
 }

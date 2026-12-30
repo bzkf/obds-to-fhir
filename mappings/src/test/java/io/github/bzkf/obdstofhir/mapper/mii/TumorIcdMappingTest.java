@@ -84,7 +84,7 @@ class TumorIcdMappingTest extends MapperTest {
           .isNotSameAs(earlier.getCode().getCoding().get(i));
     }
     Coding gm = primary.getCode().getCodingFirstRep();
-    assertThat(gm.getSystem()).isEqualTo(fhirProperties.getSystems().getIcd10gm());
+    assertThat(gm.getSystem()).isEqualTo(fhirProperties.getSystems().icd10gm());
     if (catalog.equals("GM")) {
       assertThat(gm.getCode()).isEqualTo("C43.7");
       assertThat(gm.getVersion()).isEqualTo(expectedYear);

@@ -51,8 +51,10 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
           createObservation(
               identifierValueBase + "-befallen",
               Onkologie.Profiles.miiPrOnkoAnzahlBefalleneLymphknoten(),
-              "21893-3",
-              "443527007",
+              loinc("21893-3", "Regional lymph nodes positive [#] Specimen"),
+              snomed(
+                  "443527007",
+                  "Number of lymph nodes containing metastatic neoplasm in excised specimen (observable entity)"),
               effectiveDate,
               histologie.getLKBefallen().intValue(),
               patient,
@@ -65,8 +67,10 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
           createObservation(
               identifierValueBase + "-untersucht",
               Onkologie.Profiles.miiPrOnkoAnzahlUntersuchteLymphknoten(),
-              "21894-1",
-              "444025001",
+              loinc("21894-1", "Regional lymph nodes examined [#] Specimen"),
+              snomed(
+                  "444025001",
+                  "Number of lymph nodes examined by microscopy in excised specimen (observable entity)"),
               effectiveDate,
               histologie.getLKUntersucht().intValue(),
               patient,
@@ -79,8 +83,10 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
           createObservation(
               identifierValueBase + "-befallen-sentinel",
               Onkologie.Profiles.miiPrOnkoAnzahlBefalleneSentinelLymphknoten(),
-              "92832-5",
-              "1264491009",
+              loinc("92832-5", "Sentinel lymph nodes with metastasis [#] in Cancer specimen"),
+              snomed(
+                  "1264491009",
+                  "Number of sentinel lymph nodes containing metastatic neoplasm in excised specimen (observable entity)"),
               effectiveDate,
               histologie.getSentinelLKBefallen().intValue(),
               patient,
@@ -93,8 +99,12 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
           createObservation(
               identifierValueBase + "-untersucht-sentinel",
               Onkologie.Profiles.miiPrOnkoAnzahlUntersuchteSentinelLymphknoten(),
-              "85347-3",
-              "444411008",
+              loinc(
+                  "85347-3",
+                  "Sentinel lymph nodes examined [#] in Cancer specimen by Light microscopy"),
+              snomed(
+                  "444411008",
+                  "Number of sentinel lymph nodes examined by microscopy in excised tissue specimen (observable entity)"),
               effectiveDate,
               histologie.getSentinelLKUntersucht().intValue(),
               patient,
@@ -107,8 +117,8 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
   private Observation createObservation(
       String identifierValue,
       String profileUrl,
-      String loincCode,
-      String snomedCode,
+      Coding loincCode,
+      Coding snomedCode,
       Optional<DateTimeType> effectiveDate,
       Integer valueQuantity,
       Reference patientReference,
@@ -131,11 +141,7 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
     observation.addCategory(observationCategory(ObservationCategory.LABORATORY));
 
     // Code
-    var code =
-        new CodeableConcept()
-            .addCoding(fhirProperties.getCodings().loinc().setCode(loincCode))
-            .addCoding(fhirProperties.getCodings().snomed().setCode(snomedCode));
-    observation.setCode(code);
+    observation.setCode(new CodeableConcept().addCoding(loincCode).addCoding(snomedCode));
 
     // Subject
     observation.setSubject(patientReference);
@@ -158,7 +164,7 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
     var quantity =
         new Quantity()
             .setCode("1")
-            .setSystem(fhirProperties.getSystems().getUcum())
+            .setSystem(fhirProperties.getSystems().ucum())
             .setValue(valueQuantity)
             .setUnit("#");
     observation.setValue(quantity);

@@ -69,7 +69,7 @@ public class ModulProstataMapper extends ObdsToFhirMapper {
           new Quantity()
               .setValue(modulProstata.getPSA())
               .setUnit("ng/ml")
-              .setSystem(fhirProperties.getSystems().getUcum())
+              .setSystem(fhirProperties.getSystems().ucum())
               .setCode("ng/mL");
       results.add(
           withLaboratoryCodeAndValue(
@@ -175,7 +175,7 @@ public class ModulProstataMapper extends ObdsToFhirMapper {
     return new Quantity()
         .setValueElement(unknown)
         .setUnit("%")
-        .setSystem(fhirProperties.getSystems().getUcum())
+        .setSystem(fhirProperties.getSystems().ucum())
         .setCode("%");
   }
 

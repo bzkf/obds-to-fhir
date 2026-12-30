@@ -13,6 +13,7 @@ import de.basisdatensatz.obds.v3.ZielgebietTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.ReferenceUtils;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -158,8 +159,7 @@ public class StrahlentherapieMapper extends ObdsToFhirMapper {
     procedure.addExtension(
         Onkologie.Extensions.miiExOnkoStrahlentherapieStellungzurop(stellungZurOp));
 
-    var mainStrahlentherapieProcedureReference =
-        new Reference(procedure.getResourceType().name() + "/" + procedure.getId());
+    var mainStrahlentherapieProcedureReference = ReferenceUtils.createReferenceTo(procedure);
 
     var result = new ArrayList<Procedure>();
 

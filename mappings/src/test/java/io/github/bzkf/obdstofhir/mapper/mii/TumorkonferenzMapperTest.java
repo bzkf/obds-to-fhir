@@ -4,14 +4,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.basisdatensatz.obds.v3.DatumTagOderMonatOderJahrOderNichtGenauTyp.DatumsgenauigkeitTagOderMonatOderJahrOderNichtGenau;
 import de.basisdatensatz.obds.v3.OBDS;
+import de.basisdatensatz.obds.v3.TumorkonferenzTyp;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import java.io.IOException;
 import java.util.Objects;
 import org.hl7.fhir.r4.model.*;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -52,7 +56,7 @@ class TumorkonferenzMapperTest extends MapperTest {
             .orElse(null);
 
     if (tumorMeldung != null) {
-      var carePlan = tmk.map(tumorMeldung, subject, primaerdiagnose);
+      var carePlan = tmk.map(tumorMeldung, subject, primaerdiagnose, "any-meldung");
       verify(carePlan, sourceFile);
     }
   }
@@ -74,7 +78,11 @@ class TumorkonferenzMapperTest extends MapperTest {
         .setDatumsgenauigkeit(DatumsgenauigkeitTagOderMonatOderJahrOderNichtGenau.V);
 
     var created =
-        tmk.map(tumorkonferenz, new Reference("Patient/any"), new Reference("Condition/any"))
+        tmk.map(
+                tumorkonferenz,
+                new Reference("Patient/any"),
+                new Reference("Condition/any"),
+                "any-meldung")
             .getCreatedElement();
 
     assertThat(created.getValue()).isNull();
@@ -84,5 +92,23 @@ class TumorkonferenzMapperTest extends MapperTest {
                 .getValue()
                 .primitiveValue())
         .isEqualTo("unknown");
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", " "})
+  void map_withoutTumorkonferenzId_shouldUseTheMeldungIdAsIdentifier(
+      @Nullable String tumorkonferenzId) {
+    var tumorkonferenz = new TumorkonferenzTyp();
+    tumorkonferenz.setTumorkonferenzID(tumorkonferenzId);
+    tumorkonferenz.setMeldeanlass(TumorkonferenzTyp.Meldeanlass.BEHANDLUNGSBEGINN);
+
+    var first =
+        tmk.map(tumorkonferenz, new Reference("Patient/1"), new Reference("Condition/1"), "m1");
+    var second =
+        tmk.map(tumorkonferenz, new Reference("Patient/2"), new Reference("Condition/2"), "m2");
+
+    assertThat(first.getIdentifierFirstRep().getValue()).isEqualTo("Tumorkonferenz-m1");
+    assertThat(second.getId()).isNotEqualTo(first.getId());
   }
 }

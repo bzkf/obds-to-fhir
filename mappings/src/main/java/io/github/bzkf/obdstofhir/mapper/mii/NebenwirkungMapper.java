@@ -67,7 +67,7 @@ public class NebenwirkungMapper extends ObdsToFhirMapper {
         } else {
           code.addCoding(
               new Coding()
-                  .setSystem(fhirProperties.getSystems().getMeddra())
+                  .setSystem(Onkologie.CodeSystems.meddra())
                   .setCode(nb.getArt().getMedDRACode())
                   .setDisplay(nb.getArt().getBezeichnung()));
         }

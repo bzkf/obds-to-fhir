@@ -20,11 +20,13 @@
     "coding": [ {
       "system": "http://loinc.org",
       "version": "2.83",
-      "code": "21893-3"
+      "code": "21893-3",
+      "display": "Regional lymph nodes positive [#] Specimen"
     }, {
       "system": "http://snomed.info/sct",
       "version": "http://snomed.info/sct/11000274103/version/20261115",
-      "code": "443527007"
+      "code": "443527007",
+      "display": "Number of lymph nodes containing metastatic neoplasm in excised specimen (observable entity)"
     } ]
   },
   "subject": {

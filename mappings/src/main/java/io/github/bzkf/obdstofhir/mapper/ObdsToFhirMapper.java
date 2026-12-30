@@ -61,12 +61,9 @@ public abstract class ObdsToFhirMapper {
    *
    * @param category the category to code, e.g. {@link ObservationCategory#LABORATORY}
    */
-  protected CodeableConcept observationCategory(ObservationCategory category) {
+  protected static CodeableConcept observationCategory(ObservationCategory category) {
     return new CodeableConcept(
-        new Coding(
-            fhirProperties.getSystems().getObservationCategory(),
-            category.toCode(),
-            category.getDisplay()));
+        new Coding(category.getSystem(), category.toCode(), category.getDisplay()));
   }
 
   /**
@@ -147,7 +144,7 @@ public abstract class ObdsToFhirMapper {
     return new Quantity()
         .setValue(value)
         .setUnit(unit)
-        .setSystem(fhirProperties.getSystems().getUcum())
+        .setSystem(fhirProperties.getSystems().ucum())
         .setCode(unit);
   }
 
@@ -215,7 +212,7 @@ public abstract class ObdsToFhirMapper {
       String code, String version, String fieldName, Logger mapperLog) {
     var versionYear = extractIcdVersionYear(version, fieldName, mapperLog);
     var catalog = extractIcdCatalog(version).orElse(Icd10Catalog.GM);
-    var gm = new Coding().setSystem(fhirProperties.getSystems().getIcd10gm());
+    var gm = fhirProperties.getCodings().icd10gm();
     if (catalog == Icd10Catalog.GM) {
       gm.setCode(code);
       gm.setVersionElement(versionYear);

@@ -45,8 +45,9 @@ public class Obdsv3Processor {
   private static final FhirContext ctx = FhirContext.forR4();
 
   /**
-   * Oldest first, by Meldedatum. That's only precise to the day, so the export row ID breaks ties:
-   * it's an incrementing number, and comparing the length first keeps "9" before "10".
+   * Oldest first, by Meldedatum. That's only precise to the day, so the export row ID breaks ties.
+   * This assumes that later exports have a higher ID. Comparing the length first keeps "9" before
+   * "10".
    */
   private static final Comparator<MeldungExportV3> REPORTING_ORDER =
       Comparator.comparing(
@@ -139,6 +140,9 @@ public class Obdsv3Processor {
       if (StringUtils.hasText(provenanceTopic)) {
         resultStream
             .<IBaseResource>flatMapValues(result -> result.provenances())
+            // a patient has one Provenance per Meldung. Keyed by the patient, all but the last one
+            // would be lost when the topic is compacted.
+            .selectKey((key, provenance) -> provenance.getIdElement().getIdPart())
             .to(provenanceTopic, Produced.with(Serdes.String(), new KafkaFhirSerde()));
       }
 
@@ -151,7 +155,9 @@ public class Obdsv3Processor {
 
   /**
    * Filters a list of MeldungExport objects to retain only the latest version of each unique
-   * reporting ID. The latest version is determined by the highest versionsnummer.
+   * reporting ID. The latest version is determined by the highest versionsnummer. The same version
+   * can be exported more than once, in which case the latest one in {@link #REPORTING_ORDER} is
+   * retained.
    *
    * @param meldungExportList The list of MeldungExport objects to process.
    * @return A new MeldungExportList containing only the latest versions.
@@ -173,7 +179,9 @@ public class Obdsv3Processor {
             Collectors.groupingBy(
                 Obdsv3Processor::getReportingIdFromObds,
                 Collectors.collectingAndThen(
-                    Collectors.maxBy(Comparator.comparingInt(MeldungExportV3::getVersionsnummer)),
+                    Collectors.maxBy(
+                        Comparator.comparingInt(MeldungExportV3::getVersionsnummer)
+                            .thenComparing(REPORTING_ORDER)),
                     optionalMeldung -> optionalMeldung.map(List::of).orElse(List.of()))))
         .values()
         .stream()

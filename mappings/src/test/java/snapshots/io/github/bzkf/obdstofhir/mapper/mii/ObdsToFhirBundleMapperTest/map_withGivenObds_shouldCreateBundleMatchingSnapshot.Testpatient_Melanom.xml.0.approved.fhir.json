@@ -65,7 +65,8 @@
       "verificationStatus": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-          "code": "confirmed"
+          "code": "confirmed",
+          "display": "Confirmed"
         }, {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-primaertumor-diagnosesicherung",
           "code": "7",
@@ -105,6 +106,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -166,6 +174,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -237,6 +252,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -288,6 +310,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -332,6 +361,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -375,6 +411,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -425,6 +468,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -468,6 +518,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -506,6 +563,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -549,6 +613,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -608,6 +679,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -655,6 +733,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -699,6 +784,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -742,6 +834,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -786,6 +885,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -823,6 +929,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -928,6 +1041,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -984,6 +1104,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1027,6 +1154,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1083,6 +1217,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1132,6 +1273,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1182,6 +1330,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1225,6 +1380,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1278,7 +1440,8 @@
       "verificationStatus": {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-          "code": "confirmed"
+          "code": "confirmed",
+          "display": "Confirmed"
         }, {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-primaertumor-diagnosesicherung",
           "code": "7",
@@ -1317,6 +1480,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1372,6 +1542,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
@@ -1427,6 +1604,13 @@
       "subject": {
         "reference": "Patient/316d09af0a5513815637d82c7a02582d45f85ed8b4cfb44c48a8e898d3ab5618",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "90"
         }
