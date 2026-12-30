@@ -1,6 +1,4 @@
-from datetime import date, datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import typed_settings as ts
 
@@ -32,15 +30,11 @@ class Config:
     delta_dir: str = "s3a://fhir/warehouse"
     read_from_delta: bool = False
     reports_dir: str = (HERE / "reports").as_posix()
+    # where the results of earlier runs are read from, in addition to
+    # the "results" folder of reports_dir
+    history_dir: str = ""
     # exit with a non-zero code if any validation step fails
     fail_on_error: bool = False
 
 
 config = ts.load(Config, appname="obds-to-fhir-dq-checks", env_prefix="")
-
-# plausible range for any clinical date, as midnight in the Spark session time
-# zone: naive datetimes would be converted using the time zone of the Python
-# process instead, which differs e.g. in a container running in UTC.
-# bounds of the dates, which are DATE columns (see tables.view)
-MIN_DATE = date(1900, 1, 1)
-MAX_DATE = datetime.now(ZoneInfo(config.spark_session_timezone)).date()
