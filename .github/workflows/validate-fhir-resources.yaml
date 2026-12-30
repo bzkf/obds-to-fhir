@@ -23,6 +23,10 @@ env:
   # the same for the records validator, which otherwise uses $HOME/.fhir/packages
   FHIR_PACKAGE_CACHE_PATH: /root/.fhir/packages
 
+  # the records validator action installs the latest version from npm by default
+  # renovate: datasource=npm depName=@records-fhir/validator
+  RECORDS_VALIDATOR_VERSION: 0.17.1
+
   # ModulProstataMapperTest:
   # error: Instance count is 2, which is not within the specified cardinality of 1..1 (for slice Diagnose)
   # error: Instance count is 0, which is not within the specified cardinality of 1..1 (for slice Operation)
@@ -51,7 +55,7 @@ jobs:
   extract-mapper-names:
     name: extract mapper names
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.2@sha256:7096c62cdb2b2e560a0b2b2c30e55aaea9858ef74ac7a0062768a8d36681336e
+    container: ghcr.io/miracum/ig-build-tools:v2.6.3@sha256:f1441a9948056d7b7059368942f398a0b1c1886813c1e549d8a5bf31c3c44541
     outputs:
       mapper-names: ${{ steps.extract.outputs.mapper-names }}
     steps:
@@ -109,7 +113,7 @@ jobs:
   validate-fhir-resource:
     name: validate fhir resources
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.2@sha256:7096c62cdb2b2e560a0b2b2c30e55aaea9858ef74ac7a0062768a8d36681336e
+    container: ghcr.io/miracum/ig-build-tools:v2.6.3@sha256:f1441a9948056d7b7059368942f398a0b1c1886813c1e549d8a5bf31c3c44541
     needs:
       - extract-mapper-names
     strategy:
@@ -161,7 +165,7 @@ jobs:
   validate-bundles:
     name: validate bundles
     runs-on: ubuntu-26.04
-    container: ghcr.io/miracum/ig-build-tools:v2.6.2@sha256:7096c62cdb2b2e560a0b2b2c30e55aaea9858ef74ac7a0062768a8d36681336e
+    container: ghcr.io/miracum/ig-build-tools:v2.6.3@sha256:f1441a9948056d7b7059368942f398a0b1c1886813c1e549d8a5bf31c3c44541
     needs:
       - extract-mapper-names
     steps:
@@ -270,6 +274,7 @@ jobs:
             mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperTest/*.fhir.json
           fhir-version: R4
           fail-on: none
+          validator-version: ${{ env.RECORDS_VALIDATOR_VERSION }}
 
       - name: Validate bundles
         continue-on-error: true
