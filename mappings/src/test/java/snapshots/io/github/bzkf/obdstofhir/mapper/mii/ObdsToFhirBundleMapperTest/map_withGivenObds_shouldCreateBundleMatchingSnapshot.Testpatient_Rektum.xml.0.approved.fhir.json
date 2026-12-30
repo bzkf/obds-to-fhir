@@ -107,6 +107,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -174,6 +181,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -285,6 +299,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -365,6 +386,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -445,6 +473,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -496,6 +531,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -531,6 +573,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -574,6 +623,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -634,6 +690,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -681,16 +744,25 @@
         "coding": [ {
           "system": "http://loinc.org",
           "version": "2.83",
-          "code": "21893-3"
+          "code": "21893-3",
+          "display": "Regional lymph nodes positive [#] Specimen"
         }, {
           "system": "http://snomed.info/sct",
           "version": "http://snomed.info/sct/11000274103/version/20261115",
-          "code": "443527007"
+          "code": "443527007",
+          "display": "Number of lymph nodes containing metastatic neoplasm in excised specimen (observable entity)"
         } ]
       },
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -737,16 +809,25 @@
         "coding": [ {
           "system": "http://loinc.org",
           "version": "2.83",
-          "code": "21894-1"
+          "code": "21894-1",
+          "display": "Regional lymph nodes examined [#] Specimen"
         }, {
           "system": "http://snomed.info/sct",
           "version": "http://snomed.info/sct/11000274103/version/20261115",
-          "code": "444025001"
+          "code": "444025001",
+          "display": "Number of lymph nodes examined by microscopy in excised specimen (observable entity)"
         } ]
       },
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -803,6 +884,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -814,13 +902,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "T3"
+          "code": "T3",
+          "display": "T3"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       },
       "component": [ {
@@ -873,6 +963,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -884,13 +981,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "N0"
+          "code": "N0",
+          "display": "N0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -932,6 +1031,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -943,13 +1049,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "M0"
+          "code": "M0",
+          "display": "M0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -981,6 +1089,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -992,13 +1107,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "L0"
+          "code": "L0",
+          "display": "L0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -1030,6 +1147,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1041,13 +1165,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "Pn0"
+          "code": "Pn0",
+          "display": "Pn0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -1079,6 +1205,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1090,13 +1223,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "V0"
+          "code": "V0",
+          "display": "V0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -1128,6 +1263,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1146,7 +1288,8 @@
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       },
       "hasMember": [ {
@@ -1191,6 +1334,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1242,6 +1392,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1292,6 +1449,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1335,6 +1499,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1386,6 +1557,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1466,6 +1644,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1507,6 +1692,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1571,6 +1763,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1629,6 +1828,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1692,6 +1898,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1764,6 +1977,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1824,6 +2044,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1875,6 +2102,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -1920,6 +2154,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2006,6 +2247,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2049,6 +2297,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2097,6 +2352,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2154,6 +2416,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2165,13 +2434,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "T3"
+          "code": "T3",
+          "display": "T3"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -2213,6 +2484,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2224,13 +2502,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "N0"
+          "code": "N0",
+          "display": "N0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -2272,6 +2552,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2283,13 +2570,15 @@
       "valueCodeableConcept": {
         "coding": [ {
           "system": "https://www.uicc.org/resources/tnm",
-          "code": "M0"
+          "code": "M0",
+          "display": "M0"
         } ]
       },
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       }
     },
@@ -2321,6 +2610,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2339,7 +2635,8 @@
       "method": {
         "coding": [ {
           "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-tnm-version",
-          "code": "8"
+          "code": "8",
+          "display": "8. Auflage"
         } ]
       },
       "hasMember": [ {
@@ -2378,6 +2675,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }
@@ -2427,6 +2731,13 @@
       "subject": {
         "reference": "Patient/4a8639bbad9d5774878e0d6a132ece2b65912449072a6888e2028987d5d479c4",
         "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            } ]
+          },
           "system": "https://bzkf.github.io/obds-to-fhir/identifiers/patient-id",
           "value": "50"
         }

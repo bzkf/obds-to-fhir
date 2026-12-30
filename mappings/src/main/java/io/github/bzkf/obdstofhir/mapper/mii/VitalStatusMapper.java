@@ -43,12 +43,7 @@ public class VitalStatusMapper extends ObdsToFhirMapper {
     observation.setStatus(Observation.ObservationStatus.FINAL);
 
     // set category to survey
-    var category =
-        new CodeableConcept(
-            new Coding()
-                .setSystem(ObservationCategory.SURVEY.getSystem())
-                .setCode(ObservationCategory.SURVEY.toCode()));
-    observation.addCategory(category);
+    observation.addCategory(observationCategory(ObservationCategory.SURVEY));
 
     var code = new CodeableConcept(loinc("67162-8", "Patient Disposition"));
 

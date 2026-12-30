@@ -371,11 +371,7 @@ public class TNMMapper extends ObdsToFhirMapper {
             ? inputValue.substring(0, firstSuffixIndex).trim()
             : inputValue.trim();
 
-    var codeableConcept =
-        new CodeableConcept(
-            new Coding()
-                .setCode(processedValue)
-                .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc()));
+    var codeableConcept = getCodeableConceptTnmUicc(processedValue);
 
     if (extractedSuffixes.contains("sn")) {
       codeableConcept.addExtension(Onkologie.Extensions.miiExOnkoTnmSnSuffix(MiiCsOnkoTnmUicc.SN));
@@ -405,9 +401,17 @@ public class TNMMapper extends ObdsToFhirMapper {
   }
 
   private CodeableConcept getCodeableConceptTnmUicc(String tnmValue) {
+    var coding =
+        MiiCsOnkoTnmUicc.fromValue(tnmValue)
+            .map(value -> value.coding())
+            .orElseGet(() -> {
+              LOG.warn("Unknown TNM value {}, still using code as-is.", tnmValue);
+              return new Coding()
+                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc())
+                  .setCode(tnmValue);
+            });
 
-    return new CodeableConcept(
-        new Coding().setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc()).setCode(tnmValue));
+    return new CodeableConcept(coding);
   }
 
   private Extension getCpPraefixExtension(String cpuPraefixN) {
@@ -437,7 +441,7 @@ public class TNMMapper extends ObdsToFhirMapper {
     observation.setMethod(getObservationMethod(tnm.getVersion()));
 
     if (tnm.getUICCStadium() != null) {
-      observation.setValue(getObservationValueUiccStadium(tnm.getUICCStadium()));
+      observation.setValue(getCodeableConceptTnmUicc(tnm.getUICCStadium()));
     }
 
     observation.setHasMember(memberObservations);
@@ -451,7 +455,14 @@ public class TNMMapper extends ObdsToFhirMapper {
     }
 
     var method =
-        new Coding().setCode(tnmVersion).setSystem(Onkologie.CodeSystems.miiCsOnkoTnmVersion());
+        Onkologie.CodeSystems.MiiCsOnkoTnmVersion.fromValue(tnmVersion)
+            .map(value -> value.coding())
+            .orElseGet(() -> {
+              LOG.warn("Unknown TNM version {}, still using code as-is.", tnmVersion);
+              return new Coding()
+                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmVersion())
+                  .setCode(tnmVersion);
+            });
 
     return new CodeableConcept(method);
   }
@@ -463,20 +474,6 @@ public class TNMMapper extends ObdsToFhirMapper {
           case PATHOLOGIC -> snomed("399588009", "Pathologic TNM stage grouping");
           case GENERIC -> snomed("399390009", "TNM stage grouping");
         };
-    return new CodeableConcept(coding);
-  }
-
-  private CodeableConcept getObservationValueUiccStadium(String uiccStadium) {
-    var coding =
-        Onkologie.CodeSystems.MiiCsOnkoTnmUicc.fromValue(uiccStadium)
-            .map(value -> value.coding())
-            .orElseGet(() -> {
-              LOG.warn("Unknown UICC stadium {}, still using code as-is.", uiccStadium);
-              return new Coding()
-                  .setSystem(Onkologie.CodeSystems.miiCsOnkoTnmUicc())
-                  .setCode(uiccStadium);
-            });
-
     return new CodeableConcept(coding);
   }
 }
