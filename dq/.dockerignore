@@ -1,0 +1,7 @@
+.venv/
+**/__pycache__/
+.ruff_cache/
+reports/
+warehouse/
+spark-warehouse/
+requirements-dev.txt
