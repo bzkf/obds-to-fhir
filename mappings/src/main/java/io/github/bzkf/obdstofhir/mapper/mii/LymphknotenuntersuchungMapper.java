@@ -158,7 +158,7 @@ public class LymphknotenuntersuchungMapper extends ObdsToFhirMapper {
     var quantity =
         new Quantity()
             .setCode("1")
-            .setSystem(fhirProperties.getSystems().getUcum())
+            .setSystem(fhirProperties.getSystems().ucum())
             .setValue(valueQuantity)
             .setUnit("#");
     observation.setValue(quantity);

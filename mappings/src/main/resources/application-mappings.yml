@@ -72,19 +72,13 @@ fhir:
       obds-to-fhir-device-id: "${fhir.systems.identifiers.base-url}/obds-to-fhir-device-id"
       operation-procedure-id: "${fhir.systems.identifiers.base-url}/operation-procedure-id"
 
-    # external systems
-    v3-data-operation: "http://terminology.hl7.org/CodeSystem/v3-DataOperation"
-    provenance-participant-type: "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
-    v3-participation-type: "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
+    # external systems, in addition to the ones defined by to-fhir (e.g. ICD-10-GM, OPS, UCUM)
     v3-observation-value: "http://terminology.hl7.org/CodeSystem/v3-ObservationValue"
     identifier-type: "http://terminology.hl7.org/CodeSystem/v2-0203"
     diagnostic-service-section: "http://terminology.hl7.org/CodeSystem/v2-0074"
     icdo3Morphologie: "http://terminology.hl7.org/CodeSystem/icd-o-3"
 
-    icd10gm: "http://fhir.de/CodeSystem/bfarm/icd-10-gm"
     icd10who: "http://hl7.org/fhir/sid/icd-10"
-    ops: "http://fhir.de/CodeSystem/bfarm/ops"
-    ucum: "http://unitsofmeasure.org"
     condition-ver-status: "http://terminology.hl7.org/CodeSystem/condition-ver-status"
     observation-category: "http://terminology.hl7.org/CodeSystem/observation-category"
     meddra: "https://www.meddra.org"

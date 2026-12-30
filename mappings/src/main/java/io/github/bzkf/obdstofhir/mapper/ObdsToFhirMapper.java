@@ -147,7 +147,7 @@ public abstract class ObdsToFhirMapper {
     return new Quantity()
         .setValue(value)
         .setUnit(unit)
-        .setSystem(fhirProperties.getSystems().getUcum())
+        .setSystem(fhirProperties.getSystems().ucum())
         .setCode(unit);
   }
 
@@ -215,7 +215,7 @@ public abstract class ObdsToFhirMapper {
       String code, String version, String fieldName, Logger mapperLog) {
     var versionYear = extractIcdVersionYear(version, fieldName, mapperLog);
     var catalog = extractIcdCatalog(version).orElse(Icd10Catalog.GM);
-    var gm = new Coding().setSystem(fhirProperties.getSystems().getIcd10gm());
+    var gm = fhirProperties.getCodings().icd10gm();
     if (catalog == Icd10Catalog.GM) {
       gm.setCode(code);
       gm.setVersionElement(versionYear);

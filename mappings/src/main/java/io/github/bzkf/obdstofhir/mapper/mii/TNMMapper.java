@@ -5,6 +5,7 @@ import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie.CodeSystems.MiiCsOnkoTnmUicc;
 import io.github.bzkf.obdstofhir.FhirProperties;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
+import io.github.dizuker.tofhir.ReferenceUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -100,7 +101,8 @@ public class TNMMapper extends ObdsToFhirMapper {
         createObservations(tnm, idBase, patientReference, primaryConditionReference);
     var observationList = new ArrayList<>(memberObservations);
 
-    var memberObservationReferences = createObservationReferences(memberObservations);
+    var memberObservationReferences =
+        memberObservations.stream().map(ReferenceUtils::createReferenceTo).toList();
 
     var groupingObservation =
         createTNMGroupingObservation(
@@ -288,17 +290,6 @@ public class TNMMapper extends ObdsToFhirMapper {
           Onkologie.Extensions.miiExOnkoTnmAPraefix(
               new CodeableConcept(MiiCsOnkoTnmUicc.A.coding())));
     }
-  }
-
-  private List<Reference> createObservationReferences(List<Observation> observations) {
-
-    var observationReferences = new ArrayList<Reference>();
-
-    for (Observation observation : observations) {
-      observationReferences.add(new Reference("Observation/" + observation.getId()));
-    }
-
-    return observationReferences;
   }
 
   private Observation createTNMBaseResource(

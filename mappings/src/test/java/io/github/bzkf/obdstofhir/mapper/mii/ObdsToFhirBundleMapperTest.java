@@ -25,6 +25,7 @@ import org.hl7.fhir.r4.model.Condition;
 import org.hl7.fhir.r4.model.Observation;
 import org.hl7.fhir.r4.model.Patient;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -33,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.test.context.TestPropertySource;
 
 @SpringBootTest(classes = {ObdsToFhirBundleMapperTestConfig.class, ProfileTestConfig.class})
 @EnableConfigurationProperties
@@ -441,6 +443,23 @@ class ObdsToFhirBundleMapperTest extends MapperTest {
                 .forFile()
                 .withExtension(".fhir.json"));
       }
+    }
+  }
+
+  @Nested
+  @TestPropertySource(properties = "fhir.mappings.full-url-base=")
+  class WithoutFullUrlBase {
+    @Autowired private ObdsToFhirBundleMapper sut;
+
+    @Test
+    void map_shouldUseRelativeFullUrls() throws IOException {
+      final var resource =
+          this.getClass().getClassLoader().getResource("obds3/Testpatient_leer.xml");
+      final var obds = xmlMapper().readValue(resource.openStream(), OBDS.class);
+
+      assertThat(sut.map(obds).getFirst().bundle().getEntry())
+          .isNotEmpty()
+          .allSatisfy(e -> assertThat(e.getFullUrl()).isEqualTo(e.getRequest().getUrl()));
     }
   }
 }
