@@ -264,7 +264,7 @@ jobs:
           path: java-validator-bundles-report.html
 
       - name: Validate bundles (records validator)
-        uses: medvertical/records-fhir-validator@0492195d1b180e81fa85a1cff9c9de6a632d64fd # v0.7.0
+        uses: medvertical/records-fhir-validator@e7fc92635c1703e72bdde7cec80501bda86f67ef # v0.17.1
         with:
           paths: |
             mappings/src/test/java/snapshots/io/github/bzkf/obdstofhir/mapper/mii/ObdsToFhirBundleMapperTest/*.fhir.json
