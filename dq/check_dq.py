@@ -5,7 +5,8 @@ from pathlib import Path
 import pointblank as pb
 from config import config
 from loguru import logger
-from tables import KEY_COLUMNS, build_tables, create_pathling_context, read_data
+from spark_session import create_pathling_context
+from tables import KEY_COLUMNS, build_tables, read_data
 from validations import VALIDATIONS
 
 # number of failing rows whose keys are logged per step. All failing rows (up to
@@ -83,10 +84,6 @@ def save_results(validations: list[pb.Validate]):
 
 def main() -> int:
     pc = create_pathling_context(config)
-    if config.spark_install_packages_and_exit:
-        logger.info("Exiting after having installed packages")
-        return 0
-
     tables = build_tables(read_data(pc, config))
 
     success = True

@@ -11,7 +11,6 @@ from functools import reduce
 from config import Config
 from de.medizininformatikinitiative.kerndatensatz.onkologie.onkologie import Onkologie
 from pathling import DataSource, PathlingContext
-from pathling._version import __hadoop_version__
 from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
@@ -49,33 +48,6 @@ RESOURCE_TYPES = [
     "CarePlan",
     "DiagnosticReport",
 ]
-
-
-def create_pathling_context(config: Config) -> PathlingContext:
-    s3 = "spark.hadoop.fs.s3a"
-    return PathlingContext.create(
-        spark_conf={
-            "spark.master": config.spark_master,
-            "spark.app.name": "obds-to-fhir-dq-checks",
-            "spark.driver.memory": config.spark_driver_memory,
-            "spark.sql.shuffle.partitions": config.spark_sql_shuffle_partitions,
-            "spark.sql.session.timeZone": config.spark_session_timezone,
-            "spark.sql.warehouse.dir": config.spark_warehouse_dir,
-            "spark.serializer": "org.apache.spark.serializer.KryoSerializer",
-            # merged with the Pathling and Delta Lake packages managed by Pathling
-            "spark.jars.packages": f"org.apache.hadoop:hadoop-aws:{__hadoop_version__}",
-            f"{s3}.endpoint": config.s3_endpoint,
-            f"{s3}.connection.ssl.enabled": config.s3_connection_ssl_enabled,
-            f"{s3}.path.style.access": "true",
-            f"{s3}.committer.name": "magic",
-            f"{s3}.committer.magic.enabled": "true",
-            f"{s3}.access.key": config.aws_access_key_id,
-            f"{s3}.secret.key": config.aws_secret_access_key,
-        },
-        enable_extensions=True,
-        enable_delta=True,
-        enable_terminology=False,
-    )
 
 
 def read_data(pc: PathlingContext, config: Config) -> DataSource:

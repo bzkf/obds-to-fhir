@@ -20,7 +20,6 @@ class Config:
     # dates without a time zone (e.g. birthDate) are interpreted in this zone when
     # compared to dateTimes with an offset. Must match the zone of the source data.
     spark_session_timezone: str = "Europe/Berlin"
-    spark_install_packages_and_exit: bool = False
     spark_warehouse_dir: str = (HERE / "warehouse").as_posix()
     aws_access_key_id: str = "admin"
     aws_secret_access_key: str = ts.secret(default="miniopass")
