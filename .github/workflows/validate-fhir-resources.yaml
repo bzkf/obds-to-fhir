@@ -77,10 +77,16 @@ jobs:
           path: |
             /root/.fhir/packages
             fhirpkg.lock.json
-          key: fhir-packages-expanded-${{ hashFiles('package.json') }}
+          key: fhir-packages-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
+      # package.json includes hl7.fhir.r4.expansions because Firely Terminal 5 resolves unversioned
+      # references to the latest version in scope: the R4 ValueSets would use the R5 CodeSystems from
+      # hl7.fhir.uv.xver-r5.r4, which e.g. lack the MedicationStatement.status "active". The already
+      # expanded ValueSets avoid that lookup.
+      # See <https://github.com/FirelyTeam/firely-validator-api/issues/756>
+      #
       # Firely Terminal 5 exits non-zero because the BfArM ZTS packages that kerndatensatz.base
       # depends on aren't in the default registry, even though the others get installed. Its exit
       # code is ignored, but the step fails if a direct dependency is missing: the other jobs only
@@ -91,10 +97,6 @@ jobs:
           fhir cache location --path
           fhir cache list
           PACKAGES_DIR=$(fhir cache location --path)
-          # The core package shipped with the image lacks the index Firely Terminal needs to expand its
-          # ValueSets below, so let it install its own.
-          R4_CORE_VERSION=$(jq -er '.dependencies["hl7.fhir.r4.core"]' package.json)
-          rm -rf "${PACKAGES_DIR:?}/hl7.fhir.r4.core#${R4_CORE_VERSION}"
           fhir restore || echo "::warning::fhir restore exited with code $?, checking the installed packages"
           jq -r '.dependencies | to_entries[] | "\(.key)#\(.value)"' package.json | while read -r package; do
             if [ ! -d "$PACKAGES_DIR/$package" ]; then
@@ -103,20 +105,6 @@ jobs:
             fi
             echo "found $package"
           done
-
-      # Firely Terminal 5 resolves unversioned references to the latest version in scope, so the R4
-      # ValueSets would use the R5 CodeSystems from hl7.fhir.uv.xver-r5.r4, which e.g. lack the
-      # MedicationStatement.status "active". Expanding the R4 core ValueSets avoids the lookup. The
-      # result is cached, so change the cache key when changing this.
-      # See <https://github.com/FirelyTeam/firely-validator-api/issues/756>
-      - name: Expand the R4 core ValueSets
-        if: ${{ steps.fhir-package-cache.outputs.cache-hit != 'true' }}
-        run: |
-          R4_CORE_VERSION=$(jq -er '.dependencies["hl7.fhir.r4.core"]' package.json)
-          fhir inflate --package "hl7.fhir.r4.core@${R4_CORE_VERSION}" --expand --force
-          # fhir inflate also succeeds if it didn't find anything to expand
-          jq -e '.expansion.contains | length > 0' \
-            "$(fhir cache location --path)/hl7.fhir.r4.core#${R4_CORE_VERSION}/package/ValueSet-medication-statement-status.json"
 
   validate-fhir-resource:
     name: validate fhir resources
@@ -154,7 +142,7 @@ jobs:
           path: |
             /root/.fhir/packages
             fhirpkg.lock.json
-          key: fhir-packages-expanded-${{ hashFiles('package.json') }}
+          key: fhir-packages-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
@@ -199,7 +187,7 @@ jobs:
           path: |
             /root/.fhir/packages
             fhirpkg.lock.json
-          key: fhir-packages-expanded-${{ hashFiles('package.json') }}
+          key: fhir-packages-${{ hashFiles('package.json') }}
           restore-keys: |
             fhir-packages-
 
@@ -247,9 +235,10 @@ jobs:
         run: |
           # derives the -version/-ig args for the Java validator (validator_cli.jar) directly
           # from package.json, so it stays in sync with whatever packages are declared there.
+          # hl7.fhir.r4.expansions is only needed by Firely Terminal, this validator can't load it as an IG.
           VALIDATOR_ARGS=$(jq -r '
             (["-version", .fhirVersions[0], "-tx", "n/a"]) as $base |
-            ( .dependencies | to_entries | map(select(.key != "hl7.fhir.r4.core")) | map(["-ig", (.key + "#" + .value)]) | add // [] ) as $igs |
+            ( .dependencies | to_entries | map(select(.key | IN("hl7.fhir.r4.core", "hl7.fhir.r4.expansions") | not)) | map(["-ig", (.key + "#" + .value)]) | add // [] ) as $igs |
             ($base + $igs) | join(" ")
           ' package.json)
           echo "Derived validator args: $VALIDATOR_ARGS"
