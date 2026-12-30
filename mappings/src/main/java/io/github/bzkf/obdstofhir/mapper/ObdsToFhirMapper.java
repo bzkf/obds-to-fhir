@@ -61,12 +61,9 @@ public abstract class ObdsToFhirMapper {
    *
    * @param category the category to code, e.g. {@link ObservationCategory#LABORATORY}
    */
-  protected CodeableConcept observationCategory(ObservationCategory category) {
+  protected static CodeableConcept observationCategory(ObservationCategory category) {
     return new CodeableConcept(
-        new Coding(
-            fhirProperties.getSystems().getObservationCategory(),
-            category.toCode(),
-            category.getDisplay()));
+        new Coding(category.getSystem(), category.toCode(), category.getDisplay()));
   }
 
   /**

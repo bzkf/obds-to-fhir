@@ -107,13 +107,8 @@ public class FhirProperties extends io.github.dizuker.tofhir.config.ToFhirProper
     private FhirIdentifierSystems identifiers;
 
     private String diagnosticServiceSection;
-    private String identifierType;
-    private String v3ObservationValue;
     private String icdo3Morphologie;
     private String icd10who;
-    private String conditionVerStatus;
-    private String observationCategory;
-    private String meddra;
     private String genderAmtlichDe;
     private String seitenlokalisation;
     private String radelement;

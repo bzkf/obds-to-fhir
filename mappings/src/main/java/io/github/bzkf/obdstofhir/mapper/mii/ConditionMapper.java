@@ -11,6 +11,7 @@ import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import java.util.Objects;
 import javax.xml.datatype.XMLGregorianCalendar;
 import org.hl7.fhir.r4.model.*;
+import org.hl7.fhir.r4.model.codesystems.ConditionVerStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -169,7 +170,10 @@ public class ConditionMapper extends ObdsToFhirMapper {
 
       if (details.diagnosesicherung() != null) {
         Coding verStatus =
-            new Coding(fhirProperties.getSystems().getConditionVerStatus(), "confirmed", "");
+            new Coding(
+                ConditionVerStatus.CONFIRMED.getSystem(),
+                ConditionVerStatus.CONFIRMED.toCode(),
+                ConditionVerStatus.CONFIRMED.getDisplay());
         var verificationStatus = new CodeableConcept().addCoding(verStatus);
 
         Onkologie.CodeSystems.MiiCsOnkoPrimaertumorDiagnosesicherung.fromValue(

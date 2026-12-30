@@ -7,6 +7,7 @@ import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import java.util.Objects;
 import javax.xml.datatype.XMLGregorianCalendar;
 import org.hl7.fhir.r4.model.*;
+import org.hl7.fhir.r4.model.codesystems.ObservationCategory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
@@ -45,8 +46,8 @@ public class VitalStatusMapper extends ObdsToFhirMapper {
     var category =
         new CodeableConcept(
             new Coding()
-                .setSystem(fhirProperties.getSystems().getObservationCategory())
-                .setCode("survey"));
+                .setSystem(ObservationCategory.SURVEY.getSystem())
+                .setCode(ObservationCategory.SURVEY.toCode()));
     observation.addCategory(category);
 
     var code = new CodeableConcept(loinc("67162-8", "Patient Disposition"));
