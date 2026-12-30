@@ -1,4 +1,7 @@
-"""pointblank validations, one per table in tables.Tables."""
+"""pointblank validations, one per table in tables.Tables.
+
+Only checks what validating against the FHIR profiles doesn't: no required
+bindings, fixed units, etc."""
 
 import pointblank as pb
 from config import MAX_DATE, MIN_DATE
@@ -7,12 +10,21 @@ from pyspark.sql import functions as F
 from tables import CODE_SYSTEMS, PROFILES
 
 TOD = CODE_SYSTEMS.MiiCsOnkoTod
-ECOG = CODE_SYSTEMS.MiiCsOnkoAllgemeinerLeistungszustandEcog
 STUDIENTEILNAHME = CODE_SYSTEMS.MiiCsOnkoStudienteilnahme
 SIDE = CODE_SYSTEMS.MiiCsOnkoSeitenlokalisation
 
 # steps that only warn: a failure is worth a look, but may be correct
 WARN_ONLY = pb.Thresholds(warning=1)
+
+
+def warn_from(share: float) -> pb.Thresholds:
+    """For completeness: only warns if at least this share of the rows fails."""
+    return pb.Thresholds(warning=share)
+
+
+# haematological and brain tumors have no TNM classification, nor have metastases
+# and unknown primaries (C77-C80) and benign or uncertain tumors (D10-D48)
+NO_TNM_ICD = r"^(C7[0-2]|C7[7-9]|C[89]|D[1-4])"
 
 # ICD-10-GM codes of tumors, as causes of death. Includes the benign CNS tumors
 # (D32, D33, D35.2-D35.4) and those of uncertain behaviour (D37-D48).
@@ -81,9 +93,39 @@ def in_date_range(v: pb.Validate, column: str, description: str) -> pb.Validate:
 def not_before(
     v: pb.Validate, column: str, other: str, description: str, **kwargs
 ) -> pb.Validate:
+    # partial dates only fail if even their last day is before `other`
     return v.col_vals_ge(
-        column, value=pb.col(other), na_pass=True, brief=description, **kwargs
+        f"{column}_latest",
+        value=pb.col(other),
+        na_pass=True,
+        brief=description,
+        **kwargs,
     )
+
+
+def no_duplicates(
+    v: pb.Validate,
+    same: list[str],
+    key: str,
+    brief: str,
+    required: list[str],
+    condition: Column | None = None,
+) -> pb.Validate:
+    """At most one resource per combination of the columns `same`, ignoring rows
+    without a value in `required`. The failing rows list the resources."""
+
+    def pre(df: DataFrame) -> DataFrame:
+        rows = df if condition is None else df.filter(condition)
+        return (
+            rows.dropna(subset=required)
+            .groupBy(*same)
+            .agg(
+                F.count_distinct(key).alias("resource_count"),
+                F.concat_ws(", ", F.array_sort(F.collect_set(key))).alias("resources"),
+            )
+        )
+
+    return v.col_vals_le("resource_count", 1, pre=pre, brief=brief)
 
 
 def unique(v: pb.Validate, column: str, resource: str) -> pb.Validate:
@@ -95,6 +137,11 @@ def unique(v: pb.Validate, column: str, resource: str) -> pb.Validate:
 # functions, as Spark columns can only be created once Spark is running
 def is_profile(*profiles: str) -> Column:
     return F.col("profile").isin(*profiles)
+
+
+def is_reported_death() -> Column:
+    """Not from the Onkostar patient table, which only has the date of death."""
+    return is_profile(PROFILES.MII_PR_ONKO_TOD) & ~F.col("is_from_patient_table")
 
 
 def is_primary_tumor() -> Column:
@@ -197,6 +244,17 @@ def conditions(v: pb.Validate) -> pb.Validate:
     v = in_date_range(v, "asserted_date", "asserted date")
     v = not_before(v, "asserted_date", "birth_date", "asserted date >= date of birth")
     v = not_before(v, "recorded_date", "birth_date", "recorded date >= date of birth")
+    v = in_date_range(v, "recorded_date", "recorded date")
+    v = not_before(v, "recorded_date", "asserted_date", "recorded >= asserted date")
+    v = no_duplicates(
+        v,
+        ["patient_key", "icd_code", "side_code", "asserted_date"],
+        "condition_key",
+        "a tumor is only recorded once (primary tumors with the same patient, "
+        "ICD-10 code, side and asserted date)",
+        required=["patient_key", "icd_code", "asserted_date"],
+        condition=is_primary_tumor(),
+    )
     # not the recorded date: reports may arrive after the death
     v = not_before(
         v, "deceased_date_time", "asserted_date", "asserted date <= deceased date"
@@ -215,7 +273,44 @@ def conditions(v: pb.Validate) -> pb.Validate:
         "female patients have no diagnosis of the male genital organs "
         "(C60-C63, D07.4-D07.6, D40)",
     )
-    return histology(side_and_topography(v))
+    return completeness(histology(side_and_topography(v)))
+
+
+def completeness(v: pb.Validate) -> pb.Validate:
+    def tumors(condition: Column | None = None):
+        def pre(df: DataFrame) -> DataFrame:
+            rows = df.filter(is_primary_tumor())
+            if condition is not None:
+                rows = rows.filter(condition)
+            # one row per tumor, not per version of the resource
+            return rows.select(
+                "condition_key", "icd_code", "has_histology", "has_tnm", "has_therapy"
+            ).drop_duplicates()
+
+        return pre
+
+    return (
+        v.col_vals_expr(
+            F.col("has_histology"),
+            pre=tumors(),
+            thresholds=warn_from(0.1),
+            brief="primary tumors have a histology (warns from 10 % without)",
+        )
+        .col_vals_expr(
+            F.col("has_tnm"),
+            pre=tumors(~icd(NO_TNM_ICD)),
+            thresholds=warn_from(0.2),
+            brief="primary tumors have a TNM classification, except for entities "
+            "without TNM (warns from 20 % without)",
+        )
+        .col_vals_expr(
+            F.col("has_therapy"),
+            pre=tumors(),
+            thresholds=warn_from(0.2),
+            brief="primary tumors have an operation, radiotherapy or systemic "
+            "therapy (warns from 20 % without)",
+        )
+    )
 
 
 def side_and_topography(v: pb.Validate) -> pb.Validate:
@@ -313,7 +408,10 @@ def observations(v: pb.Validate) -> pb.Validate:
             "except for Studienteilnahme with value 'N'",
         )
         .col_vals_not_null(
-            "focus_key", brief="Observation.focus references the tumor (Condition)"
+            "focus_key",
+            pre=where(~F.col("is_from_patient_table")),
+            brief="Observation.focus references the tumor (Condition), except for "
+            "observations from the Onkostar patient table",
         )
     )
     v = in_date_range(v, "effective_date_time", "effective date")
@@ -327,16 +425,7 @@ def observations(v: pb.Validate) -> pb.Validate:
         "deceased date >= effective date",
     )
     v = (
-        v.col_vals_in_set(
-            "value_code",
-            [concept.code for concept in ECOG],
-            pre=where(
-                F.col("value_system")
-                == CODE_SYSTEMS.MII_CS_ONKO_ALLGEMEINER_LEISTUNGSZUSTAND_ECOG
-            ),
-            brief="the ECOG value is a code of the ECOG CodeSystem",
-        )
-        .rows_distinct(
+        v.rows_distinct(
             ["focus_key", "effective_date_time"],
             pre=lambda df: df.filter(
                 is_profile(PROFILES.MII_PR_ONKO_ALLGEMEINER_LEISTUNGSZUSTAND_ECOG)
@@ -356,19 +445,19 @@ def observations(v: pb.Validate) -> pb.Validate:
         )
         .col_vals_not_null(
             "value_code",
-            pre=where(is_profile(PROFILES.MII_PR_ONKO_TOD)),
+            pre=where(is_reported_death()),
             brief="the death observation contains the ICD-10 code "
             "of the cause of death",
         )
         .col_vals_not_null(
             "death_tumor_related_code",
-            pre=where(is_profile(PROFILES.MII_PR_ONKO_TOD)),
+            pre=where(is_reported_death()),
             brief="the death observation states whether the death was tumor-related",
         )
         .col_vals_in_set(
             "death_tumor_related_code",
             [TOD.J.code, TOD.N.code],
-            pre=where(is_profile(PROFILES.MII_PR_ONKO_TOD)),
+            pre=where(is_reported_death()),
             brief="whether the death was tumor-related is known, not 'U'",
         )
         .rows_distinct(
@@ -381,27 +470,40 @@ def observations(v: pb.Validate) -> pb.Validate:
             "(same patient, date and location)",
         )
     )
+    v = no_duplicates(
+        v,
+        [
+            "focus_key",
+            "effective_date_time",
+            "profile",
+            "tnm_prefix",
+            "is_y_or_r",
+        ],
+        "value_code",
+        "the TNM classifications of a tumor and date have the same T, N and M "
+        "(per c/p prefix, y- and r-classifications separately)",
+        required=["focus_key", "effective_date_time", "value_code"],
+        condition=is_profile(
+            PROFILES.MII_PR_ONKO_TNM_T_KATEGORIE,
+            PROFILES.MII_PR_ONKO_TNM_N_KATEGORIE,
+            PROFILES.MII_PR_ONKO_TNM_M_KATEGORIE,
+        ),
+    )
     return values(v)
 
 
 def values(v: pb.Validate) -> pb.Validate:
     quantity = F.col("value_quantity")
-    for profile, description, minimum, unit in [
-        (PROFILES.MII_PR_ONKO_PROSTATE_PSA, "PSA", 0, "ng/mL"),
-        (PROFILES.MII_PR_ONKO_MELANOM_BRESLOW_TIEFE, "the Breslow depth", None, "mm"),
+    for profile, description, minimum in [
+        (PROFILES.MII_PR_ONKO_PROSTATE_PSA, "PSA", 0),
+        (PROFILES.MII_PR_ONKO_MELANOM_BRESLOW_TIEFE, "the Breslow depth", None),
         # 0 e.g. for the size of a DCIS component that does not exist
-        (PROFILES.MII_PR_ONKO_TUMORGROESSE, "the tumor size", 0, "mm"),
+        (PROFILES.MII_PR_ONKO_TUMORGROESSE, "the tumor size", 0),
     ]:
         has_value = is_profile(profile) & quantity.isNotNull()
         positive = quantity > 0 if minimum is None else quantity >= minimum
         sign = "> 0" if minimum is None else f">= {minimum}"
         v = rule(v, has_value, positive, f"{description} is {sign}")
-        v = rule(
-            v,
-            has_value,
-            F.col("value_unit") == unit,
-            f"{description} is given in {unit}",
-        )
     counts = [
         PROFILES.MII_PR_ONKO_ANZAHL_UNTERSUCHTE_LYMPHKNOTEN,
         PROFILES.MII_PR_ONKO_ANZAHL_BEFALLENE_LYMPHKNOTEN,
@@ -479,6 +581,33 @@ def procedures(v: pb.Validate) -> pb.Validate:
     v = not_before(
         v, "deceased_date_time", "performed_start", "deceased date >= performed date"
     )
+    v = in_date_range(v, "performed_period_end", "performedPeriod.end")
+    v = not_before(
+        v,
+        "performed_period_end",
+        "performed_period_start",
+        "performedPeriod.end >= performedPeriod.start",
+    )
+    v = not_before(
+        v,
+        "deceased_date_time",
+        "performed_period_end",
+        "deceased date >= performedPeriod.end",
+    )
+    v = no_duplicates(
+        v,
+        [
+            "reason_condition_key",
+            "profile",
+            "ops_code",
+            "therapy_type",
+            "performed_start",
+        ],
+        "procedure_key",
+        "a therapy is only recorded once (procedures for the same tumor with the "
+        "same OPS code, therapy type and date)",
+        required=["reason_condition_key", "ops_code", "performed_start"],
+    )
     return v.col_vals_regex(
         "ops_code",
         pattern=r"^5-(6[5-9]|7[01])",
@@ -507,11 +636,31 @@ def medication_statements(v: pb.Validate) -> pb.Validate:
         "birth_date",
         "effectivePeriod.start >= date of birth",
     )
-    return not_before(
+    v = not_before(
+        v,
+        "deceased_date_time",
+        "effective_period_start",
+        "deceased date >= effectivePeriod.start",
+    )
+    v = in_date_range(v, "effective_period_end", "effectivePeriod.end")
+    v = not_before(
         v,
         "effective_period_end",
         "effective_period_start",
         "effectivePeriod.end >= effectivePeriod.start",
+    )
+    v = no_duplicates(
+        v,
+        ["reason_condition_key", "atc_code", "effective_period_start"],
+        "medication_statement_key",
+        "a medication is only recorded once (for the same tumor with the same ATC "
+        "code and start)",
+        required=["reason_condition_key", "atc_code", "effective_period_start"],
+    )
+    return v.col_vals_not_null(
+        "atc_code",
+        thresholds=warn_from(0.1),
+        brief="the medication has an ATC code (warns from 10 % without)",
     )
 
 
@@ -546,6 +695,12 @@ def conditions_with_procedures(v: pb.Validate) -> pb.Validate:
 
 def conditions_with_medications(v: pb.Validate) -> pb.Validate:
     atc = F.col("atc_code")
+    v = not_before(
+        v,
+        "effective_period_start",
+        "asserted_date",
+        "medication start >= date of the diagnosis it treats",
+    )
     return rule(
         v,
         (F.col("icd_category") == "C50") & F.col("hormone_receptor_negative"),

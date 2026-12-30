@@ -25,8 +25,11 @@ def log_result(name: str, validation: pb.Validate):
             status, level = "PASSED", "INFO"
         elif step.error:
             status, level = "FAILED", "ERROR"
-        else:
+        elif step.warning:
             status, level = "WARN  ", "WARNING"
+        else:
+            # some rows fail, but fewer than the step warns from
+            status, level = "PASSED", "INFO"
         logger.log(
             level,
             f"{status} [{name}] {step.brief} (failed: {step.n_failed} of {step.n})",

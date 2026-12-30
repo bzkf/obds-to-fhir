@@ -112,6 +112,7 @@ VIEWS: dict[str, dict[str, str]] = {
     },
     "Observation": {
         "observation_key": "getResourceKey()",
+        "identifier_system": "identifier.system.first()",
         "patient_key": "subject.getReferenceKey(Patient)",
         "focus_key": "focus.getReferenceKey(Condition).first()",
         "profile": "meta.profile.first()",
@@ -128,7 +129,6 @@ VIEWS: dict[str, dict[str, str]] = {
             ".value.ofType(decimal).first()"
         ),
         "value_quantity": "value.ofType(Quantity).value",
-        "value_unit": "value.ofType(Quantity).code",
         "value_integer": "value.ofType(integer)",
         "effective_date_time": "effective.ofType(dateTime)",
         "death_tumor_related_code": _coding(
@@ -141,8 +141,11 @@ VIEWS: dict[str, dict[str, str]] = {
         "profile": "meta.profile.first()",
         "ops_code": _coding("code", OPS),
         "ops_version": _coding("code", OPS, "version"),
+        # systemic therapies share generic OPS codes, e.g. 8-54
+        "therapy_type": _coding("code", CODE_SYSTEMS.MII_CS_ONKO_THERAPIE_TYP),
         "performed_date_time": "performed.ofType(dateTime)",
         "performed_period_start": "performed.ofType(Period).start",
+        "performed_period_end": "performed.ofType(Period).end",
         "reason_condition_key": "reasonReference.getReferenceKey(Condition).first()",
     },
     "MedicationStatement": {
@@ -212,12 +215,22 @@ DATE_COLUMNS = {
     "effective_date_time",
     "performed_date_time",
     "performed_period_start",
+    "performed_period_end",
     "effective_period_start",
     "effective_period_end",
 }
 NUMBER_COLUMNS = {"value_weight": "int", "value_quantity": "double"}
 
-PATIENT_ATTRIBUTES = ["gender", "birth_date", "deceased_date_time"]
+PATIENT_ATTRIBUTES = [
+    "gender",
+    "birth_date",
+    "deceased_date_time",
+    "deceased_date_time_latest",
+]
+
+# identifier systems of the observations created from the Onkostar patient table
+# instead of an oBDS report. The base URL is configurable.
+ONKOSTAR_PATIENT_TABLE = "/onkostar-patient-table-"
 
 
 def _empty(data: DataSource, columns) -> DataFrame:
@@ -233,7 +246,16 @@ def view(data: DataSource, resource: str) -> DataFrame:
         # e.g. a Delta Lake warehouse without Medication resources
         df = _empty(data, VIEWS[resource])
     for name in DATE_COLUMNS & set(df.columns):
-        df = df.withColumn(name, F.col(name).try_cast("date"))
+        value = F.col(name)
+        date = value.try_cast("date")
+        # the last day a partial date may stand for: "2020-05" is 2020-05-01, but
+        # not before 2020-05-20
+        latest = (
+            F.when(F.length(value) == 4, F.last_day(F.add_months(date, 11)))
+            .when(F.length(value) == 7, F.last_day(date))
+            .otherwise(date)
+        )
+        df = df.withColumn(f"{name}_latest", latest).withColumn(name, date)
     for name, type_ in NUMBER_COLUMNS.items():
         if name in df.columns:
             df = df.withColumn(name, F.col(name).try_cast(type_))
@@ -391,6 +413,17 @@ def _condition_features(observations: DataFrame) -> DataFrame:
             F.max(
                 _is_profile(PROFILES.MII_PR_ONKO_TNM_M_KATEGORIE) & value.rlike("^M1")
             ).alias("has_m1"),
+            F.max(_is_profile(PROFILES.MII_PR_ONKO_HISTOLOGIE_ICDO3)).alias(
+                "has_histology"
+            ),
+            F.max(
+                _is_profile(
+                    PROFILES.MII_PR_ONKO_TNM_KLASSIFIKATION,
+                    PROFILES.MII_PR_ONKO_TNM_T_KATEGORIE,
+                    PROFILES.MII_PR_ONKO_TNM_N_KATEGORIE,
+                    PROFILES.MII_PR_ONKO_TNM_M_KATEGORIE,
+                )
+            ).alias("has_tnm"),
             F.max(_is_profile(PROFILES.MII_PR_ONKO_FERNMETASTASEN)).alias(
                 "has_fernmetastasen"
             ),
@@ -484,12 +517,27 @@ def build_tables(data: DataSource) -> Tables:
     references = references_view(data).cache()
     # cached as several tables are derived from them
     patients, conditions = patients.cache(), conditions.cache()
-    observations = _mark_y_and_r_classifications(
-        view(data, "Observation"), references
-    ).cache()
-    procedures = view(data, "Procedure").withColumn(
-        "performed_start",
-        F.coalesce("performed_date_time", "performed_period_start"),
+    observations = (
+        _mark_y_and_r_classifications(view(data, "Observation"), references)
+        .withColumn(
+            "is_from_patient_table",
+            F.coalesce(
+                F.col("identifier_system").contains(ONKOSTAR_PATIENT_TABLE),
+                F.lit(False),
+            ),
+        )
+        .cache()
+    )
+    procedures = (
+        view(data, "Procedure")
+        .withColumn(
+            "performed_start",
+            F.coalesce("performed_date_time", "performed_period_start"),
+        )
+        .withColumn(
+            "performed_start_latest",
+            F.coalesce("performed_date_time_latest", "performed_period_start_latest"),
+        )
     )
     medications = view(data, "Medication").withColumnRenamed(
         "atc_code", "referenced_atc_code"
@@ -546,17 +594,33 @@ def build_tables(data: DataSource) -> Tables:
         )
     )
 
-    conditions = (
-        with_patient(conditions).join(
-            _condition_features(observations), on="condition_key", how="left"
+    therapies = procedures.filter(
+        _is_profile(
+            PROFILES.MII_PR_ONKO_OPERATION,
+            PROFILES.MII_PR_ONKO_STRAHLENTHERAPIE,
+            PROFILES.MII_PR_ONKO_SYSTEMISCHE_THERAPIE,
         )
-        # conditions without any observation
+    ).select("reason_condition_key")
+    treated_conditions = (
+        therapies.union(medication_statements.select("reason_condition_key"))
+        .withColumnRenamed("reason_condition_key", "condition_key")
+        .drop_duplicates()
+        .withColumn("has_therapy", F.lit(True))
+    )
+    conditions = (
+        with_patient(conditions)
+        .join(_condition_features(observations), on="condition_key", how="left")
+        .join(treated_conditions, on="condition_key", how="left")
+        # conditions without any observation or therapy
         .fillna(
             False,
             subset=[
                 "only_tis",
                 "has_m1",
                 "has_fernmetastasen",
+                "has_histology",
+                "has_tnm",
+                "has_therapy",
                 "hormone_receptor_negative",
             ],
         )
@@ -581,6 +645,7 @@ def build_tables(data: DataSource) -> Tables:
             F.col("reason_condition_key").alias("condition_key"),
             "ops_code",
             "performed_start",
+            "performed_start_latest",
             F.col("profile").alias("procedure_profile"),
         ).drop_duplicates(),
         on="condition_key",
@@ -591,6 +656,8 @@ def build_tables(data: DataSource) -> Tables:
             "medication_statement_key",
             F.col("reason_condition_key").alias("condition_key"),
             "atc_code",
+            "effective_period_start",
+            "effective_period_start_latest",
         ).drop_duplicates(),
         on="condition_key",
         how="inner",
