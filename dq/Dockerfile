@@ -1,6 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.13.13-python3.13-trixie-slim@sha256:9e39bc6371dd6bbbff46f98f7228ad4aa0ba50a4082055908b4344f205c49e00
 ENV UV_LINK_MODE=copy \
-    UV_COMPILE_BYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     SPARK_CONF_DIR=/app/spark/conf \
     REPORTS_DIR=/app/reports
