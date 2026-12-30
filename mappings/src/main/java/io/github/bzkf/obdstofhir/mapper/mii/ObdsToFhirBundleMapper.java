@@ -24,6 +24,7 @@ import de.basisdatensatz.obds.v3.TumorkonferenzTyp;
 import de.basisdatensatz.obds.v3.VerlaufTyp;
 import de.medizininformatikinitiative.kerndatensatz.onkologie.Onkologie;
 import io.github.bzkf.obdstofhir.FhirProperties;
+import io.github.bzkf.obdstofhir.PatientIdExtractor;
 import io.github.bzkf.obdstofhir.mapper.ObdsToFhirMapper;
 import io.github.bzkf.obdstofhir.mapper.ProvenanceMapper;
 import io.github.bzkf.obdstofhir.mapper.mii.TNMMapper.TnmType;
@@ -220,23 +221,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
       // looked up here, because the regex below changes the Patient_ID they were collected by
       var allMeldungenOfPatient = meldungenByPatientId.get(obdsPatient.getPatientID());
 
-      if (!patientIdRegex.pattern().isBlank()) {
-        var matcher = patientIdRegex.matcher(obdsPatient.getPatientID().trim());
-        if (matcher.matches()) {
-          var patientId = matcher.group(1);
-          LOG.debug(
-              "Patient_ID {} matched {} as {}",
-              obdsPatient.getPatientID(),
-              patientIdRegex,
-              patientId);
-          // mutating the obdsPatient is probably not ideal
-          obdsPatient.setPatientID(patientId);
-        } else {
-          LOG.debug("Patient_ID {} failed to match {}", obdsPatient.getPatientID(), patientIdRegex);
-          throw new IllegalArgumentException(
-              String.format("Regex %s failed to match the Patient_ID", patientIdRegex));
-        }
-      }
+      // mutating the obdsPatient is probably not ideal
+      obdsPatient.setPatientID(
+          PatientIdExtractor.extract(patientIdRegex, obdsPatient.getPatientID()));
 
       var meldungen = obdsPatient.getMengeMeldung().getMeldung();
 
@@ -265,9 +252,7 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
 
       var patientReference = patientLookupResult.reference();
 
-      if (skipPatientIfItDoesNotAlreadyExist
-          && !patientLookupResult.existsOnServer()
-          && !patientReference.hasReference()) {
+      if (skipPatientIfItDoesNotAlreadyExist && patientLookupResult.isUnresolved()) {
         LOG.warn(
             "Patient does not exist on server and skipPatientIfItDoesNotAlreadyExist is true, skipping this patient");
         LOG.debug("Skipped Patient_ID: {}", obdsPatient.getPatientID());
@@ -375,7 +360,11 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
         if (meldung.getTumorkonferenz() != null) {
           var tumorkonferenz = meldung.getTumorkonferenz();
           var carePlan =
-              tumorkonferenzMapper.map(tumorkonferenz, patientReference, primaryConditionReference);
+              tumorkonferenzMapper.map(
+                  tumorkonferenz,
+                  patientReference,
+                  primaryConditionReference,
+                  meldung.getMeldungID());
           resourcesMappedFromMeldung.add(carePlan);
         }
 
@@ -864,7 +853,9 @@ public class ObdsToFhirBundleMapper extends ObdsToFhirMapper {
                 st.getNebenwirkungen(),
                 context.patient(),
                 ReferenceUtils.createReferenceTo(primaryProcedure.get()),
-                st.getSTID()));
+                // the AdverseEvents of ST and SYST share an identifier system, so without the
+                // prefix, those of an ST and a SYST with the same ID would overwrite each other
+                "strahlentherapie-" + st.getSTID()));
       } else {
         LOG.error("Unable to find the primary ST procedure");
       }

@@ -2,15 +2,16 @@ package io.github.bzkf.obdstofhir.processor;
 
 import de.basisdatensatz.obds.v3.OBDS;
 import de.basisdatensatz.obds.v3.TodTyp;
+import io.github.bzkf.obdstofhir.PatientIdExtractor;
 import io.github.bzkf.obdstofhir.mapper.DeviceMapper;
 import io.github.bzkf.obdstofhir.mapper.mii.TodMapper;
 import io.github.bzkf.obdstofhir.mapper.mii.VitalStatusMapper;
 import io.github.bzkf.obdstofhir.model.OnkoPatient;
 import io.github.bzkf.obdstofhir.model.PatientLookupResult;
-import io.github.dizuker.tofhir.ReferenceUtils;
 import io.github.dizuker.tofhir.TransactionBuilder;
 import java.util.List;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -50,6 +51,12 @@ public class PatientVSObservationProcessor {
   @Value("${fhir.mappings.meta.source}")
   private String metaSource;
 
+  @Value("${fhir.mappings.patient-id-regex}")
+  private Pattern patientIdRegex;
+
+  @Value("${fhir.mappings.skip-patient-if-it-does-not-already-exist:false}")
+  private boolean skipPatientIfItDoesNotAlreadyExist;
+
   public PatientVSObservationProcessor(
       TodMapper todMapper,
       VitalStatusMapper vitalStatusMapper,
@@ -80,8 +87,16 @@ public class PatientVSObservationProcessor {
 
       var obdsPatient = new OBDS.MengePatient.Patient();
 
-      obdsPatient.setPatientID(onkoPatient.getPatientId());
+      obdsPatient.setPatientID(
+          PatientIdExtractor.extract(patientIdRegex, onkoPatient.getPatientId()));
       var patientLookupResult = patientReferenceGenerator.apply(obdsPatient);
+
+      if (skipPatientIfItDoesNotAlreadyExist && patientLookupResult.isUnresolved()) {
+        LOG.warn(
+            "Patient does not exist on server and skipPatientIfItDoesNotAlreadyExist is true, skipping this patient");
+        LOG.debug("Skipped Patient_ID: {}", onkoPatient.getPatientId());
+        return null;
+      }
 
       if (onkoPatient.getSterbeDatum() == null && onkoPatient.getLetzteInformation() == null) {
         LOG.warn("Skipping patient without dates");
@@ -101,18 +116,8 @@ public class PatientVSObservationProcessor {
       }
 
       if (createProvenanceResources) {
-        var device = deviceMapper.map();
-        var who =
-            ReferenceUtils.createReferenceTo(device)
-                .setDisplay("oBDS-to-FHIR " + device.getVersionFirstRep().getValue());
-
-        var sourceDisplay =
-            onkoPatient.getId() != null
-                ? "ONKOSTAR BestOfTumor ID " + onkoPatient.getId()
-                : "ONKOSTAR CSV export";
-
-        var what = new Reference().setDisplay(sourceDisplay);
-        builder.withProvenance(who, what);
+        builder.withProvenance(
+            deviceMapper.map(), buildProvenanceSource(onkoPatient, patientLookupResult));
       }
 
       var bundle = builder.build();
@@ -125,6 +130,20 @@ public class PatientVSObservationProcessor {
 
       return bundle;
     };
+  }
+
+  /**
+   * The TransactionBuilder derives the Provenance.id from this reference, preferring the identifier
+   * over the display. So it has to be unique per patient.
+   */
+  private static Reference buildProvenanceSource(OnkoPatient onkoPatient, PatientLookupResult ref) {
+    if (onkoPatient.getId() != null) {
+      return new Reference().setDisplay("ONKOSTAR BestOfTumor ID " + onkoPatient.getId());
+    }
+    // the rows of the CSV export have no ID of their own
+    return new Reference()
+        .setIdentifier(ref.reference().getIdentifier())
+        .setDisplay("ONKOSTAR CSV export");
   }
 
   private List<Observation> buildTodBundle(OnkoPatient onkoPatient, PatientLookupResult ref) {

@@ -347,16 +347,16 @@
       "url": "Procedure/c1442a14031c55914846686eac522cd40d66c92c035100995a1912e092f5bcd2"
     }
   }, {
-    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/56d3ef3cb1ce86666dc7fca866187d3e4333ec11c2d87454222620db1a7b9700",
+    "fullUrl": "https://bzkf.github.io/obds-to-fhir/fhir/AdverseEvent/6c3bdea799926ba38dd33b55997729c1bf5f2cfc3f8b025b9348fbe711e12093",
     "resource": {
       "resourceType": "AdverseEvent",
-      "id": "56d3ef3cb1ce86666dc7fca866187d3e4333ec11c2d87454222620db1a7b9700",
+      "id": "6c3bdea799926ba38dd33b55997729c1bf5f2cfc3f8b025b9348fbe711e12093",
       "meta": {
         "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event" ]
       },
       "identifier": {
         "system": "https://bzkf.github.io/obds-to-fhir/identifiers/nebenwirkung-adverse-event-id",
-        "value": "mii-pr-onko-nebenwirkung-45968-Grad-maximal-2-unbekannt"
+        "value": "mii-pr-onko-nebenwirkung-strahlentherapie-45968-Grad-maximal-2-unbekannt"
       },
       "actuality": "actual",
       "event": {
@@ -394,7 +394,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "AdverseEvent/56d3ef3cb1ce86666dc7fca866187d3e4333ec11c2d87454222620db1a7b9700"
+      "url": "AdverseEvent/6c3bdea799926ba38dd33b55997729c1bf5f2cfc3f8b025b9348fbe711e12093"
     }
   } ]
 }

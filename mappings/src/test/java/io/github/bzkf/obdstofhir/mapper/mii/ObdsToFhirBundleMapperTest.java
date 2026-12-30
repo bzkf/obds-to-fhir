@@ -16,9 +16,11 @@ import io.github.bzkf.obdstofhir.serde.Obdsv3Deserializer;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.StringJoiner;
 import org.approvaltests.Approvals;
 import org.approvaltests.scrubbers.Scrubbers;
+import org.hl7.fhir.r4.model.AdverseEvent;
 import org.hl7.fhir.r4.model.Condition;
 import org.hl7.fhir.r4.model.Observation;
 import org.hl7.fhir.r4.model.Patient;
@@ -41,6 +43,34 @@ class ObdsToFhirBundleMapperTest extends MapperTest {
   @BeforeAll
   static void beforeAll(@Autowired ObdsToFhirBundleMapper bundleMapper) {
     sut = bundleMapper;
+  }
+
+  @Test
+  void map_withSameIdForStAndSyst_shouldKeepTheNebenwirkungenOfBoth() throws IOException {
+    final var resource = this.getClass().getClassLoader().getResource("obds3/Testpatient_1.xml");
+    final var obds = xmlMapper().readValue(resource.openStream(), OBDS.class);
+    var meldungen = obds.getMengePatient().getPatient().getFirst().getMengeMeldung().getMeldung();
+    var syst =
+        meldungen.stream()
+            .map(Meldung::getSYST)
+            .filter(s -> s != null && s.getNebenwirkungen() != null)
+            .findFirst()
+            .orElseThrow();
+    var st =
+        meldungen.stream().map(Meldung::getST).filter(Objects::nonNull).findFirst().orElseThrow();
+    st.setNebenwirkungen(syst.getNebenwirkungen());
+    meldungen.removeIf(m -> m.getSYST() != syst && m.getST() != st);
+    syst.setSYSTID("1");
+    st.setSTID("1");
+
+    var adverseEvents =
+        BundleUtil.toListOfResourcesOfType(
+            FhirContext.forR4(), sut.map(obds).getFirst().bundle(), AdverseEvent.class);
+
+    assertThat(adverseEvents)
+        .extracting(a -> a.getSuspectEntityFirstRep().getInstance().getReference())
+        .doesNotHaveDuplicates()
+        .hasSize(2);
   }
 
   @ParameterizedTest

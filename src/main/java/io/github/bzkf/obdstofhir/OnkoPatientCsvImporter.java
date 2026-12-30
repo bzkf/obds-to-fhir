@@ -20,6 +20,7 @@ import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 @Service
 @ConditionalOnProperty(
@@ -113,6 +114,12 @@ public class OnkoPatientCsvImporter {
 
     if (patientId.isBlank()) {
       LOG.warn("Skipped CSV row {} because Patienten-ID is missing.", row.getRecordNumber());
+      return null;
+    }
+
+    // without the Sterbedatum, the patient would be reported as alive
+    if (sterbeDatum == null && StringUtils.hasText(row.get(HEADER_STERBEDATUM))) {
+      LOG.warn("Skipped CSV row {} because its Sterbedatum is invalid.", row.getRecordNumber());
       return null;
     }
 
